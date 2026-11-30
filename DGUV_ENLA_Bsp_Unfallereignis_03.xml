@@ -2,13 +2,14 @@
 
 <!--
  Author: FMa / LSc
- Datum: 10.11.2026
+ Datum: 30.11.2026
 
  Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_Unfallereignis_03.xml" dient der Validierung
  folgenden Szenarios:
  
  P: Ausgehend von Standardfall:
-    Nicht-Auslösung Constraint dguv-pflegeunfall-2 (also Pflegeunfall: nein und keine Pflegekasse vorhanden)
+    Nicht-Auslösung Constraint dguv-pflegeunfall-2 (also Pflegeunfall: nein und keine Pflegekasse vorhanden);
+    Verletzungseinordnung (SAV)
 -->
 
 <Observation xmlns="http://hl7.org/fhir">
@@ -42,12 +43,12 @@
   <!-- Berichtsstatus -->
   <status value="final"/>
 
-  <!-- Beispiel Durchgangsarztverfahren  -->
+  <!-- Verletzungseinordnung - hier: Schwerstverletzungsartenverfahren (SAV) -->
   <code>
     <coding>
       <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-Verletzungsartenverzeichnis"/>
-      <code value="10.1V"/>
-      <display value="Schwere Verletzungen und Verletzungskombinationen (Polytrauma) mit einem Injury Severity Score (ISS) zwischen 16 und 24."/>
+      <code value="3.2S"/>
+      <display value="Verletzungen der Nervenwurzeln oder der großen Nervengeflechte des Armes oder des Beines mit entsprechendem Funktionsausfall."/>
     </coding>
   </code>
 
