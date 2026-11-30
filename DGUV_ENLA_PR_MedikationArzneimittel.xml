@@ -59,6 +59,7 @@
       <sliceName value="PZN" />
       <short value="Pharmazentralnummer" />
       <min value="1" />
+      <max value="1" />
     </element>
     <element id="Medication.code.coding:PZN.system">
       <path value="Medication.code.coding.system" />
