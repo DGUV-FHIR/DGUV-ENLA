@@ -2,7 +2,7 @@
 
 <!--
  Author: FMa / LSc
- Datum: 10.11.2026
+ Datum: 30.11.2026
 
  Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_Unfallereignis_02.xml" dient der Validierung
  folgenden Szenarios:
@@ -42,7 +42,7 @@
   <!-- Berichtsstatus -->
   <status value="final"/>
 
-  <!-- Beispiel Durchgangsarztverfahren  -->
+  <!-- Verletzungseinordnung - hier: Verletzungsartenverfahren (VAV) -->
   <code>
     <coding>
       <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-Verletzungsartenverzeichnis"/>
