@@ -229,10 +229,6 @@
       <short value="Verabreichungsweg in Codeform" />
       <max value="1" />
       <mustSupport value="true" />
-      <binding>
-        <strength value="extensible" />
-        <valueSet value="https://fhir.kbv.de/ValueSet/KBV_VS_MIO_PS_Route_of_Administration" />
-      </binding>
     </element>
     <element id="MedicationStatement.dosage:strukturierteDosierung.route.coding.system">
       <path value="MedicationStatement.dosage.route.coding.system" />
