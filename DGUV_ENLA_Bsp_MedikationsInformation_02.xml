@@ -2,7 +2,7 @@
 
 <!--
  Author: LSc
- Datum: 19.11.2026
+ Datum: 02.12.2026
 
  Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_MedikationsInformation_02.xml" dient der Validierung
  folgenden Szenarios (Standardfall):
@@ -72,9 +72,6 @@
                     <version value="1.0.0" />
                     <code value="oral" />
                     <display value="oral" />
-                    <!-- <code value="26643006" />
-                    <display value="Oral route" /> -->
-                    <!-- Das zweite Wertepaar stammt aus dem VS. Problem: VS-Binding widerspricht CS ??? s. auch bei 2. strukt. Dosierung -->
             </coding>
             <!-- Freitextbeschreibung des Verabreichungswegs -->
             <text value="In den Mund damit und dann runterschlucken!" />
