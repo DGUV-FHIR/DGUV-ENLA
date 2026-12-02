@@ -533,6 +533,57 @@
                             <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/ebd25191-272a-4a2f-9b52-8733963b32b8" />
                         </entry>
                     </section>
+                    <!-- Entlassmanagement [WeiterbehandelnderOrganisation] -->
+                    <section>
+                        <code>
+                            <coding>
+                                <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                                <code value="WBOR" />
+                                <display value="Weiterbehandelnde Organisation" />
+                            </coding>
+                        </code>
+                        <entry>
+                            <reference value="http://fhir.dguv.de/ENLA/Organization/c9643334-ed27-4327-9eff-baff968982a0" />
+                        </entry>
+                    </section>
+
+                </section>
+                <!-- SECTION: Dokumentation { mit [DokumentenReferenz] + [Datenschutz] } -->
+                <section>
+                    <code>
+                        <coding>
+                            <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                            <code value="DOKM" />
+                            <display value="Dokumentation" />
+                        </coding>
+                    </code>
+                    <!-- Dokumentation [DokumentenReferenz] -->
+                    <section>
+                        <code>
+                            <coding>
+                                <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                                <code value="DORE" />
+                                <display value="Dokumentenreferenz" />
+                            </coding>
+                        </code>
+                        <entry>
+                            <reference value="http://fhir.dguv.de/ENLA/DocumentReference/c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
+                        </entry>
+                    </section>
+
+                    <!-- Dokumentation [Datenschutz] -->
+                    <section>
+                        <code>
+                            <coding>
+                                <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                                <code value="DATS" />
+                                <display value="Datenschutz" />
+                            </coding>
+                        </code>
+                        <entry>
+                            <reference value="http://fhir.dguv.de/ENLA/Observation/dc5b40d7-1c69-401a-a649-145c79c4b571" />
+                        </entry>
+                    </section>
                 </section>
             </Composition>
         </resource>
@@ -2291,7 +2342,7 @@
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 25 — WeiterbehandelnderArz (PractitionerRole) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+    <!-- ======= ENTRY 25 — WeiterbehandelnderArzt (PractitionerRole) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/PractitionerRole/ebd25191-272a-4a2f-9b52-8733963b32b8" />
         <resource>
@@ -2311,8 +2362,8 @@
                 <!-- Behandelnde(-r) Ärtztin/Arzt-->
                 <practitioner>
                     <reference value="http://fhir.dguv.de/ENLA/Practitioner/xxx25191-272a-4a2f-9b52-8733963b32b8" />
-                    
-                    <!-- http://fhir.dguv.de/ENLA/Practitioner/53192032-6365-4659-8cc2-f9a7df67a466     -->
+
+                    <!-- http://fhir.dguv.de/ENLA/Practitioner/53192032-6365-4659-8cc2-f9a7df67a466 -->
                 </practitioner>
 
                 <!-- Weiterbehandelnde Einrichtung-->
@@ -2342,11 +2393,11 @@
             </PractitionerRole>
         </resource>
     </entry>
-     <!-- ======= ENTRY 25 — WeiterbehandelnderArzt (Practitioner) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+    <!-- ======= ENTRY 25 — WeiterbehandelnderArzt (Practitioner) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Practitioner/xxx25191-272a-4a2f-9b52-8733963b32b8" />
         <resource>
-             <Practitioner xmlns="http://hl7.org/fhir">
+            <Practitioner xmlns="http://hl7.org/fhir">
                 <id value="xxx25191-272a-4a2f-9b52-8733963b32b8" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Practitioner/DGUV-ENLA-PR-Leistungserbringer" />
@@ -2385,5 +2436,163 @@
                     </prefix>
                 </name>
             </Practitioner>
-        </resource></entry>
+        </resource>
+    </entry>
+
+    <!-- ======= ENTRY 25 — WeiterbehandelndeOrganisation (Organization) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+    <entry>
+        <fullUrl value="http://fhir.dguv.de/ENLA/Organization/c9643334-ed27-4327-9eff-baff968982a0" />
+
+        <resource>
+            <Organization xmlns="http://hl7.org/fhir">
+                <id value="c9643334-ed27-4327-9eff-baff968982a0" />
+                <meta>
+                    <profile value="http://fhir.dguv.de/ENLA/Organization/DGUV-ENLA-PR-WeiterbehandelndeOrganisation" />
+                </meta>
+
+                <text>
+                    <status value="generated" />
+                    <div xmlns="http://www.w3.org/1999/xhtml">
+                        <h1>Hier finden Sie ein Beispiel der WeiterbehandelndeOrganisation einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                    </div>
+                </text>
+
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+                            <code value="BSNR" />
+                            <display value="Primary physician office number" />
+                        </coding>
+                    </type>
+                    <system value="https://fhir.kbv.de/NamingSystem/KBV_NS_Base_BSNR" />
+                    <value value="012300004" />
+                </identifier>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+                            <code value="XX" />
+                            <display value="Organization identifier" />
+                        </coding>
+                    </type>
+                    <system value="http://fhir.de/sid/arge-ik/iknr" />
+                    <value value="123456789" />
+                </identifier>
+                <name value="Praxis Dr. med. Hans Peter Haas" />
+                <!-- Vollständige Rufnummer -->
+                <telecom>
+                    <system value="phone" />
+                    <value value="0049 458 66 888" />
+                </telecom>
+                <!-- Vollständige Adresse-->
+                <address>
+                    <type value="both" />
+                    <line value="Musterstr. 99">
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+                            <valueString value="99" />
+                        </extension>
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+                            <valueString value="Musterstr." />
+                        </extension>
+                    </line>
+                    <city value="Dortmund" />
+                    <postalCode value="44227" />
+                    <country value="DE" />
+                </address>
+            </Organization>
+        </resource>
+    </entry>
+    <!-- ======= ENTRY 25 — DokumentenReferenz (DocumentReference) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+    <entry>
+        <fullUrl value="http://fhir.dguv.de/ENLA/DocumentReference/c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
+
+        <resource>
+            <DocumentReference xmlns="http://hl7.org/fhir">
+                <id value="c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
+                <meta>
+                    <profile value="http://fhir.dguv.de/ENLA/DocumentReference/DGUV-ENLA-PR-DokumentenReferenz" />
+                </meta>
+
+                <text>
+                    <status value="generated" />
+                    <div xmlns="http://www.w3.org/1999/xhtml">
+                        <h1>Hier finden Sie ein Beispiel der DokumentenReferenz einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                    </div>
+                </text>
+
+                <!-- Dokumenten Referenz status -->
+                <status value="current" />
+
+                <!-- VersichertePerson Referenz -->
+                <subject>
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                </subject>
+
+                <!-- Dokumenten Inhalt -->
+                <content>
+                    <attachment>
+                        <!-- contentType value="application/hl7-v3+xml"/-->
+                        <contentType value="application/pdf" />
+                        <language value="de-DE" />
+                        <data value="YWRzYWdzYWd2ZnNhdnggMzE0OTMxMGlyaW04NDI3Y29ub3o=" />
+                        <url value="http://fhir.dguv.de/ENLA/DocumentReference/c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
+                        <size value="35" />
+                        <hash value="01o2YC4YB+ZhsGrDmBp5ELEUzvY=" />
+                        <title value="Physical" />
+                        <creation value="2005-12-24T09:35:00+11:00" />
+                    </attachment>
+                </content>
+            </DocumentReference>
+        </resource>
+    </entry>
+    <!-- ======= ENTRY 25 — Datenschutz (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+    <entry>
+        <fullUrl value="http://fhir.dguv.de/ENLA/Observation/dc5b40d7-1c69-401a-a649-145c79c4b571" />
+        <resource>
+            <Observation xmlns="http://hl7.org/fhir">
+                <id value="dc5b40d7-1c69-401a-a649-145c79c4b571" />
+                <meta>
+                    <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Datenschutz" />
+                </meta>
+
+                <text>
+                    <status value="generated"/>
+                    <div xmlns="http://www.w3.org/1999/xhtml">
+                        <h1>Hier finden Sie ein Beispiel des Datenschutzes einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                    </div>
+                </text>
+
+                <!-- Observation status -->
+                <status value="final"/>
+
+                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
+                <code>
+                    <coding>
+                        <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
+                        <code value="DS" />
+                        <display value="Datenschutz" />
+                    </coding>
+                </code>
+
+                <!-- Referenz Versicherte Person -->
+                <subject>
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                </subject>
+
+                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
+                <effectiveDateTime value="2025-09-30T09:30:00+02:00"/>
+
+                <!-- Behandelnde(-r) Ärtztin/Arzt-->
+                <performer>
+                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/xxx25191-272a-4a2f-9b52-8733963b32b8" />
+                </performer>
+
+                <!-- Kennzeichen bzgl. Datenschutzhinweisgebung  -->
+                <valueBoolean value="false" />
+            </Observation>
+        </resource>
+
+    </entry>
+
 </Bundle>

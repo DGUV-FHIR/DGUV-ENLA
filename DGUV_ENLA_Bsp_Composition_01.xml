@@ -483,7 +483,7 @@
                     <reference value="http://fhir.dguv.de/ENLA/Observation/f8412800-04b9-446b-b83d-2d772af8099b" />
                 </entry>
             </section>
-             <!-- Entlassmanagement PrognoseArbeitsfaehigkeit [StufenweiseWiedereingliederung]-->
+            <!-- Entlassmanagement PrognoseArbeitsfaehigkeit [StufenweiseWiedereingliederung]-->
             <section>
                 <code>
                     <coding>
@@ -497,18 +497,69 @@
                 </entry>
             </section>
         </section>
-         <!-- Entlassmanagement [WeiterbehandelnderArzt] -->
+        <!-- Entlassmanagement [WeiterbehandelnderArzt] -->
         <section>
             <code>
-                    <coding>
-                        <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
-                        <code value="WBAR" />
-                        <display value="Weiterbehandelnder Arzt" />
-                    </coding>
-                </code>
-                <entry>
-                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/ebd25191-272a-4a2f-9b52-8733963b32b8" />
-                </entry>
+                <coding>
+                    <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                    <code value="WBAR" />
+                    <display value="Weiterbehandelnder Arzt" />
+                </coding>
+            </code>
+            <entry>
+                <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/ebd25191-272a-4a2f-9b52-8733963b32b8" />
+            </entry>
+        </section>
+        <!-- Entlassmanagement [WeiterbehandelnderOrganisation] -->
+        <section>
+            <code>
+                <coding>
+                    <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                    <code value="WBOR" />
+                    <display value="Weiterbehandelnde Organisation" />
+                </coding>
+            </code>
+            <entry>
+                <reference value="http://fhir.dguv.de/ENLA/Organization/c9643334-ed27-4327-9eff-baff968982a0" />
+            </entry>
+        </section>
+
+    </section>
+    <!-- SECTION: Dokumentation { mit [DokumentenReferenz] + [Datenschutz] } -->
+    <section>
+        <code>
+            <coding>
+                <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                <code value="DOKM" />
+                <display value="Dokumentation" />
+            </coding>
+        </code>
+        <!-- Dokumentation [DokumentenReferenz] -->
+        <section>
+            <code>
+                <coding>
+                    <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                    <code value="DORE" />
+                    <display value="Dokumentenreferenz" />
+                </coding>
+            </code>
+            <entry>
+                <reference value="http://fhir.dguv.de/ENLA/DocumentReference/c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
+            </entry>
+        </section>
+
+        <!-- Dokumentation [Datenschutz] -->
+        <section>
+            <code>
+                <coding>
+                    <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                    <code value="DATS" />
+                    <display value="Datenschutz" />
+                </coding>
+            </code>
+            <entry>
+                <reference value="http://fhir.dguv.de/ENLA/Observation/dc5b40d7-1c69-401a-a649-145c79c4b571" />
+            </entry>
         </section>
     </section>
 </Composition>

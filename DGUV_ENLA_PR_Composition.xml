@@ -2082,5 +2082,203 @@
       <min value="1" />
       <mustSupport value="true" />
     </element>
+    <element id="Composition.section:Entlassmanagement.section:WeiterbehandelndeOrganisation">
+      <path value="Composition.section.section" />
+      <sliceName value="WeiterbehandelndeOrganisation" />
+      <max value="1" />
+      <type>
+        <code value="BackboneElement" />
+      </type>
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Entlassmanagement.section:WeiterbehandelndeOrganisation.code">
+      <path value="Composition.section.section.code" />
+      <min value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Entlassmanagement.section:WeiterbehandelndeOrganisation.code.coding">
+      <path value="Composition.section.section.code.coding" />
+      <min value="1" />
+      <max value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Entlassmanagement.section:WeiterbehandelndeOrganisation.code.coding.system">
+      <path value="Composition.section.section.code.coding.system" />
+      <min value="1" />
+      <fixedUri value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Entlassmanagement.section:WeiterbehandelndeOrganisation.code.coding.code">
+      <path value="Composition.section.section.code.coding.code" />
+      <min value="1" />
+      <fixedCode value="WBOR" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Entlassmanagement.section:WeiterbehandelndeOrganisation.code.coding.display">
+      <path value="Composition.section.section.code.coding.display" />
+      <min value="1" />
+      <fixedString value="Weiterbehandelnde Organisation" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Entlassmanagement.section:WeiterbehandelndeOrganisation.entry">
+      <path value="Composition.section.section.entry" />
+      <min value="1" />
+      <max value="1" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://fhir.dguv.de/ENLA/Organization/DGUV-ENLA-PR-WeiterbehandelndeOrganisation" />
+      </type>
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Entlassmanagement.section:WeiterbehandelndeOrganisation.entry.reference">
+      <path value="Composition.section.section.entry.reference" />
+      <min value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation">
+      <path value="Composition.section" />
+      <sliceName value="Dokumentation" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.code">
+      <path value="Composition.section.code" />
+      <min value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.code.coding">
+      <path value="Composition.section.code.coding" />
+      <min value="1" />
+      <max value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.code.coding.system">
+      <path value="Composition.section.code.coding.system" />
+      <min value="1" />
+      <fixedUri value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.code.coding.code">
+      <path value="Composition.section.code.coding.code" />
+      <min value="1" />
+      <fixedCode value="DOKM" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.code.coding.display">
+      <path value="Composition.section.code.coding.display" />
+      <min value="1" />
+      <fixedString value="Dokumentation" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.section">
+      <path value="Composition.section.section" />
+      <slicing>
+        <discriminator>
+          <type value="value" />
+          <path value="code.coding.code" />
+        </discriminator>
+        <rules value="open" />
+      </slicing>
+    </element>
+    <element id="Composition.section:Dokumentation.section:DokumentenReferenz">
+      <path value="Composition.section.section" />
+      <sliceName value="DokumentenReferenz" />
+      <type>
+        <code value="BackboneElement" />
+      </type>
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.section:DokumentenReferenz.code">
+      <path value="Composition.section.section.code" />
+      <min value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.section:DokumentenReferenz.code.coding">
+      <path value="Composition.section.section.code.coding" />
+      <min value="1" />
+      <max value="1" />
+    </element>
+    <element id="Composition.section:Dokumentation.section:DokumentenReferenz.code.coding.system">
+      <path value="Composition.section.section.code.coding.system" />
+      <min value="1" />
+      <fixedUri value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.section:DokumentenReferenz.code.coding.code">
+      <path value="Composition.section.section.code.coding.code" />
+      <min value="1" />
+      <fixedCode value="DORE" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.section:DokumentenReferenz.code.coding.display">
+      <path value="Composition.section.section.code.coding.display" />
+      <min value="1" />
+      <fixedString value="Dokumentenreferenz" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.section:DokumentenReferenz.entry">
+      <path value="Composition.section.section.entry" />
+      <min value="1" />
+      <max value="1" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://fhir.dguv.de/ENLA/DocumentReference/DGUV-ENLA-PR-DokumentenReferenz" />
+      </type>
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.section:DokumentenReferenz.entry.reference">
+      <path value="Composition.section.section.entry.reference" />
+      <min value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.section:Datenschutz">
+      <path value="Composition.section.section" />
+      <sliceName value="Datenschutz" />
+      <min value="1" />
+      <max value="1" />
+      <type>
+        <code value="BackboneElement" />
+      </type>
+    </element>
+    <element id="Composition.section:Dokumentation.section:Datenschutz.code">
+      <path value="Composition.section.section.code" />
+      <min value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.section:Datenschutz.code.coding">
+      <path value="Composition.section.section.code.coding" />
+      <min value="1" />
+      <max value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.section:Datenschutz.code.coding.system">
+      <path value="Composition.section.section.code.coding.system" />
+      <min value="1" />
+      <fixedUri value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+    </element>
+    <element id="Composition.section:Dokumentation.section:Datenschutz.code.coding.code">
+      <path value="Composition.section.section.code.coding.code" />
+      <min value="1" />
+      <fixedCode value="DATS" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.section:Datenschutz.code.coding.display">
+      <path value="Composition.section.section.code.coding.display" />
+      <min value="1" />
+      <fixedString value="Datenschutz" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Composition.section:Dokumentation.section:Datenschutz.entry">
+      <path value="Composition.section.section.entry" />
+      <min value="1" />
+      <max value="1" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Datenschutz" />
+      </type>
+    </element>
+    <element id="Composition.section:Dokumentation.section:Datenschutz.entry.reference">
+      <path value="Composition.section.section.entry.reference" />
+      <min value="1" />
+    </element>
   </differential>
 </StructureDefinition>
