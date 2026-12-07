@@ -2,7 +2,7 @@
 
 <!--
  Author: FMa / LSc
- Datum: 30.11.2026
+ Datum: 07.12.2026
 
  Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_Unfallereignis_03.xml" dient der Validierung
  folgenden Szenarios:
@@ -27,7 +27,7 @@
     </div>
   </text> 
 
-  <!-- Pflegeunfall, aber ohne Pflegekasse -->
+  <!-- Kein Pflegeunfall und dementsprechend keine Pflegekasse -->
   <extension url="http://fhir.dguv.de/Basis/Extension/DGUV-Basis-EX-Pflegeunfall">
       <extension url="Pflegeunfall">
         <valueBoolean value="false"/>
