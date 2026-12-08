@@ -2178,6 +2178,7 @@
         </discriminator>
         <rules value="open" />
       </slicing>
+      <min value="1" />
     </element>
     <element id="Composition.section:Dokumentation.section:DokumentenReferenz">
       <path value="Composition.section.section" />
