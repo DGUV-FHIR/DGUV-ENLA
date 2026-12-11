@@ -46,11 +46,12 @@
     </element>
     <element id="Medication.code">
       <path value="Medication.code" />
+      <short value="Typ und Bezeichnung der Medikation" />
       <min value="1" />
     </element>
     <element id="Medication.code.coding">
       <path value="Medication.code.coding" />
-      <short value="Medikament in codierter Form" />
+      <short value="Verordnungskategorie/Typ der Medikation" />
       <min value="1" />
       <max value="1" />
     </element>
@@ -72,6 +73,7 @@
     <element id="Medication.code.coding:verordnungskategorieCode">
       <path value="Medication.code.coding" />
       <sliceName value="verordnungskategorieCode" />
+      <short value="Verordnungskategorie/Typ der Medikation" />
       <min value="1" />
       <max value="1" />
       <patternCoding>
@@ -104,7 +106,12 @@
     </element>
     <element id="Medication.code.text">
       <path value="Medication.code.text" />
-      <short value="Medikament als Freitext" />
+      <short value="Bezeichnung der Rezeptur" />
+      <comment value="Da der ENLA an Kostenträger geht und nicht an z. B. eine die Rezeptur umsetzende Apotheke, wird hier nur die Bezeichnung der Rezeptur angegeben, nicht aber die Rezeptur selbst." />
+    </element>
+    <element id="Medication.manufacturer">
+      <path value="Medication.manufacturer" />
+      <short value="Ausführende(r) der Rezeptur" />
     </element>
     <element id="Medication.manufacturer.display">
       <path value="Medication.manufacturer.display" />
@@ -196,6 +203,14 @@
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.text">
       <path value="Medication.ingredient.item[x].text" />
       <short value="Freitextbeschreibung des Bestandteils" />
+    </element>
+    <element id="Medication.ingredient.strength.numerator.system">
+      <path value="Medication.ingredient.strength.numerator.system" />
+      <patternUri value="http://unitsofmeasure.org" />
+    </element>
+    <element id="Medication.ingredient.strength.denominator.system">
+      <path value="Medication.ingredient.strength.denominator.system" />
+      <patternUri value="http://unitsofmeasure.org" />
     </element>
   </differential>
 </StructureDefinition>
