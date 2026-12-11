@@ -55,6 +55,7 @@
     </element>
     <element id="Medication.code.coding">
       <path value="Medication.code.coding" />
+      <short value="Verordnungskategorie/Typ der Medikation" />
       <min value="1" />
       <max value="1" />
     </element>
@@ -76,6 +77,7 @@
     <element id="Medication.code.coding:verordnungskategorieCode">
       <path value="Medication.code.coding" />
       <sliceName value="verordnungskategorieCode" />
+      <short value="Verordnungskategorie/Typ der Medikation" />
       <min value="1" />
       <max value="1" />
       <patternCoding>

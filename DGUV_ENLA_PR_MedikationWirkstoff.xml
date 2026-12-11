@@ -48,9 +48,13 @@
       <path value="Medication.identifier" />
       <max value="0" />
     </element>
+    <element id="Medication.code">
+      <path value="Medication.code" />
+      <short value="Typ der Medikation" />
+    </element>
     <element id="Medication.code.coding">
       <path value="Medication.code.coding" />
-      <short value="Medikament in codierter Form" />
+      <short value="Verordnungskategorie/Typ der Medikation" />
     </element>
     <element id="Medication.code.coding:PZN">
       <path value="Medication.code.coding" />
@@ -175,6 +179,7 @@
     </element>
     <element id="Medication.ingredient">
       <path value="Medication.ingredient" />
+      <short value="Informationen über Wirkstoffe" />
       <min value="1" />
     </element>
     <element id="Medication.ingredient.extension:wirkstofftyp">
@@ -204,11 +209,16 @@
     </element>
     <element id="Medication.ingredient.item[x]">
       <path value="Medication.ingredient.item[x]" />
-      <short value="Bestandteil des Wirkstoffs" />
+      <short value="Wirkstoff in kodierter oder freitextlicher Form" />
     </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept">
       <path value="Medication.ingredient.item[x]" />
       <sliceName value="itemCodeableConcept" />
+      <short value="Wirkstoff in kodierter oder freitextlicher Form" />
+    </element>
+    <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding">
+      <path value="Medication.ingredient.item[x].coding" />
+      <short value="Wirkstoff in kodierter Form" />
     </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:ASK">
       <path value="Medication.ingredient.item[x].coding" />
@@ -248,16 +258,16 @@
     </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.text">
       <path value="Medication.ingredient.item[x].text" />
-      <short value="Freitextbeschreibung des Bestandteils" />
-      <comment value="Freitext: Hier soll der Name des Wirkstoffes eingetragen werden." />
+      <short value="Name des Wirkstoffs als Freitext" />
     </element>
     <element id="Medication.ingredient.item[x]:itemReference">
       <path value="Medication.ingredient.item[x]" />
       <sliceName value="itemReference" />
+      <short value="Wirkstoff (Referenz auf andere Medikation)" />
     </element>
     <element id="Medication.ingredient.item[x]:itemReference.reference">
       <path value="Medication.ingredient.item[x].reference" />
-      <short value="Konkreter Verweis auf anderes Medikament" />
+      <short value="Konkreter Verweis auf andere Medikation" />
     </element>
   </differential>
 </StructureDefinition>
