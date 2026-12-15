@@ -126,6 +126,11 @@
       <sliceName value="EDQM" />
       <short value="Abgabeform im EDQM-Format" />
     </element>
+    <element id="Medication.form.text">
+      <path value="Medication.form.text" />
+      <short value="Abgabeform als Freitext" />
+      <mustSupport value="true" />
+    </element>
     <element id="Medication.ingredient">
       <path value="Medication.ingredient" />
       <min value="1" />

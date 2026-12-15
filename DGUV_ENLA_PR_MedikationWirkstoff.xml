@@ -145,6 +145,11 @@
       <path value="Medication.form.coding.display" />
       <short value="Bezeichnung für die konkrete Abgabeform" />
     </element>
+    <element id="Medication.form.text">
+      <path value="Medication.form.text" />
+      <short value="Abgabeform als Freitext" />
+      <mustSupport value="true" />
+    </element>
     <element id="Medication.amount.numerator">
       <path value="Medication.amount.numerator" />
       <short value="Zahlenwert/Einheit der Abgabemenge (Zähler)" />
