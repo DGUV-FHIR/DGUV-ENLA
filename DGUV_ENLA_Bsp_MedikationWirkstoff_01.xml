@@ -2,14 +2,14 @@
 
 <!--
  Author: FMa / LSc
- Datum: 14.12.2026
+ Datum: 15.12.2026
 
  Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_MedikationWirkstoff_01.xml" dient der Validierung
  folgenden Szenarios (Standardfall):
  
  P: Maximalbefüllung einer Instanz MedikationWirkstoff (Meta-Daten, Narrativ, Wirkstoff (ATC-DE-/PZN-kodiert, Freitext),
     Status, Abgabeform (EDQM, Freitext), Menge, therap. aktiver Bestandteil mit Wirkstofftyp / Wirkstoff als ASK u. ATC / Stärke, Referenz auf akt. Bestandteil,
-    nicht akt. Bestandteil, Chargenangaben)
+    nicht akt. Bestandteil)
 -->
 
 <Medication xmlns="http://hl7.org/fhir">
@@ -155,10 +155,4 @@
     <!-- Kennzeichnung als im Sinne der Therapie NICHT wirksamer Bestandteil -->
     <isActive value="false"/>
   </ingredient>
-
-  <!-- Angaben zur Charge -->
-  <batch>
-    <!-- Chargennummer als Freitext -->
-    <lotNumber value="DE-MU-2026-11"/>
-  </batch>
 </Medication>
