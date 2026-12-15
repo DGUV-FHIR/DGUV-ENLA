@@ -113,7 +113,6 @@
       <path value="Medication.form.coding" />
       <sliceName value="kbvDarreichungsform" />
       <short value="Abgabeform als KBV-Darreichungsform" />
-      <min value="1" />
       <max value="1" />
       <patternCoding>
         <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM" />
@@ -142,6 +141,11 @@
     <element id="Medication.form.coding:kbvDarreichungsform.display">
       <path value="Medication.form.coding.display" />
       <min value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Medication.form.text">
+      <path value="Medication.form.text" />
+      <short value="Abgabeform als Freitext" />
       <mustSupport value="true" />
     </element>
     <element id="Medication.amount.numerator.system">
