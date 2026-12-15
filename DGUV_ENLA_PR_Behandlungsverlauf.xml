@@ -52,7 +52,7 @@
       <path value="Observation.extension" />
       <sliceName value="BesonderheitenBehandlungsverlauf" />
       <short value="Besonderheiten im Behandlungsverlauf" />
-      <definition value="Unfallunabhängige Sachverhalte, die möglicherweise den Heilverlauf beeinflussen könnten, z. B. bestimmte Medikamente" />
+      <definition value="Besonderheiten im Behandlungsverlauf umfassen beispielsweise Komplikationen, Vorkommnisse, Verzögerungen usw." />
       <type>
         <code value="Extension" />
         <profile value="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-Besonderheiten" />
@@ -62,8 +62,7 @@
     </element>
     <element id="Observation.extension:BesonderheitenBehandlungsverlauf.value[x]">
       <path value="Observation.extension.value[x]" />
-      <short value="Konkrete Besonderheiten im Behandlungsverlauf" />
-      <definition value="Besonderheiten im Behandlungsverlauf umfassen beispielsweise Komplikationen oder psychische Gesundheitsbeeinträchtigungen." />
+      <short value="Besonderheiten im Behandlungsverlauf als Freitext" />
       <mustSupport value="true" />
     </element>
     <element id="Observation.status">
