@@ -2,13 +2,13 @@
 
 <!--
  Author: LSc
- Datum: 19.11.2026
+ Datum: 14.12.2026
 
  Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_Arzneimittel_01.xml" dient der Validierung
  folgenden Szenarios (Standardfall):
  
  P: Maximalbefüllung einer Instanz MedikationArzneimittel (Meta-Daten, Narrativ, Arzneimittel (PZN-kodiert, Freitext),
-    Status, Hersteller, Abgabeform(EDQM, KBV-Darr.form), Menge, Chargenangaben)
+    Status, Hersteller, Abgabeform (EDQM, KBV-Darr.form, Freitext), Menge, Chargenangaben)
 -->
 
 <Medication xmlns="http://hl7.org/fhir">
@@ -64,6 +64,9 @@
       <code value="BTA"/>
       <display value="Brausetabletten"/>
     </coding>
+
+    <!--Abgabeform als Freitext -->
+    <text value="In Wasser sich sprudelnd auflösende Tablette"/>
   </form>
 
   <!--Menge-->

@@ -2,13 +2,13 @@
 
 <!--
  Author: LSc
- Datum: 19.11.2026
+ Datum: 14.12.2026
 
  Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_MedikationRezeptur_01.xml" dient der Validierung
  folgenden Szenarios (Standardfall):
 
  P: Maximalbefüllung einer Instanz MedikationRezeptur (Meta-Daten, Narrativ, Kennzeichnung als Verordnungskategorie "Rezeptur",
-    Status, Hersteller, Abgabeform, Menge, therap. aktiver Bestandteil mit Wirkstofftyp/Wirkstoff/Stärke, Referenz auf akt. Bestandteil,
+    Status, Hersteller, Abgabeform (EDQM, Freitext), Menge, therap. aktiver Bestandteil mit Wirkstofftyp/Wirkstoff/Stärke, Referenz auf akt. Bestandteil,
     nicht akt. Bestandteil, Chargenangaben)
 -->
 
@@ -56,6 +56,9 @@
       <code value="10504000"/>
       <display value="Ointment"/>
     </coding>
+
+    <!--Abgabeform als Freitext -->
+    <text value="Salbe zum Einreiben"/>
   </form>
 
   <!--Menge-->

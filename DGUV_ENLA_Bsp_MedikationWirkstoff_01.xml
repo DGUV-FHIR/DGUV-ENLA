@@ -2,13 +2,13 @@
 
 <!--
  Author: FMa / LSc
- Datum: 19.11.2026
+ Datum: 14.12.2026
 
  Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_MedikationWirkstoff_01.xml" dient der Validierung
  folgenden Szenarios (Standardfall):
  
  P: Maximalbefüllung einer Instanz MedikationWirkstoff (Meta-Daten, Narrativ, Wirkstoff (ATC-DE-/PZN-kodiert, Freitext),
-    Status, Abgabeform, Menge, therap. aktiver Bestandteil mit Wirkstofftyp / Wirkstoff als ASK u. ATC / Stärke, Referenz auf akt. Bestandteil,
+    Status, Abgabeform (EDQM, Freitext), Menge, therap. aktiver Bestandteil mit Wirkstofftyp / Wirkstoff als ASK u. ATC / Stärke, Referenz auf akt. Bestandteil,
     nicht akt. Bestandteil, Chargenangaben)
 -->
 
@@ -54,11 +54,15 @@
 
   <!--Abgabeform-->
   <form>
+    <!--Abgabeform im EDQM-Format -->
     <coding>
       <system value="http://standardterms.edqm.eu"/>
       <code value="10220000"/>
       <display value="Coated tablet"/>
     </coding>
+
+    <!--Abgabeform als Freitext -->
+    <text value="Mit Hülle überzogene Tablette"/>
   </form>
 
   <!--Menge-->
