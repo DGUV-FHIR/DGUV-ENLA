@@ -11,6 +11,10 @@
   <description value="Dieses CodeSystem enthält die Codes und Displays zur Kennzeichnung und Unterscheidung der die ENLA-Profile enthaltenden section-Slices im Composition-Profil." />
   <content value="complete" />
   <concept>
+    <code value="ARBG" />
+    <display value="Arbeitgeber" />
+  </concept>
+  <concept>
     <code value="ARUF" />
     <display value="Arbeitsunfähigkeit" />
   </concept>

@@ -585,6 +585,33 @@
                         </entry>
                     </section>
                 </section>
+                <!-- SECTION: Unfallereignis -->
+                <section>
+                    <code>
+                        <coding>
+                            <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                            <code value="UFER" />
+                            <display value="Unfallereignis" />
+                        </coding>
+                    </code>
+                    <!-- Unfallereignis [Unfallereignis] -->
+                    <entry>
+                        <reference value="http://fhir.dguv.de/ENLA/Observation/08b39f82-9dbf-4315-92f5-5f0011d37a5c" />
+                    </entry>
+                </section>
+                <!-- SECTION: Arbeitgeber -->
+                <section>
+                    <code>
+                        <coding>
+                            <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                            <code value="ARBG" />
+                            <display value="Arbeitgeber" />
+                        </coding>
+                    </code>
+                    <entry>
+                        <reference value="http://fhir.dguv.de/ENLA/Organization/bef1dc10-a361-4eba-8fcc-073f771df44b" />
+                    </entry>
+                </section>
             </Composition>
         </resource>
     </entry>
@@ -2557,14 +2584,14 @@
                 </meta>
 
                 <text>
-                    <status value="generated"/>
+                    <status value="generated" />
                     <div xmlns="http://www.w3.org/1999/xhtml">
                         <h1>Hier finden Sie ein Beispiel des Datenschutzes einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
                     </div>
                 </text>
 
                 <!-- Observation status -->
-                <status value="final"/>
+                <status value="final" />
 
                 <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
                 <code>
@@ -2581,18 +2608,169 @@
                 </subject>
 
                 <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
-                <effectiveDateTime value="2025-09-30T09:30:00+02:00"/>
+                <effectiveDateTime value="2025-09-30T09:30:00+02:00" />
 
                 <!-- Behandelnde(-r) Ärtztin/Arzt-->
                 <performer>
                     <reference value="http://fhir.dguv.de/ENLA/Practitioner/xxx25191-272a-4a2f-9b52-8733963b32b8" />
                 </performer>
 
-                <!-- Kennzeichen bzgl. Datenschutzhinweisgebung  -->
+                <!-- Kennzeichen bzgl. Datenschutzhinweisgebung -->
                 <valueBoolean value="false" />
             </Observation>
         </resource>
 
+    </entry>
+    <!-- ======= ENTRY 26 — Unfallereignis (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+    <entry>
+        <fullUrl value="http://fhir.dguv.de/ENLA/Observation/08b39f82-9dbf-4315-92f5-5f0011d37a5c" />
+        <resource>
+            <Observation xmlns="http://hl7.org/fhir">
+                <id value="08b39f82-9dbf-4315-92f5-5f0011d37a5c" />
+                <meta>
+                    <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Unfallereignis" />
+                </meta>
+
+                <text>
+                    <status value="generated" />
+                    <div xmlns="http://www.w3.org/1999/xhtml">
+                        <h1>Hier finden Sie ein Beispiel der Unfallereignis einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                    </div>
+                </text>
+
+
+                <!-- Pflegeunfall slicing -->
+                <extension url="http://fhir.dguv.de/Basis/Extension/DGUV-Basis-EX-Pflegeunfall">
+                    <extension url="Pflegeunfall">
+                        <valueBoolean value="true" />
+                    </extension>
+                    <extension url="Pflegekasse">
+                        <valueReference>
+                            <reference value="urn:uuid:bf64ac16-926b-4082-968a-f7c088364b83" />
+                        </valueReference>
+                    </extension>
+                </extension>
+
+                <!-- Observation status -->
+                <status value="final" />
+
+                <!-- Beispiel Durchgangsarztverfahren -->
+                <code>
+                    <coding>
+                        <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-Verletzungsartenverzeichnis" />
+                        <code value="10.1V" />
+                        <display value="Schwere Verletzungen und Verletzungskombinationen (Polytrauma) mit einem Injury Severity Score (ISS) zwischen 16 und 24." />
+                    </coding>
+                </code>
+
+                <!-- VersichertePerson Referenz -->
+                <subject>
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                </subject>
+
+                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
+                <effectiveDateTime value="2018-08-24T13:00:00+00:00" />
+
+                <!-- Performer -->
+                <performer>
+                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
+                </performer>
+
+                <!-- Unfallereignis Komponente -->
+                <component>
+                    <code>
+                        <coding>
+                            <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-UnfallereignisComponents" />
+                            <code value="03" />
+                            <display value="Unfallhergang" />
+                        </coding>
+                    </code>
+                    <valueString value="Der Versicherte ist auf dem Weg zum Sechstagerennen mit seinem Motorrad mit einer geschätzten Geschwindigkeit von 60 km/h gegen eine Leitplanke gefahren" />
+                </component>
+
+                <!-- Unfallereignis Komponente -->
+                <component>
+                    <code>
+                        <coding>
+                            <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-UnfallereignisComponents" />
+                            <code value="04" />
+                            <display value="Beschwerden/Klagen" />
+                        </coding>
+                    </code>
+                    <valueString value="Starke Schmerzen rechter Oberschenkel, Gefühlsstörung im Fuss" />
+                </component>
+
+                <!-- Unfallereignis Komponente -->
+                <component>
+                    <code>
+                        <coding>
+                            <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-UnfallereignisComponents" />
+                            <code value="05" />
+                            <display value="Beschäftigt als" />
+                        </coding>
+                    </code>
+                    <valueString value="Schrittmacher" />
+                </component>
+
+                <!-- Unfallereignis Komponente -->
+                <component>
+                    <code>
+                        <coding>
+                            <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-UnfallereignisComponents" />
+                            <code value="06" />
+                            <display value="Beschäftigungsbeginn" />
+                        </coding>
+                    </code>
+                    <valueDateTime value="2021-04-01" />
+                </component>
+
+            </Observation>
+        </resource>
+    </entry>
+    <!-- ======= ENTRY 26 — Arbeitgeber (Organization) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+    <entry>
+        <fullUrl value="http://fhir.dguv.de/ENLA/Organization/bef1dc10-a361-4eba-8fcc-073f771df44b" />
+        <resource>
+            <Organization xmlns="http://hl7.org/fhir">
+                <id value="bef1dc10-a361-4eba-8fcc-073f771df44b" />
+                <meta>
+                    <profile value="http://fhir.dguv.de/ENLA/Organization/DGUV-ENLA-PR-Arbeitgeber" />
+                </meta>
+
+                <text>
+                    <status value="generated" />
+                    <div xmlns="http://www.w3.org/1999/xhtml">
+                        <h1>Hier finden Sie ein Beispiel der Unfallbetrieb einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                    </div>
+                </text>
+
+                <!-- Bezeichnung des Unfallbetriebs-->
+                <name value="Sankt Augustiner 6 Tage Rennen GmbH" />
+
+                <!-- Telefon Kontakt Unfallbetrieb -->
+                <telecom>
+                    <system value="phone" />
+                    <value value="01761234" />
+                </telecom>
+
+                <!-- Strassen Adresse des Unfallbetriebs und Postfach -->
+                <address>
+                    <type value="both" />
+                    <line value="Johann-Lafer-Gasse 2">
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+                            <valueString value="Johann-Lafer-Gasse" />
+                        </extension>
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+                            <valueString value="2" />
+                        </extension>
+                    </line>
+                    <city value="Sankt Augustin" />
+                    <postalCode value="53757" />
+                    <country value="DE" />
+                </address>
+
+            </Organization>
+        </resource>
     </entry>
 
 </Bundle>

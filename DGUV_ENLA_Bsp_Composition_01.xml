@@ -562,4 +562,31 @@
             </entry>
         </section>
     </section>
+    <!-- SECTION: Unfallereignis -->
+    <section>
+        <code>
+            <coding>
+                <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                <code value="UFER" />
+                <display value="Unfallereignis" />
+            </coding>
+        </code>
+        <!-- Unfallereignis [Unfallereignis] -->
+        <entry>
+            <reference value="http://fhir.dguv.de/ENLA/Observation/08b39f82-9dbf-4315-92f5-5f0011d37a5c" />
+        </entry>
+    </section>
+    <!-- SECTION: Arbeitgeber -->
+    <section>
+        <code>
+            <coding>
+                <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                <code value="ARBG" />
+                <display value="Arbeitgeber" />
+            </coding>
+        </code>
+        <entry>
+            <reference value="http://fhir.dguv.de/ENLA/Organization/bef1dc10-a361-4eba-8fcc-073f771df44b" />
+        </entry>
+    </section>
 </Composition>
