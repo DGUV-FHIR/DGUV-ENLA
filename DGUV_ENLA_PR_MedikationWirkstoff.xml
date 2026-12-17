@@ -51,74 +51,67 @@
     <element id="Medication.code">
       <path value="Medication.code" />
       <short value="Typ der Medikation" />
+      <min value="1" />
     </element>
     <element id="Medication.code.coding">
       <path value="Medication.code.coding" />
       <short value="Verordnungskategorie/Typ der Medikation" />
+      <min value="1" />
+      <max value="1" />
     </element>
     <element id="Medication.code.coding:PZN">
       <path value="Medication.code.coding" />
       <sliceName value="PZN" />
-      <short value="Pharmazentralnummer" />
-    </element>
-    <element id="Medication.code.coding:PZN.system">
-      <path value="Medication.code.coding.system" />
-      <short value="CodeSystem für Pharmazentralnummer" />
-      <fixedUri value="http://fhir.de/CodeSystem/ifa/pzn" />
-    </element>
-    <element id="Medication.code.coding:PZN.code">
-      <path value="Medication.code.coding.code" />
-      <short value="Code der konkreten Pharmazentralnummer" />
-    </element>
-    <element id="Medication.code.coding:PZN.display">
-      <path value="Medication.code.coding.display" />
-      <short value="Handelsname des verordneten Präparats" />
-      <definition value="Handelsname des verordneten Präparates, aus der PZN abgeleitet. Ist eine PZN vorhanden, so muss diese hier angeben werden." />
-      <comment value="Der durch PZN vorgegebene Handelsname ist in code.text verpflichtend und in code.coding.PZN.display optional. Wenn es in display einen Eintrag gibt, muss er so auch in text enthalten sein." />
+      <max value="0" />
     </element>
     <element id="Medication.code.coding:ATC-DE">
       <path value="Medication.code.coding" />
       <sliceName value="ATC-DE" />
-      <short value="Anatomisch-Therapeutisch-Chemische (ATC) Klassifikation" />
-    </element>
-    <element id="Medication.code.coding:ATC-DE.system">
-      <path value="Medication.code.coding.system" />
-      <short value="CodeSystem für ATC-Klassifikationen" />
-      <fixedUri value="http://fhir.de/CodeSystem/bfarm/atc" />
-    </element>
-    <element id="Medication.code.coding:ATC-DE.code">
-      <path value="Medication.code.coding.code" />
-      <short value="Code der konkreten ATC-Klassifikation" />
-    </element>
-    <element id="Medication.code.coding:ATC-DE.display">
-      <path value="Medication.code.coding.display" />
-      <short value="Bedeutung der konkreten ATC-Klassifikation" />
-      <comment value="Der durch ATC-DE gegebene Eintrag ist in code.text verpflichtend und in code.coding.WG14.display optional. Wenn es in display einen Eintrag gibt, muss er so auch in text enthalten sein." />
+      <max value="0" />
     </element>
     <element id="Medication.code.coding:WG14">
       <path value="Medication.code.coding" />
       <sliceName value="WG14" />
-      <short value="WG14-Nummer" />
+      <max value="0" />
     </element>
-    <element id="Medication.code.coding:WG14.system">
+    <element id="Medication.code.coding:verordnungskategorieCode">
+      <path value="Medication.code.coding" />
+      <sliceName value="verordnungskategorieCode" />
+      <short value="Verordnungskategorie/Typ der Medikation" />
+      <min value="1" />
+      <max value="1" />
+      <patternCoding>
+        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_ERP_Medication_Type" />
+      </patternCoding>
+    </element>
+    <element id="Medication.code.coding:verordnungskategorieCode.system">
       <path value="Medication.code.coding.system" />
-      <short value="CodeSystem für WG14-Nummer" />
-      <fixedUri value="http://fhir.de/CodeSystem/abdata/wg14" />
+      <min value="1" />
+      <fixedUri value="https://fhir.kbv.de/CodeSystem/KBV_CS_ERP_Medication_Type" />
+      <mustSupport value="true" />
     </element>
-    <element id="Medication.code.coding:WG14.code">
+    <element id="Medication.code.coding:verordnungskategorieCode.version">
+      <path value="Medication.code.coding.version" />
+      <max value="0" />
+    </element>
+    <element id="Medication.code.coding:verordnungskategorieCode.code">
       <path value="Medication.code.coding.code" />
-      <short value="Code der konkreten WG14-Nummer" />
+      <short value="Kennzeichnung als Medikationstyp Wirkstoff" />
+      <min value="1" />
+      <fixedCode value="wirkstoff" />
+      <mustSupport value="true" />
     </element>
-    <element id="Medication.code.coding:WG14.display">
+    <element id="Medication.code.coding:verordnungskategorieCode.display">
       <path value="Medication.code.coding.display" />
-      <short value="Bedeutung der konkreten WG14-Nummer" />
-      <comment value="Der durch WG14 gegebene Eintrag ist in code.text verpflichtend und in code.coding.WG14.display optional. Wenn es in display einen Eintrag gibt, muss er so auch in text enthalten sein." />
+      <max value="0" />
+    </element>
+    <element id="Medication.code.coding:verordnungskategorieCode.userSelected">
+      <path value="Medication.code.coding.userSelected" />
+      <max value="0" />
     </element>
     <element id="Medication.code.text">
       <path value="Medication.code.text" />
-      <short value="Medikament als Freitext" />
-      <comment value="Die durch PZN, ATC-DE oder WG14 gegebenen Einträge sind in code.text verpflichtend und in code.coding.PZN/ATC-DE/WG14.display optional. Wenn es in display einen Eintrag gibt, muss er so auch in text enthalten sein." />
-      <min value="1" />
+      <max value="0" />
     </element>
     <element id="Medication.manufacturer">
       <path value="Medication.manufacturer" />
@@ -214,7 +207,7 @@
     </element>
     <element id="Medication.ingredient.item[x]">
       <path value="Medication.ingredient.item[x]" />
-      <short value="Wirkstoff in kodierter oder freitextlicher Form" />
+      <short value="Wirkstoff in kodierter, freitextlicher oder referenzierter Form" />
     </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept">
       <path value="Medication.ingredient.item[x]" />
@@ -224,6 +217,7 @@
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding">
       <path value="Medication.ingredient.item[x].coding" />
       <short value="Wirkstoff in kodierter Form" />
+      <max value="1" />
     </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:ASK">
       <path value="Medication.ingredient.item[x].coding" />
@@ -237,29 +231,17 @@
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:ATC-DE">
       <path value="Medication.ingredient.item[x].coding" />
       <sliceName value="ATC-DE" />
-      <short value="Anatomisch-Therapeutisch-Chemische (ATC) Klassifikation" />
-    </element>
-    <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:ATC-DE.system">
-      <path value="Medication.ingredient.item[x].coding.system" />
-      <patternUri value="http://fhir.de/CodeSystem/bfarm/atc" />
+      <max value="0" />
     </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:PZN">
       <path value="Medication.ingredient.item[x].coding" />
       <sliceName value="PZN" />
-      <short value="Pharmazentralnummer" />
-    </element>
-    <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:PZN.system">
-      <path value="Medication.ingredient.item[x].coding.system" />
-      <patternUri value="http://fhir.de/CodeSystem/ifa/pzn" />
+      <max value="0" />
     </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:WG14">
       <path value="Medication.ingredient.item[x].coding" />
       <sliceName value="WG14" />
-      <short value="WG14-Nummer" />
-    </element>
-    <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:WG14.system">
-      <path value="Medication.ingredient.item[x].coding.system" />
-      <patternUri value="http://fhir.de/CodeSystem/abdata/wg14" />
+      <max value="0" />
     </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.text">
       <path value="Medication.ingredient.item[x].text" />
