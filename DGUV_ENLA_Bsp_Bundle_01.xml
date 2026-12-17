@@ -419,6 +419,18 @@
                             <reference value="http://fhir.dguv.de/ENLA/Observation/f2e30a2a-9070-43aa-9bf2-307ad290eb95" />
                         </entry>
                     </section>
+                    <section>
+                        <code>
+                            <coding>
+                                <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                                <code value="THEM" />
+                                <display value="Therapieempfehlung" />
+                            </coding>
+                        </code>
+                        <entry>
+                            <reference value="http://fhir.dguv.de/ENLA/Observation/f2e30a2a-9070-43aa-9bf2-307ad290eb9566" />
+                        </entry>
+                    </section>
                     <!-- Entlassmanagement [RehaMassnahmen] -->
                     <section>
                         <code>
@@ -1969,6 +1981,53 @@
             </Observation>
         </resource>
     </entry>
+    <!-- ======= ENTRY 21a — Therapieempfehlung2 (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+    <entry>
+        <fullUrl value="http://fhir.dguv.de/ENLA/Observation/f2e30a2a-9070-43aa-9bf2-307ad290eb9566" />
+        <resource>
+            <Observation xmlns="http://hl7.org/fhir">
+                <id value="f2e30a2a-9070-43aa-9bf2-307ad290eb9566" />
+                <meta>
+                    <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Therapieempfehlung" />
+                </meta>
+
+                <text>
+                    <status value="generated" />
+                    <div xmlns="http://www.w3.org/1999/xhtml">
+                        <h1>Hier finden Sie ein Beispiel der Therapieempfehlung einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                    </div>
+                </text>
+
+                <!-- Observation status-->
+                <status value="final" />
+
+                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
+                <code>
+                    <coding>
+                        <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
+                        <code value="THE" />
+                        <display value="Therapieempfehlung" />
+                    </coding>
+                </code>
+
+                <!-- Referenz Versicherte Person -->
+                <subject>
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                </subject>
+
+                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
+                <effectiveDateTime value="2025-09-30T09:30:00+02:00" />
+
+                <!-- Behandelnde(-r) Ärtztin/Arzt-->
+                <performer>
+                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
+                </performer>
+
+                <!-- Freitext für Empfehlungen für weitere therapeutische und diagnostische Maßnahmen -->
+                <valueString value="Regelmässige Wundkontrollen, im Bereich des linken Oberarmes empfehlen wir eine funktionelle lastfreie Behandlung für 6 Wochen postoperationem, etc." />
+            </Observation>
+        </resource>
+    </entry>
     <!-- ======= ENTRY 22 — RehaMassnahmen (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/0f9b10f1-b311-49e8-b395-608303bdaa2d" />
@@ -2646,7 +2705,7 @@
                     </extension>
                     <extension url="Pflegekasse">
                         <valueReference>
-                            <reference value="urn:uuid:bf64ac16-926b-4082-968a-f7c088364b83" />
+                            <reference value="http://fhir.dguv.de/ENLA/Organization/bf64ac16-926b-4082-968a-f7c088364b83" />
                         </valueReference>
                     </extension>
                 </extension>
