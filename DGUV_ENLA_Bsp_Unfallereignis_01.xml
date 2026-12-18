@@ -2,14 +2,14 @@
 
 <!--
  Author: FMa / LSc
- Datum: 09.11.2026
+ Datum: 30.11.2026
 
  Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_Unfallereignis_01.xml" dient der Validierung
  folgenden Szenarios (Standardfall):
  
  P: Maximalbefüllung einer Instanz Unfallereignis (Meta-Daten, Narrativ, Pflegeunfall-Info
     ohne Auslösung Constraint dguv-pflegeunfall-1 (also Pflegeunfall: ja, Pflegekasse vorhanden),
-    Aktenzeichen, Berichtsstatus, Verletzungseinordnung, Referenz auf verunfallte Person, Unfallzeitpunkt,
+    Aktenzeichen, Berichtsstatus, Verletzungseinordnung (VAV), Referenz auf verunfallte Person, Unfallzeitpunkt,
     behandelnder Arzt, Unfallhergang, Beschwerden/Klagen, ausgeübte Tätigkeit, Beschäftigungsbeginn)
 -->
 
@@ -49,7 +49,7 @@
   <!-- Berichtsstatus -->
   <status value="final"/>
 
-  <!-- Beispiel Durchgangsarztverfahren  -->
+  <!-- Verletzungseinordnung - hier: Verletzungsartenverfahren (VAV) -->
   <code>
     <coding>
       <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-Verletzungsartenverzeichnis"/>

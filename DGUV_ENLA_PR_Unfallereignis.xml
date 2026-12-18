@@ -46,12 +46,14 @@
     </element>
     <element id="Observation.extension">
       <path value="Observation.extension" />
+      <min value="1" />
       <max value="1" />
       <mustSupport value="true" />
     </element>
     <element id="Observation.extension:Pflegeunfall">
       <path value="Observation.extension" />
       <sliceName value="Pflegeunfall" />
+      <min value="1" />
       <constraint>
         <key value="dguv-pflegeunfall-1" />
         <severity value="error" />
@@ -86,6 +88,10 @@
     </element>
     <element id="Observation.extension:Pflegeunfall.extension:Pflegekasse.value[x]">
       <path value="Observation.extension.extension.value[x]" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://fhir.dguv.de/ENLA/Organization/DGUV-ENLA-PR-Pflegekasse" />
+      </type>
       <mustSupport value="true" />
     </element>
     <element id="Observation.extension:Pflegeunfall.extension:Pflegekasse.value[x].reference">

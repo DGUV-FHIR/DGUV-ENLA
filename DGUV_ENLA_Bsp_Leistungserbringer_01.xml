@@ -2,7 +2,7 @@
 
 <!--
  Author: FMa / LSc
- Datum: 18.11.2026
+ Datum: 02.12.2026
 
  Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_Leistungserbringer_01.xml" dient der Validierung
  folgenden Szenarios (Standardfall):
@@ -41,9 +41,6 @@
     </identifier>
 
     <!-- Zahnarztnummer -->
-    <!-- Noch abhaken lassen: Im Profil DGUV_Basis/ENLA_PR_Leistungserbringer/OPER_PR_Autor in identifier:ZANR.type.coding.system
-         ein falsches CodeSystem in Pattern austauschen (auf drei Ebenen) !!!
-         Ist: "http://terminology.hl7.org/CodeSystem/v2-0203", Soll: "http://fhir.de/CodeSystem/identifier-type-de-basis" -->
     <identifier> 
         <type>
             <coding>
