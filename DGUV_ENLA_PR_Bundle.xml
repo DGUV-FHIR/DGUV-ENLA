@@ -15,6 +15,11 @@
   <baseDefinition value="http://hl7.org/fhir/StructureDefinition/Bundle" />
   <derivation value="constraint" />
   <differential>
+    <element id="Bundle">
+      <path value="Bundle" />
+      <short value="Zusammenstellung der Ressourcen des stationären Entlassberichts (ENLA)" />
+      <definition value="Dieses Profil definiert das FHIR-Document-Bundle für den stationären Entlassbericht (ENLA). Es enthält die Composition als ersten Eintrag sowie die für das vollständige Dokument erforderlichen referenzierten FHIR-Ressourcen." />
+    </element>
     <element id="Bundle.id">
       <path value="Bundle.id" />
       <min value="1" />

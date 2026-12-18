@@ -11,6 +11,10 @@
   <description value="Dieses CodeSystem enthält die Codes und Displays zur Kennzeichnung und Unterscheidung der die ENLA-Profile enthaltenden section-Slices im Composition-Profil." />
   <content value="complete" />
   <concept>
+    <code value="ARBG" />
+    <display value="Arbeitgeber" />
+  </concept>
+  <concept>
     <code value="ARUF" />
     <display value="Arbeitsunfähigkeit" />
   </concept>
@@ -61,6 +65,11 @@
   <concept>
     <code value="DISK" />
     <display value="Diagnostik" />
+  </concept>
+
+ <concept>
+    <code value="DOKM" />
+    <display value="Dokumentation" />
   </concept>
 
   <concept>
@@ -131,6 +140,10 @@
   <concept>
     <code value="PFKA" />
     <display value="Pflegekasse" />
+  </concept>
+  <concept>
+    <code value="PRAF" />
+    <display value="Prognose Arbeitsfähigkeit" />
   </concept>
   <concept>
     <code value="PRWT" />
