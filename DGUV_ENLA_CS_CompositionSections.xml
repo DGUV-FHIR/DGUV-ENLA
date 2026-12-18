@@ -11,6 +11,10 @@
   <description value="Dieses CodeSystem enthält die Codes und Displays zur Kennzeichnung und Unterscheidung der die ENLA-Profile enthaltenden section-Slices im Composition-Profil." />
   <content value="complete" />
   <concept>
+    <code value="ARBG" />
+    <display value="Arbeitgeber" />
+  </concept>
+  <concept>
     <code value="ARUF" />
     <display value="Arbeitsunfähigkeit" />
   </concept>
@@ -21,6 +25,10 @@
   <concept>
     <code value="AUBF" />
     <display value="Aufnahmebefunde" />
+  </concept>
+  <concept>
+    <code value="BHAG" />
+    <display value="Behandlung" />
   </concept>
   <concept>
     <code value="BEMS" />
@@ -55,12 +63,27 @@
     <display value="Diagnose - strukturiert" />
   </concept>
   <concept>
+    <code value="DISK" />
+    <display value="Diagnostik" />
+  </concept>
+
+ <concept>
+    <code value="DOKM" />
+    <display value="Dokumentation" />
+  </concept>
+
+  <concept>
     <code value="DORE" />
     <display value="Dokumentenreferenz" />
   </concept>
+
   <concept>
     <code value="ENBF" />
     <display value="Entlassbefunde" />
+  </concept>
+  <concept>
+    <code value="ETMG" />
+    <display value="Entlassmanagement" />
   </concept>
   <concept>
     <code value="HEMI" />
@@ -79,8 +102,16 @@
     <display value="Krankenkasse" />
   </concept>
   <concept>
+    <code value="LEED" />
+    <display value="Leistungserbringende" />
+  </concept>
+  <concept>
     <code value="LEST" />
     <display value="Leistungserbringer" />
+  </concept>
+  <concept>
+    <code value="MDKA" />
+    <display value="Medikation" />
   </concept>
   <concept>
     <code value="MDAM" />
@@ -95,6 +126,10 @@
     <display value="Medikationsinformation" />
   </concept>
   <concept>
+    <code value="MDKA" />
+    <display value="Medikation" />
+  </concept>
+  <concept>
     <code value="MDRZ" />
     <display value="Medikation - Rezeptur" />
   </concept>
@@ -107,6 +142,10 @@
     <display value="Pflegekasse" />
   </concept>
   <concept>
+    <code value="PRAF" />
+    <display value="Prognose Arbeitsfähigkeit" />
+  </concept>
+  <concept>
     <code value="PRWT" />
     <display value="Prognose Wiederaufnahme Tätigkeit" />
   </concept>
@@ -115,9 +154,15 @@
     <display value="Reha-Maßnahmen" />
   </concept>
   <concept>
+    <code value="STBH" />
+    <display value="Stationäre Behandlung" />
+  </concept>
+
+  <concept>
     <code value="STWG" />
     <display value="Stufenweise Wiedereingliederung" />
   </concept>
+
   <concept>
     <code value="THEM" />
     <display value="Therapieempfehlung" />
@@ -137,6 +182,10 @@
   <concept>
     <code value="UVTR" />
     <display value="Unfallversicherungsträger" />
+  </concept>
+  <concept>
+    <code value="VERS" />
+    <display value="Versicherung" />
   </concept>
   <concept>
     <code value="VSVH" />

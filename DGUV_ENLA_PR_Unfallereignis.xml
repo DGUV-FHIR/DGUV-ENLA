@@ -26,6 +26,19 @@
     </element>
     <element id="Observation.meta.profile">
       <path value="Observation.meta.profile" />
+      <slicing>
+        <discriminator>
+          <type value="value" />
+          <path value="$this" />
+        </discriminator>
+        <rules value="open" />
+      </slicing>
+      <min value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.meta.profile:enlaProfile">
+      <path value="Observation.meta.profile" />
+      <sliceName value="enlaProfile" />
       <min value="1" />
       <max value="1" />
       <fixedCanonical value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Unfallereignis" />
@@ -33,12 +46,14 @@
     </element>
     <element id="Observation.extension">
       <path value="Observation.extension" />
+      <min value="1" />
       <max value="1" />
       <mustSupport value="true" />
     </element>
     <element id="Observation.extension:Pflegeunfall">
       <path value="Observation.extension" />
       <sliceName value="Pflegeunfall" />
+      <min value="1" />
       <constraint>
         <key value="dguv-pflegeunfall-1" />
         <severity value="error" />
@@ -49,7 +64,7 @@
         <key value="dguv-pflegeunfall-2" />
         <severity value="error" />
         <human value="Wenn es sich um keinen Pflegeunfall handelt, darf die Referenz zur Pflegekasse nicht vorhanden sein." />
-        <expression value="(extension.where(url = 'Pflegeunfall').value = false) implies (extension.where(url = 'Pflegekasse').empty())" />
+        <expression value="(extension.where(url = 'Pflegeunfall').value = false) implies (extension('Pflegekasse').exists()).not()" />
       </constraint>
       <mustSupport value="true" />
     </element>
@@ -73,10 +88,26 @@
     </element>
     <element id="Observation.extension:Pflegeunfall.extension:Pflegekasse.value[x]">
       <path value="Observation.extension.extension.value[x]" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://fhir.dguv.de/ENLA/Organization/DGUV-ENLA-PR-Pflegekasse" />
+      </type>
       <mustSupport value="true" />
     </element>
     <element id="Observation.extension:Pflegeunfall.extension:Pflegekasse.value[x].reference">
       <path value="Observation.extension.extension.value[x].reference" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.identifier">
+      <path value="Observation.identifier" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.identifier.system">
+      <path value="Observation.identifier.system" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.identifier.value">
+      <path value="Observation.identifier.value" />
       <mustSupport value="true" />
     </element>
     <element id="Observation.status">
@@ -137,10 +168,6 @@
         <targetProfile value="http://fhir.dguv.de/ENLA/Patient/DGUV-ENLA-PR-VersichertePerson" />
       </type>
       <mustSupport value="true" />
-      <mapping>
-        <identity value="rim" />
-        <map value="participation[typeCode=RTGT]" />
-      </mapping>
     </element>
     <element id="Observation.subject.reference">
       <path value="Observation.subject.reference" />

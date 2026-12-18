@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ Author: LSc
+ Datum: 29.10.2026
+
+Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_BehandelndeEinrichtung_03.xml" dient der Validierung
+folgenden Szenarios:
+ 
+N: Ausgehend von Standardfall:
+Weglassung des line-Elements für Stadtteil -> Auslösung Constraint add-7
+-->
+
+<Organization xmlns="http://hl7.org/fhir">
+    <!--Meta-Daten-->
+    <id value="f952b0d1-bb04-402d-b0e6-cef800858f98" />
+    <meta>
+        <profile value="http://fhir.dguv.de/ENLA/Organization/DGUV-ENLA-PR-BehandelndeEinrichtung" />
+    </meta>
+
+    <!--Narrativ-->
+    <text>
+        <status value="generated"/>
+        <div xmlns="http://www.w3.org/1999/xhtml">
+            <h1>Hier finden Sie ein Beispiel der BehandelndeEinrichtung einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+        </div>
+    </text>    
+
+    <!--Identifikatoren der behandelnden Einrichtung-->
+    <!--Institutionskennzeichen (IKNR) - Slice "Institutionskennzeichen"-->
+    <identifier>
+        <type>
+            <coding>
+                <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+                <code value="XX" />
+                <display value="Organization identifier" />
+            </coding>
+        </type>
+        <system value="http://fhir.de/sid/arge-ik/iknr" />
+        <value value="260530784" />
+    </identifier>
+
+    <!-- Typ der behandelnden Einrichtung -->
+    <!-- Hier: Behandelnde Fachabteilung -->
+    <type>  
+        <coding>
+            <system value="http://fhir.de/CodeSystem/dkgev/Fachabteilungsschluessel" />
+            <version value="1.5.4" />
+            <code value="0100" />
+            <display value="Innere Medizin" />
+        </coding>
+    </type>
+
+    <!-- Name der behandelnden Einrichtung -->
+    <name value="Unfallkrankenhaus Frechen"/>
+
+    <!-- Kontaktdaten -->
+    <!-- Telefonnummer -->
+    <telecom>
+        <system value="phone"/>
+        <value value="+1-1234565789"/>
+    </telecom>
+
+    <!-- E-Mail -->
+    <telecom>
+        <system value="email"/>
+        <value value="irgendwer@ukh-fre.de"/>
+    </telecom>
+
+    <!--Adresse der behandelnden Einrichtung (Straßenanschrift) -->
+    <address>
+        <!-- Stadt-/Ortsteil (Erweiterung an Address) -->
+        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-precinct">
+          <valueString value="Zentrale Altstadt"/>
+        </extension>
+
+        <!-- Kennzeichnung als Straßenadresse -->
+        <type value="both"/>
+
+        <!--Adresszeile mit strukturierten Erweiterungen (Straße, Hausnummer, optionaler Zusatz) -->
+        <line value="Genesungsweg 4, Haus B">
+            <!-- Straßenname -->
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+                <valueString value="Genesungsweg"/>
+            </extension>
+
+            <!-- Hausnummer -->
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+                <valueString value="4"/>
+            </extension>
+    
+            <!--Adresszusatz (optional) -->
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-additionalLocator">
+              <valueString value="Haus B"/>
+            </extension>
+        </line>
+
+        <!-- KEINE Extra-Adresszeile für Stadt-/Ortsteil -->
+
+        <!-- Stadt/Ort -->
+        <city value="Frechen"/>
+
+        <!-- Postleitzahl -->
+        <postalCode value="50226"/>
+
+        <!-- Staat -->
+        <country value="DE"/>
+    </address>
+
+</Organization>

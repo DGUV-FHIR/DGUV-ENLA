@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+ Author: FMa / LSc
+ Datum: 29.10.2026
+
+ Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_DiagnoseFreitext_01.xml" dient der Validierung
+ folgenden Szenarios (Standardfall):
+ 
+ P: Maximalbefüllung einer Instanz DiagnoseFreitext (Meta-Daten, Narrativ,
+    Fraktur: ja, AO-Klassifikation, Freitextdiagnose, Ref. auf verunfallte Person)
+-->
+
+ <Condition xmlns="http://hl7.org/fhir">
+    <!--Meta-Daten-->
+    <id value="84507618-4ff5-46d9-9e61-8ab15c9ce2a4"/>
+    <meta>
+        <profile value="http://fhir.dguv.de/ENLA/Condition/DGUV-ENLA-PR-DiagnoseFreitext"/>
+    </meta>
+
+    <!--Narrativ-->
+    <text>
+        <status value="generated"/>
+        <div xmlns="http://www.w3.org/1999/xhtml">
+            <h1>Hier finden Sie ein Beispiel eines DiagnoseFreitextes.</h1>
+        </div>
+    </text>
+
+    <!--Frakturklassifikation-->
+    <extension url="http://fhir.dguv.de/Basis/Extension/DGUV-Basis-EX-Frakturklassifikation">
+        <!--Fraktur vorhanden?-->
+        <extension url="Fraktur">
+            <valueBoolean value="true"/> 
+        </extension>
+
+    <!--AO-Klassifikation-->
+        <extension url="AO-Klassifikation">
+            <valueString value="12A 12B 12C"/>
+        </extension>
+    </extension>
+
+    <!-- Freitextliche Diagnose -->
+    <code>
+        <text value="Hier steht der Freitext!"/>
+    </code>
+
+    <!-- Referenz auf die VersichertePerson -->
+    <subject>
+        <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>
+    </subject>
+</Condition>

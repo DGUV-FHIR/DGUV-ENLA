@@ -26,6 +26,19 @@
     </element>
     <element id="Medication.meta.profile">
       <path value="Medication.meta.profile" />
+      <slicing>
+        <discriminator>
+          <type value="value" />
+          <path value="$this" />
+        </discriminator>
+        <rules value="open" />
+      </slicing>
+      <min value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Medication.meta.profile:enlaProfile">
+      <path value="Medication.meta.profile" />
+      <sliceName value="enlaProfile" />
       <min value="1" />
       <max value="1" />
       <fixedCanonical value="http://fhir.dguv.de/ENLA/Medication/DGUV-ENLA-PR-MedikationRezeptur" />
@@ -33,11 +46,12 @@
     </element>
     <element id="Medication.code">
       <path value="Medication.code" />
+      <short value="Typ und Bezeichnung der Medikation" />
       <min value="1" />
     </element>
     <element id="Medication.code.coding">
       <path value="Medication.code.coding" />
-      <short value="Medikament in codierter Form" />
+      <short value="Verordnungskategorie/Typ der Medikation" />
       <min value="1" />
       <max value="1" />
     </element>
@@ -59,6 +73,7 @@
     <element id="Medication.code.coding:verordnungskategorieCode">
       <path value="Medication.code.coding" />
       <sliceName value="verordnungskategorieCode" />
+      <short value="Verordnungskategorie/Typ der Medikation" />
       <min value="1" />
       <max value="1" />
       <patternCoding>
@@ -91,7 +106,12 @@
     </element>
     <element id="Medication.code.text">
       <path value="Medication.code.text" />
-      <short value="Medikament als Freitext" />
+      <short value="Bezeichnung der Rezeptur" />
+      <comment value="Da der ENLA an Kostenträger geht und nicht an z. B. eine die Rezeptur umsetzende Apotheke, wird hier nur die Bezeichnung der Rezeptur angegeben, nicht aber die Rezeptur selbst." />
+    </element>
+    <element id="Medication.manufacturer">
+      <path value="Medication.manufacturer" />
+      <short value="Ausführende(r) der Rezeptur" />
     </element>
     <element id="Medication.manufacturer.display">
       <path value="Medication.manufacturer.display" />
@@ -105,6 +125,11 @@
       <path value="Medication.form.coding" />
       <sliceName value="EDQM" />
       <short value="Abgabeform im EDQM-Format" />
+    </element>
+    <element id="Medication.form.text">
+      <path value="Medication.form.text" />
+      <short value="Abgabeform als Freitext" />
+      <mustSupport value="true" />
     </element>
     <element id="Medication.ingredient">
       <path value="Medication.ingredient" />
@@ -138,44 +163,59 @@
     <element id="Medication.ingredient.item[x]">
       <path value="Medication.ingredient.item[x]" />
       <short value="Bestandteil" />
+      <mustSupport value="true" />
     </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept">
       <path value="Medication.ingredient.item[x]" />
       <sliceName value="itemCodeableConcept" />
-    </element>
-    <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding">
-      <path value="Medication.ingredient.item[x].coding" />
-      <slicing>
-        <discriminator>
-          <type value="type" />
-          <path value="$this" />
-        </discriminator>
-        <rules value="open" />
-      </slicing>
     </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:ASK">
       <path value="Medication.ingredient.item[x].coding" />
       <sliceName value="ASK" />
       <short value="ASK-Code" />
     </element>
+    <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:ASK.system">
+      <path value="Medication.ingredient.item[x].coding.system" />
+      <patternUri value="http://fhir.de/CodeSystem/ask" />
+    </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:ATC-DE">
       <path value="Medication.ingredient.item[x].coding" />
       <sliceName value="ATC-DE" />
       <short value="Anatomisch-Therapeutisch-Chemische (ATC) Klassifikation" />
+    </element>
+    <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:ATC-DE.system">
+      <path value="Medication.ingredient.item[x].coding.system" />
+      <patternUri value="http://fhir.de/CodeSystem/bfarm/atc" />
     </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:PZN">
       <path value="Medication.ingredient.item[x].coding" />
       <sliceName value="PZN" />
       <short value="Pharmazentralnummer" />
     </element>
+    <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:PZN.system">
+      <path value="Medication.ingredient.item[x].coding.system" />
+      <patternUri value="http://fhir.de/CodeSystem/ifa/pzn" />
+    </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:WG14">
       <path value="Medication.ingredient.item[x].coding" />
       <sliceName value="WG14" />
       <short value="WG14-Nummer" />
     </element>
+    <element id="Medication.ingredient.item[x]:itemCodeableConcept.coding:WG14.system">
+      <path value="Medication.ingredient.item[x].coding.system" />
+      <patternUri value="http://fhir.de/CodeSystem/abdata/wg14" />
+    </element>
     <element id="Medication.ingredient.item[x]:itemCodeableConcept.text">
       <path value="Medication.ingredient.item[x].text" />
       <short value="Freitextbeschreibung des Bestandteils" />
+    </element>
+    <element id="Medication.ingredient.strength.numerator.system">
+      <path value="Medication.ingredient.strength.numerator.system" />
+      <patternUri value="http://unitsofmeasure.org" />
+    </element>
+    <element id="Medication.ingredient.strength.denominator.system">
+      <path value="Medication.ingredient.strength.denominator.system" />
+      <patternUri value="http://unitsofmeasure.org" />
     </element>
   </differential>
 </StructureDefinition>

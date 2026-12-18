@@ -26,6 +26,19 @@
     </element>
     <element id="Medication.meta.profile">
       <path value="Medication.meta.profile" />
+      <slicing>
+        <discriminator>
+          <type value="value" />
+          <path value="$this" />
+        </discriminator>
+        <rules value="open" />
+      </slicing>
+      <min value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Medication.meta.profile:enlaProfile">
+      <path value="Medication.meta.profile" />
+      <sliceName value="enlaProfile" />
       <min value="1" />
       <max value="1" />
       <fixedCanonical value="http://fhir.dguv.de/ENLA/Medication/DGUV-ENLA-PR-MedikationArzneimittel" />
@@ -46,6 +59,7 @@
       <sliceName value="PZN" />
       <short value="Pharmazentralnummer" />
       <min value="1" />
+      <max value="1" />
     </element>
     <element id="Medication.code.coding:PZN.system">
       <path value="Medication.code.coding.system" />
@@ -99,7 +113,6 @@
       <path value="Medication.form.coding" />
       <sliceName value="kbvDarreichungsform" />
       <short value="Abgabeform als KBV-Darreichungsform" />
-      <min value="1" />
       <max value="1" />
       <patternCoding>
         <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM" />
@@ -128,6 +141,11 @@
     <element id="Medication.form.coding:kbvDarreichungsform.display">
       <path value="Medication.form.coding.display" />
       <min value="1" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Medication.form.text">
+      <path value="Medication.form.text" />
+      <short value="Abgabeform als Freitext" />
       <mustSupport value="true" />
     </element>
     <element id="Medication.amount.numerator.system">
