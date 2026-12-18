@@ -7,7 +7,7 @@
   <title value="MedikationsInformation" />
   <status value="draft" />
   <publisher value="Deutsche Gesetzliche Unfallversicherung e.V. (DGUV)" />
-  <description value="Dieses Profil bildet die Informationen zur Medikation ab, deren CodableConcept auf den drei Profilen “MedikationArzneimittel”, “MedikationRezeptur” und “MedikationWirkstoff” basiert." />
+  <description value="Dieses Profil bildet Informationen (Dosierung, ...) zu Medikationen der Typen “Arzneimittel”, “Rezeptur” und “Wirkstoff” ab, auf die es referenziert." />
   <fhirVersion value="4.0.1" />
   <kind value="resource" />
   <abstract value="false" />
@@ -229,10 +229,6 @@
       <short value="Verabreichungsweg in Codeform" />
       <max value="1" />
       <mustSupport value="true" />
-      <binding>
-        <strength value="extensible" />
-        <valueSet value="https://fhir.kbv.de/ValueSet/KBV_VS_MIO_PS_Route_of_Administration" />
-      </binding>
     </element>
     <element id="MedicationStatement.dosage:strukturierteDosierung.route.coding.system">
       <path value="MedicationStatement.dosage.route.coding.system" />
