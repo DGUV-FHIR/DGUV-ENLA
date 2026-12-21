@@ -29,7 +29,7 @@
     <!-- Status der Medikationsinformation -->
     <status value="active" />
 
-    <!-- Referenz auf Medikation Wirkstoff -->
+    <!-- Referenz auf Medikation Arzneimittel -->
     <medicationReference>
         <reference value="http://fhir.dguv.de/ENLA/Medication/4b28cbef-80e7-4838-b15b-b2d9dfc4461b"/>
     </medicationReference>
