@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Author: AFW Datum: Die vorliegende Beispiel Datei .... dient der Validierung der Datenaufnahme zu dem ...... Zu beachten ist dabei ... Durchzuführende Massnahmen: -->
+
+<!--
+ Author: AFWi / LSc
+ Datum: 21.12.2026
+
+ Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_Bundle_01.xml" dient der Validierung
+ folgenden Szenarios (Standardfall):
+ 
+ P: Maximalbefüllung (alle MustSupport-Attribute u. a.) einer Instanz Bundle (Meta-Daten, Identifier, Bundle-Typ,
+    Erstellungszeitpunkt, Entries: Composition, VersichertePerson, Autor, ...)
+-->
+
 <Bundle xmlns="http://hl7.org/fhir">
     <id value="5d75b64f-a8a1-49b8-8d33-bd16423b3e6e" />
     <meta>
@@ -9,14 +20,14 @@
     <identifier>
         <!-- Server Anteil der URL-->
         <system value="http://fhir.dguv.de/ENLA/NamingSystem/DGUV-ENLA-NS-Nachrichtenkennung" />
-        <value value="12345" />
+        <value value="12345" />     <!-- Wert ersetzen ???? -->
     </identifier>
 
     <!-- Dokumenten Art -->
     <type value="document" />
 
-    <!-- Zeitpunkt -->
-    <timestamp value="2025-06-10T12:00:00+01:00" />
+    <!-- Zeitpunkt Erstellung Bundle -->
+    <timestamp value="2026-12-21T12:00:00+01:00" />
 
     <!-- ======= ENTRY 00 — COMPOSITION ======= -->
     <entry>
@@ -182,6 +193,7 @@
                         </entry>
                     </section>
                 </section>
+
                 <!-- SECTION: Stationäre Behandlung { mit [] + [] } -->
                 <section>
                     <code>
@@ -191,6 +203,7 @@
                             <display value="Stationäre Behandlung" />
                         </coding>
                     </code>
+
                     <!-- Stationäre Behandlung [Aufenthaltsinformationen] -->
                     <section>
                         <code>
@@ -204,6 +217,7 @@
                             <reference value="http://fhir.dguv.de/ENLA/Encounter/a33633b7-ab47-4341-b4e9-c856bb5e5878" />
                         </entry>
                     </section>
+
                     <!-- Stationäre Behandlung [Diagnostik] -->
                     <section>
                         <code>
@@ -213,6 +227,7 @@
                                 <display value="Diagnostik" />
                             </coding>
                         </code>
+
                         <!-- Stationäre Behandlung | Diagnostik [Diagnose - Freitext] -->
                         <section>
                             <code>
@@ -226,6 +241,7 @@
                                 <reference value="http://fhir.dguv.de/ENLA/Condition/84507618-4ff5-46d9-9e61-8ab15c9ce2a4" />
                             </entry>
                         </section>
+
                         <!-- Stationäre Behandlung | Diagnostik [Diagnose - Strukturiert] -->
                         <section>
                             <code>
@@ -239,6 +255,7 @@
                                 <reference value="http://fhir.dguv.de/ENLA/Condition/9acff578-cca8-4f9c-9f58-49e5cb91bbab" />
                             </entry>
                         </section>
+
                         <!-- Stationäre Behandlung | Diagnostik [Aufnahmebefunde] -->
                         <section>
                             <code>
@@ -252,6 +269,7 @@
                                 <reference value="http://fhir.dguv.de/ENLA/Observation/d39c416d-e1a1-43fd-afef-2763fd66473e" />
                             </entry>
                         </section>
+
                         <!-- Stationäre Behandlung | Diagnostik [Konsiliarbefunde] -->
                         <section>
                             <code>
@@ -266,6 +284,7 @@
                             </entry>
                         </section>
                     </section>
+
                     <!-- Stationäre Behandlung [Behandlung] -->
                     <section>
                         <code>
@@ -275,6 +294,7 @@
                                 <display value="Behandlung" />
                             </coding>
                         </code>
+
                         <!-- Stationäre Behandlung | Behandlung [Therapie] -->
                         <section>
                             <code>
@@ -288,6 +308,7 @@
                                 <reference value="http://fhir.dguv.de/ENLA/Observation/2288ca98-76e8-4daf-bfb3-dd36c0efbb39" />
                             </entry>
                         </section>
+
                         <!-- Stationäre Behandlung | Behandlung [Behandlungsverlauf] -->
                         <section>
                             <code>
@@ -301,6 +322,7 @@
                                 <reference value="http://fhir.dguv.de/ENLA/Observation/0c6d28f5-2b67-4308-9d90-6a53ecd9ce7e" />
                             </entry>
                         </section>
+
                         <!-- Stationäre Behandlung | Behandlung [Medikation] -->
                         <section>
                             <code>
@@ -310,7 +332,8 @@
                                     <display value="Medikation" />
                                 </coding>
                             </code>
-                            <!-- Stationäre Behandlung | Behandlung | Medikation [MedikationsInformation] -->
+
+                            <!-- Stationäre Behandlung | Behandlung | Medikation [MedikationsInformation n. Arzneimittel] -->
                             <section>
                                 <code>
                                     <coding>
@@ -322,8 +345,36 @@
                                 <entry>
                                     <reference value="http://fhir.dguv.de/ENLA/MedicationStatement/cf72d600-1c4d-44bf-a8b3-ec100f1a4947" />
                                 </entry>
-
                             </section>
+
+                            <!-- Stationäre Behandlung | Behandlung | Medikation [MedikationsInformation n. Rezeptur] -->
+                            <section>
+                                <code>
+                                    <coding>
+                                        <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                                        <code value="MDIN" />
+                                        <display value="Medikationsinformation" />
+                                    </coding>
+                                </code>
+                                <entry>
+                                    <reference value="http://fhir.dguv.de/ENLA/MedicationStatement/cf72d600-1c4d-44bf-a8b3-ec100f1a4947-2" />
+                                </entry>
+                            </section>
+
+                            <!-- Stationäre Behandlung | Behandlung | Medikation [MedikationsInformation n. Wirkstoff] -->
+                            <section>
+                                <code>
+                                    <coding>
+                                        <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
+                                        <code value="MDIN" />
+                                        <display value="Medikationsinformation" />
+                                    </coding>
+                                </code>
+                                <entry>
+                                    <reference value="http://fhir.dguv.de/ENLA/MedicationStatement/cf72d600-1c4d-44bf-a8b3-ec100f1a4947-3" />
+                                </entry>
+                            </section>
+
                             <!-- Stationäre Behandlung | Behandlung | Medikation [MedikationArzneimittel] -->
                             <section>
                                 <code>
@@ -337,6 +388,7 @@
                                     <reference value="http://fhir.dguv.de/ENLA/Medication/4b28cbef-80e7-4838-b15b-b2d9dfc4461b" />
                                 </entry>
                             </section>
+
                             <!-- Stationäre Behandlung | Behandlung | Medikation [MedikationWirkstoff] -->
                             <section>
                                 <code>
@@ -349,8 +401,8 @@
                                 <entry>
                                     <reference value="http://fhir.dguv.de/ENLA/Medication/8947dca1-69fd-4184-a55f-8f7f32b0a914" />
                                 </entry>
-
                             </section>
+
                             <!-- Stationäre Behandlung | Behandlung | Medikation [MedikationRezeptur] -->
                             <section>
                                 <code>
@@ -363,8 +415,8 @@
                                 <entry>
                                     <reference value="http://fhir.dguv.de/ENLA/Medication/347b8239-6420-4b3a-a873-6b62e1fa1b0f" />
                                 </entry>
-
                             </section>
+
                             <!-- Stationäre Behandlung | Behandlung | Medikation [MedikationFreitext] -->
                             <section>
                                 <code>
@@ -377,13 +429,11 @@
                                 <entry>
                                     <reference value="http://fhir.dguv.de/ENLA/Medication/4c88e3c8-821d-40eb-87fa-1e129b3ccace" />
                                 </entry>
-
                             </section>
-
-
                         </section>
                     </section>
                 </section>
+
                 <!-- SECTION: Entlassmanagement { mit [] + [] } -->
                 <section>
                     <code>
@@ -393,6 +443,7 @@
                             <display value="Entlassmanagement" />
                         </coding>
                     </code>
+
                     <!-- Entlassmanagement [Entlassbefunde] -->
                     <section>
                         <code>
@@ -406,6 +457,7 @@
                             <reference value="http://fhir.dguv.de/ENLA/Observation/4f518fd0-15dd-471a-ab4e-fe5ab3fe979e" />
                         </entry>
                     </section>
+
                     <!-- Entlassmanagement [Therapieempfehlung] -->
                     <section>
                         <code>
@@ -431,6 +483,7 @@
                             <reference value="http://fhir.dguv.de/ENLA/Observation/f2e30a2a-9070-43aa-9bf2-307ad290eb9566" />
                         </entry>
                     </section>
+
                     <!-- Entlassmanagement [RehaMassnahmen] -->
                     <section>
                         <code>
@@ -444,6 +497,7 @@
                             <reference value="http://fhir.dguv.de/ENLA/Observation/0f9b10f1-b311-49e8-b395-608303bdaa2d" />
                         </entry>
                     </section>
+
                     <!-- Entlassmanagement [Heilmittel] -->
                     <section>
                         <code>
@@ -457,6 +511,7 @@
                             <reference value="http://fhir.dguv.de/ENLA/Observation/8d018e14-21b7-4982-b26f-d3b4812f7a1f" />
                         </entry>
                     </section>
+
                     <!-- Entlassmanagement [Hilfsmittel] -->
                     <section>
                         <code>
@@ -470,6 +525,7 @@
                             <reference value="http://fhir.dguv.de/ENLA/Observation/b77a0cc9-62ff-47c5-96b5-a964f313490d" />
                         </entry>
                     </section>
+
                     <!-- Entlassmanagement [BesondereMassnahmen] -->
                     <section>
                         <code>
@@ -483,6 +539,7 @@
                             <reference value="http://fhir.dguv.de/ENLA/Observation/3aecc20f-00e2-4d82-ae7b-a703118c9969" />
                         </entry>
                     </section>
+
                     <!-- Entlassmanagement [PrognoseArbeitsfaehigkeit] -->
                     <section>
                         <code>
@@ -492,6 +549,7 @@
                                 <display value="Prognose Arbeitsfähigkeit" />
                             </coding>
                         </code>
+
                         <!-- Entlassmanagement PrognoseArbeitsfaehigkeit [Arbeitsunfaehigkeit]-->
                         <section>
                             <code>
@@ -505,6 +563,7 @@
                                 <reference value="http://fhir.dguv.de/ENLA/Observation/bbc56617-923d-4076-8bad-43cd861031c7" />
                             </entry>
                         </section>
+
                         <!-- Entlassmanagement PrognoseArbeitsfaehigkeit [PrognoseWiederaufnahmeTaetigkeit]-->
                         <section>
                             <code>
@@ -518,6 +577,7 @@
                                 <reference value="http://fhir.dguv.de/ENLA/Observation/f8412800-04b9-446b-b83d-2d772af8099b" />
                             </entry>
                         </section>
+
                         <!-- Entlassmanagement PrognoseArbeitsfaehigkeit [StufenweiseWiedereingliederung]-->
                         <section>
                             <code>
@@ -532,6 +592,7 @@
                             </entry>
                         </section>
                     </section>
+
                     <!-- Entlassmanagement [WeiterbehandelnderArzt] -->
                     <section>
                         <code>
@@ -545,6 +606,7 @@
                             <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/ebd25191-272a-4a2f-9b52-8733963b32b8" />
                         </entry>
                     </section>
+
                     <!-- Entlassmanagement [WeiterbehandelnderOrganisation] -->
                     <section>
                         <code>
@@ -558,8 +620,8 @@
                             <reference value="http://fhir.dguv.de/ENLA/Organization/c9643334-ed27-4327-9eff-baff968982a0" />
                         </entry>
                     </section>
-
                 </section>
+
                 <!-- SECTION: Dokumentation { mit [DokumentenReferenz] + [Datenschutz] } -->
                 <section>
                     <code>
@@ -569,6 +631,7 @@
                             <display value="Dokumentation" />
                         </coding>
                     </code>
+
                     <!-- Dokumentation [DokumentenReferenz] -->
                     <section>
                         <code>
@@ -597,6 +660,7 @@
                         </entry>
                     </section>
                 </section>
+
                 <!-- SECTION: Unfallereignis -->
                 <section>
                     <code>
@@ -611,6 +675,7 @@
                         <reference value="http://fhir.dguv.de/ENLA/Observation/08b39f82-9dbf-4315-92f5-5f0011d37a5c" />
                     </entry>
                 </section>
+
                 <!-- SECTION: Arbeitgeber -->
                 <section>
                     <code>
@@ -627,121 +692,217 @@
             </Composition>
         </resource>
     </entry>
-    <!-- ======= ENTRY 01 — Versicherte Person (PATIENT) ======= -->
+
+    <!-- ======= ENTRY 01 — Versicherte Person (PATIENT) — Herkunft: DGUV_ENLA_Bsp_VersichertePerson_01 ======= -->
     <entry>
-        <!-- 1 -->
         <fullUrl value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
         <resource>
+
             <Patient xmlns="http://hl7.org/fhir">
-                <!-- Meta-Daten -->
-                <id value="482bb42d-a37b-45f7-8893-0abe669bd8ba" />
-                <meta>
-                    <profile value="http://fhir.dguv.de/ENLA/Patient/DGUV-ENLA-PR-VersichertePerson" />
-                </meta>
-
-                <!-- Narrativ -->
-                <text>
-                    <status value="generated" />
-                    <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
-                    </div>
-                </text>
-
-                <!-- Nationalität -->
-                <extension url="http://hl7.org/fhir/StructureDefinition/patient-nationality">
-                    <!--extension url="http://hl7.org/fhir/ValueSet/iso3166-1-2|4.0.1" -->
-                    <extension url="code">
-                        <valueCodeableConcept>
-                            <coding>
-                                <system value="urn:iso:std:iso:3166" />
-                                <code value="DE" />
-                                <display value="Germany" />
-                            </coding>
-                        </valueCodeableConcept>
-                    </extension>
-                    <extension url="period">
-                        <valuePeriod>
-                            <start value="2004-11-12" />
-                            <end value="2024-01-01" />
-                        </valuePeriod>
-                    </extension>
+              <!-- Meta-Daten -->
+              <id value="482bb42d-a37b-45f7-8893-0abe669bd8ba"/>
+              <meta>
+                <profile value="http://fhir.dguv.de/ENLA/Patient/DGUV-ENLA-PR-VersichertePerson"/>
+              </meta>
+            
+              <!-- Narrativ -->
+              <text>
+                <status value="generated"/>
+                <div xmlns="http://www.w3.org/1999/xhtml">
+                  <h1>Dies ist das Beispiel einer verunfallten Person entsprechend dem VersichertePerson-Profil der DGUV.</h1>
+                </div>
+              </text>
+              
+              <!-- Nationalität -->
+              <extension url="http://hl7.org/fhir/StructureDefinition/patient-nationality">
+              <!--extension url="http://hl7.org/fhir/ValueSet/iso3166-1-2|4.0.1" -->      
+                <extension url="code" >
+                    <valueCodeableConcept>
+                      <coding>
+                        <system value="urn:iso:std:iso:3166" />
+                        <code value="DE" />
+                        <display value="Germany" />
+                      </coding>
+                    </valueCodeableConcept>
                 </extension>
-
-                <!-- GKV Identifier -->
-                <!-- Validierung: Constraint wirft keinen Fehler, da GKV- und PKV-Identifier nicht gleichzeitig vorhanden sind. -->
-                <identifier>
-                    <type>
-                        <coding>
-                            <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
-                            <code value="KVZ10" />
-                        </coding>
-                    </type>
-                    <system value="http://fhir.de/sid/gkv/kvid-10" />
-                    <value value="S123456789" />
-                </identifier>
-
-                <!-- Name -->
-                <name>
-                    <use value="official" />
-                    <family value="Mustermann">
-                        <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
-                            <valueString value="Mustermann" />
-                        </extension>
-                    </family>
-                    <given value="Lionel" />
-                </name>
-
-                <!-- Kontaktdaten -->
-                <telecom>
-                    <system value="phone" />
-                    <value value="0049177/00000000" />
-                </telecom>
-
-                <!-- Geschlecht -->
-                <gender value="male" />
-
-                <!-- Geburtsdatum -->
-                <birthDate value="2004-11-12" />
-
-                <!-- Straßenadresse -->
+                 <extension url="period" >
+                  <valuePeriod>
+                    <start value="2004-11-12"/>
+                    <end value="2024-01-01"/>
+                  </valuePeriod>
+                </extension>
+              </extension>
+            
+              <!-- VersichertenId - Lebenslange Krankenversichertennummer -->
+              <identifier>
+                <type>
+                    <coding>
+                        <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                        <code value="KVZ10" />
+                    </coding>
+                </type>
+                <system value="http://fhir.de/sid/gkv/kvid-10" />
+                <value value="S123456789" />
+              </identifier>
+            
+              <!-- Patientennummer 1 - Krankenhausspezifisch -->
+              <identifier>
+                <type>
+                    <coding>
+                        <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+                        <code value="MR" />
+                    </coding>
+                </type>
+                <system value="http://marthakrankenhaus.de/patientennummern" />
+                <value value="MKH111111111" />
+              </identifier>
+            
+              <!-- Patientennummer 2 - Krankenhausspezifisch -->
+              <identifier>
+                <type>
+                    <coding>
+                        <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+                        <code value="MR" />
+                    </coding>
+                </type>
+                <system value="http://lazarusklinik.de/patientennummern" />
+                <value value="LKH222222222" />
+              </identifier>
+            
+              <!-- Versichertennummer_PKV -->
+              <identifier>
+                <type>
+                    <coding>
+                        <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                        <code value="PKV" />
+                    </coding>
+                </type>
+                <value value="S12874238" />
+                <assigner>
+                  <display value="AXA-Nummernvergabestelle" />
+                </assigner>
+              </identifier>
+            
+              <!--Namenszusatz, Name, Namensnachsatz, Vorsatzwort, Vorname, Präfix(-Qualifier) der versicherten Person-->
+              <name>
+                <use value="official" />
+            
+                <family value="Prof. Dr. Dr. Gräfin vom Auengrund jun. Univ. MdB">
+                  <extension url="http://fhir.de/StructureDefinition/humanname-namenszusatz">
+                    <valueString value="Gräfin" />
+                  </extension>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+                    <valueString value="Auengrund" />
+                  </extension>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-prefix">
+                    <valueString value="vom" />
+                  </extension>
+                </family>
+            
+                <given value="Kunigunde" />
+            
+                <prefix value="Prof. Dr. Dr.">
+                  <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+                    <valueCode value="AC" />
+                  </extension>
+                </prefix>
+            
+                <suffix value="jun." />
+                <suffix value="Univ." />
+                <suffix value="MdB" />
+            
+              </name>
+            
+              <!-- Kontaktdaten -->
+              <telecom>
+                <system value="phone"/>
+                <value value="0049177/00000000"/>
+              </telecom>
+            
+              <!-- Geschlecht -->
+              <gender value="male"/>
+            
+              <!-- Geburtsdatum -->
+              <birthDate value="2004-11-12"/>
+            
+                <!-- Adresse der versicherten Person -->
+                <!-- Straßenanschrift -->
                 <address>
-                    <type value="both" />
-                    <line value="Musterweg 1">
+                    <!-- Stadt-/Ortsteil -->
+                    <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-precinct">
+                      <valueString value="Zentrale Altstadt"/>
+                    </extension>
+            
+                    <!-- Kennzeichnung als Straßenadresse -->
+                    <type value="both"/>
+            
+                    <!--Adresszeile mit strukturierten Erweiterungen (Straße, Hausnummer, optionaler Zusatz) -->
+                    <line value="Musterweg 1, Terrasse">
+                        <!-- Straßenname -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
-                            <valueString value="Musterweg" />
+                            <valueString value="Musterweg"/>
                         </extension>
+            
+                        <!-- Hausnummer -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
-                            <valueString value="1" />
+                            <valueString value="1"/>
+                        </extension>
+                
+                        <!--Adresszusatz (optional) -->
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-additionalLocator">
+                          <valueString value="Terrasse"/>
                         </extension>
                     </line>
-                    <!-- Stadtteil für Straßenadresse -->
-                    <line value="Zentrale Altstadt" />
-
-                    <city value="Musterhausen" />
-                    <postalCode value="11111" />
-                    <country value="DE" />
+            
+                    <!-- Extra-Adresszeile für Stadt-/Ortsteil -->
+                    <line value="Zentrale Altstadt"/>
+            
+                    <!-- Stadt/Ort -->
+                    <city value="Musterhausen"/>
+            
+                    <!-- Postleitzahl -->
+                    <postalCode value="11111"/>
+            
+                    <!-- Staat -->
+                    <country value="DE"/>
                 </address>
-
+            
                 <!-- Postfachadresse -->
                 <address>
+                    <!-- Stadt-/Ortsteil -->
+                    <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-precinct">
+                      <valueString value="Zweites Postamt"/>
+                    </extension>
+            
+                    <!-- Kennzeichnung als Postfachadresse -->
                     <type value="postal" />
+            
+                    <!-- Postfachzeile mit strukturierter Erweiterung (Postfach) -->
                     <line value="Postfach 670525">
-                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-postBox">
-                            <valueString value="Postfach 670525" />
-                        </extension>
+                      <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-postBox">
+                        <valueString value="Postfach 670525" />
+                      </extension>
                     </line>
-
-                    <!-- Stadtteil für Postfachadresse -->
-                    <line value="Zweites Postamt" />
-
+            
+                    <!-- Extra-Adresszeile für Stadt-/Ortsteil der Postfachadresse -->
+                    <line value="Zweites Postamt"/>
+            
+                    <!-- Stadt/Ort -->
                     <city value="Musterhausen" />
+            
+                    <!-- Postleitzahl -->
                     <postalCode value="11117" />
+            
+                    <!-- Staat -->
                     <country value="DE" />
                 </address>
+            
             </Patient>
+
+
         </resource>
     </entry>
-    <!-- ======= ENTRY 02 — Autor (PRACTITIONER) — Herkunft: DGUV_ENLA_Bsp_Leistungserbringer_01 ======= -->
+    <!-- ======= ENTRY 02 — Autor (PRACTITIONER) — Herkunft: DGUV_ENLA_Bsp_Leistungserbringer_01 ======= LSc: noch offen ! -->
     <entry>
         <!-- 2 -->
         <fullUrl value="http://fhir.dguv.de/ENLA/Practitioner/53192032-6365-4659-8cc2-f9a7df67a466" />
@@ -787,76 +948,83 @@
             </Practitioner>
         </resource>
     </entry>
-    <!-- ======= ENTRY 03 — DArzt (PRACTITIONERROLE) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 03 — DArzt (PRACTITIONERROLE) — Herkunft: DGUV_ENLA_Bsp_DArzt_01 ======= -->
     <entry>
-        <!-- 03 -->
         <fullUrl value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
         <resource>
+
             <PractitionerRole xmlns="http://hl7.org/fhir">
-                <id value="93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
-                <meta>
-                    <profile value="http://fhir.dguv.de/ENLA/PractitionerRole/DGUV-ENLA-PR-DArzt" />
-                </meta>
-
-                <text>
-                    <status value="generated" />
-                    <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel des DArztes einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
-                    </div>
-                </text>
-
-                <!-- Behandelnde(-r) Ärtztin/Arzt-->
-                <practitioner>
-                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/53192032-6365-4659-8cc2-f9a7df67a466" />
-                </practitioner>
-
-                <!-- DArztOrganisation-->
-                <organization>
-                    <reference value="http://fhir.dguv.de/ENLA/Organization/cdc0ceec-dc27-44e5-a7c7-567a754dc912" />
-                </organization>
-
-                <!-- Rolle der Einrichtung-->
-                <code>
-                    <coding>
-                        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_Base_Role_Care" />
-                        <version value="1.7.0" />
-                        <code value="AD" />
-                        <display value="Ärztliche(r) DirektorIn" />
-                    </coding>
-                </code>
-
-                <!-- KBV Fachgruppe -->
-                <specialty>
-                    <coding>
-                        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_ARZTNRFACHGRUPPE" />
-                        <version value="1.03" />
-                        <code value="01" />
-                        <display value="Allgemeinmedizin" />
-                    </coding>
-                </specialty>
-
+              <!--Meta-Daten-->
+              <id value="93ad5198-d79b-4436-9e1e-aaa69acb2d08"/>
+              <meta>
+                <profile value="http://fhir.dguv.de/ENLA/PractitionerRole/DGUV-ENLA-PR-DArzt" />
+              </meta>
+            
+              <!--Narrativ-->
+              <text>
+                  <status value="generated"/>
+                  <div xmlns="http://www.w3.org/1999/xhtml">
+                    <h1>Hier finden Sie das Beispiel eines DArztes, der sich um die verunfallte Person kümmert.</h1>
+                  </div>
+              </text>
+            
+              <!-- Referenz auf den Leistungserbringer mit der Rolle D-Arzt -->
+              <practitioner>
+                <reference value="http://fhir.dguv.de/ENLA/Practitioner/53192032-6365-4659-8cc2-f9a7df67a466" />
+              </practitioner>
+            
+              <!-- Referenz auf die D-Arzt-Organisation -->
+              <organization>
+                <reference value="http://fhir.dguv.de/ENLA/Organization/cdc0ceec-dc27-44e5-a7c7-567a754dc912" />
+              </organization>
+            
+              <!-- Rolle des D-Arztes in der D-Arzt-Organisation (kein MustSupport im Profil) -->
+              <code>
+                <coding>
+                  <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_Base_Role_Care" />
+                  <version value="1.7.0" />
+                  <code value="AD" />
+                  <display value="&#196;rztliche(r) DirektorIn" />
+                </coding>
+              </code>
+            
+              <!-- KBV-Fachgruppe des D-Arztes (kein MustSupport im Profil) -->
+              <specialty>
+                <coding>
+                  <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_ARZTNRFACHGRUPPE" />
+                  <version value="1.03"/>
+                  <code value="01" />
+                  <display value="Allgemeinmedizin" />
+                </coding>
+              </specialty>
+            
             </PractitionerRole>
         </resource>
     </entry>
-    <!-- ======= ENTRY 04 — DArztOrganisation (ORGANISATION) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 04 — DArztOrganisation (ORGANISATION) — Herkunft: DGUV_ENLA_Bsp_DArztOrganisation_01 ======= -->
     <entry>
-        <!-- 35 -->
         <fullUrl value="http://fhir.dguv.de/ENLA/Organization/cdc0ceec-dc27-44e5-a7c7-567a754dc912" />
         <resource>
+
             <Organization xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="cdc0ceec-dc27-44e5-a7c7-567a754dc912" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Organization/DGUV-ENLA-PR-DArztOrganisation" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der DArztOrganisation einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel einer DArztOrganisation, durch die eine verunfallten Person zuerst behandelt wurde.</h1>
                     </div>
                 </text>
-
-                <!-- Identifikation DArzt Organisation -->
+            
+                <!-- Identifikatoren der D-Arzt-Organisation -->
+                <!-- Institutionskennzeichen (IKNR) -->
                 <identifier>
                     <type>
                         <coding>
@@ -868,70 +1036,142 @@
                     <system value="http://fhir.de/sid/arge-ik/iknr" />
                     <value value="123456789" />
                 </identifier>
-
-                <!-- Name der DArzt Organisation-->
-                <name value="Unfallkrankenhaus Berlin" />
-
-                <!-- telefonischer Kontakt -->
+            
+                <!-- Standortnummer -->
+                <!--identifier>
+                    <type>
+                        <coding>
+                            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_ENLA_identifier_type|1.7.0" />
+                            <code value="KSN" />
+                        </coding>
+                    </type>
+                    <system value="http://fhir.de/sid/dkgev/standortnummer" />
+                    <value value="243234999" />
+                </identifier-->
+            
+                <!-- Typ der D-Arzt-Organisation -->
+                <!-- Hier: Fachabteilung -->
+                <type>  
+                    <coding>
+                        <system value="http://fhir.de/CodeSystem/dkgev/Fachabteilungsschluessel" />
+                        <version value="1.5.4" />
+                        <code value="1600" />
+                        <display value="Unfallchirurgie" />
+                    </coding>
+                </type>
+            
+                <!-- Name der D-Arzt-Organisation -->
+                <name value="Unfallkrankenhaus Berlin"/>
+            
+                <!-- Kontaktdaten -->
+                <!-- Telefon -->
                 <telecom>
-                    <system value="phone" />
-                    <value value="+1-1234565789" />
+                    <system value="phone"/>
+                    <value value="+1-1234565789"/>
                 </telecom>
-
-                <!-- Vollständige Adresse -->
+            
+                <!-- 2. Telefonnummer -->
+                <telecom>
+                    <system value="phone"/>
+                    <value value="+1-1234565999"/>
+                </telecom>
+            
+                <!-- Adresse der D-Arzt-Organisation (Straßenanschrift) -->
                 <address>
-                    <type value="both" />
-                    <line value="Musterstraße 1">
+                    <!-- Stadt-/Ortsteil (Erweiterung an Address) -->
+                    <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-precinct">
+                      <valueString value="Nordteil"/>
+                    </extension>
+            
+                    <!-- Kennzeichnung als Straßenadresse -->
+                    <type value="both"/>
+            
+                    <!--Adresszeile mit strukturierten Erweiterungen (Straße, Hausnummer, optionaler Zusatz) -->
+                    <line value="Musterstraße 1, Hinterhaus">
+                        <!-- Straßenname -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
-                            <valueString value="Musterstraße" />
+                            <valueString value="Musterstraße"/>
                         </extension>
+            
+                        <!-- Hausnummer -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
-                            <valueString value="1" />
+                            <valueString value="1"/>
+                        </extension>
+                
+                        <!--Adresszusatz (optional) -->
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-additionalLocator">
+                          <valueString value="Hinterhaus"/>
                         </extension>
                     </line>
-                    <city value="Berlin" />
-                    <postalCode value="11111" />
-                    <country value="DE" />
+            
+                    <!-- Extra-Adresszeile für Stadt-/Ortsteil -->
+                    <line value="Nordteil"/>
+            
+                    <!-- Stadt/Ort -->
+                    <city value="Berlin"/>
+            
+                    <!-- Postleitzahl -->
+                    <postalCode value="11111"/>
+            
+                    <!-- Staat -->
+                    <country value="DE"/>
                 </address>
-
+            
                 <!-- Nicht Ärztlicher Kontakt -->
                 <contact>
                     <extension url="http://fhir.dguv.de/Basis/Extension/DGUV-Basis-EX-NichtAerztlicherAnsprechpartner">
+                        <!-- NICHT-ärztlicher Kontakt ? -->
                         <extension url="NichtAerztlicherKontakt">
-                            <valueBoolean value="true" />
+                            <valueBoolean value="true"/>
                         </extension>
+                        <!-- Funktionseinheit bei nicht-ärztlichen Kontakten -->
                         <extension url="Funktionseinheit">
-                            <valueString value="Physiotherapie" />
+                            <valueString value="Physiotherapie"/>
                         </extension>
                     </extension>
+            
+                    <!-- Name des Kontakts -->
+                    <name>
+                      <use value="official" />
+                      <!-- Nachname -->
+                      <family value="Müller" />
+                      <!-- Vorname -->
+                      <given value="Lieschen" />
+                    </name>
+            
                     <!-- telefonischer Kontakt -->
                     <telecom>
-                        <system value="phone" />
-                        <value value="+1-1234565789" />
+                        <system value="phone"/>
+                        <value value="+1-1234565789"/>
                     </telecom>
-                </contact>
-
+               </contact>
+               
             </Organization>
         </resource>
     </entry>
-    <!-- ======= ENTRY 05 — BehandelndeEinrichtung (ORGANISATION) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 05 — BehandelndeEinrichtung (ORGANISATION) — Herkunft: DGUV_ENLA_Bsp_BehandelndeEinrichtung_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Organization/f952b0d1-bb04-402d-b0e6-cef800858f98" />
         <resource>
+
             <Organization xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="f952b0d1-bb04-402d-b0e6-cef800858f98" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Organization/DGUV-ENLA-PR-BehandelndeEinrichtung" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
                         <h1>Hier finden Sie ein Beispiel der BehandelndeEinrichtung einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
                     </div>
-                </text>
-
-                <!-- Identifizierung der behandelnde Einrichtung-->
+                </text>    
+            
+                <!--Identifikatoren der behandelnden Einrichtung-->
+                <!--Institutionskennzeichen (IKNR) - Slice "Institutionskennzeichen"-->
                 <identifier>
                     <type>
                         <coding>
@@ -943,9 +1183,10 @@
                     <system value="http://fhir.de/sid/arge-ik/iknr" />
                     <value value="260530784" />
                 </identifier>
-
-                <!-- behandelnde Fachabteilung -->
-                <type>
+            
+                <!-- Typ der behandelnden Einrichtung -->
+                <!-- Hier: Behandelnde Fachabteilung -->
+                <type>  
                     <coding>
                         <system value="http://fhir.de/CodeSystem/dkgev/Fachabteilungsschluessel" />
                         <version value="1.5.4" />
@@ -953,55 +1194,90 @@
                         <display value="Innere Medizin" />
                     </coding>
                 </type>
-
-                <!-- Name der Einrichtung -->
-                <name value="Unfallkrankenhaus Frechen" />
-
-                <!-- Telefon contact-->
+            
+                <!-- Name der behandelnden Einrichtung -->
+                <name value="Unfallkrankenhaus Frechen"/>
+            
+                <!-- Kontaktdaten -->
+                <!-- Telefonnummer -->
                 <telecom>
-                    <system value="phone" />
-                    <value value="+1-1234565789" />
+                    <system value="phone"/>
+                    <value value="+1-1234565789"/>
                 </telecom>
-
-                <!-- Vollständige Adresse -->
+            
+                <!-- E-Mail -->
+                <telecom>
+                    <system value="email"/>
+                    <value value="irgendwer@ukh-fre.de"/>
+                </telecom>
+            
+                <!--Adresse der behandelnden Einrichtung (Straßenanschrift) -->
                 <address>
-                    <type value="both" />
-                    <line value="Genesungsweg 4">
+                    <!-- Stadt-/Ortsteil (Erweiterung an Address) -->
+                    <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-precinct">
+                      <valueString value="Zentrale Altstadt"/>
+                    </extension>
+            
+                    <!-- Kennzeichnung als Straßenadresse -->
+                    <type value="both"/>
+            
+                    <!--Adresszeile mit strukturierten Erweiterungen (Straße, Hausnummer, optionaler Zusatz) -->
+                    <line value="Genesungsweg 4, Haus B">
+                        <!-- Straßenname -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
-                            <valueString value="Genesungsweg" />
+                            <valueString value="Genesungsweg"/>
                         </extension>
+            
+                        <!-- Hausnummer -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
-                            <valueString value="4" />
+                            <valueString value="4"/>
+                        </extension>
+                
+                        <!--Adresszusatz (optional) -->
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-additionalLocator">
+                          <valueString value="Haus B"/>
                         </extension>
                     </line>
-                    <city value="Frechen" />
-                    <postalCode value="50226" />
-                    <country value="DE" />
+            
+                    <!-- Extra-Adresszeile für Stadt-/Ortsteil -->
+                    <line value="Zentrale Altstadt"/>
+            
+                    <!-- Stadt/Ort -->
+                    <city value="Frechen"/>
+            
+                    <!-- Postleitzahl -->
+                    <postalCode value="50226"/>
+            
+                    <!-- Staat -->
+                    <country value="DE"/>
                 </address>
-
-
+            
             </Organization>
         </resource>
     </entry>
-    <!-- ======= ENTRY 06 — Unfallversicherungstraeger (ORGANISATION) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 06 — Unfallversicherungstraeger (ORGANISATION) — Herkunft: DGUV_ENLA_Bsp_Unfallversicherungstraeger_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Organization/180f219f-97a8-486d-99d9-ed631fe4fc60" />
         <resource>
+
             <Organization xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="180f219f-97a8-486d-99d9-ed631fe4fc60" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Organization/DGUV-ENLA-PR-Unfallversicherungstraeger" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der Unfallversicherungstraeger einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                    <h1>Hier finden Sie das Beispiel eines Unfallversicherungsträgers für die verunfallte Person.</h1>
                     </div>
-                </text>
-
-
-                <!-- Institutionskennzeichen -->
+                </text> 
+            
+                <!-- Identifikatoren des Unfallversicherungstägers -->
+                <!-- Institutionskennzeichen (IKNR) -->
                 <identifier>
                     <type>
                         <coding>
@@ -1013,106 +1289,185 @@
                     <system value="http://fhir.de/sid/arge-ik/iknr" />
                     <value value="121192344" />
                 </identifier>
+            
+                <!-- Bezeichnung des Unfallversicherungsträgers -->
                 <name value="BG Verwaltung Berlin" />
+            
+                <!-- Kontaktdaten -->
+                <!-- Telefon -->
                 <telecom>
-                    <system value="phone" />
-                    <value value="030 77003-0" />
+            		<system value="phone"/>
+            		<value value="030 77003-0"/>
+            	</telecom>
+            
+                <!-- E-Mail -->
+                <telecom>
+                    <system value="email"/>
+                    <value value="irgendeine@bg-vw-ber.de"/>
                 </telecom>
+            
+                <!-- Adresse des Unfallversicherungsträgers (Straßenanschrift) -->
                 <address>
-                    <type value="both" />
-                    <line value="Markgrafenstraße 18">
-                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
-                            <valueString value="18" />
-                        </extension>
+                    <!-- Stadt-/Ortsteil (Erweiterung an Address) -->
+                    <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-precinct">
+                      <valueString value="Quartier Latin"/>
+                    </extension>
+            
+                    <!-- Kennzeichnung als Straßenadresse -->
+                    <type value="both"/>
+            
+                    <!--Adresszeile mit strukturierten Erweiterungen (Straße, Hausnummer, optionaler Zusatz) -->
+                    <line value="Markgrafenstraße 18, Besenkammer">
+                        <!-- Straßenname -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
-                            <valueString value="Markgrafenstraße." />
+                            <valueString value="Markgrafenstraße"/>
+                        </extension>
+            
+                        <!-- Hausnummer -->
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+                            <valueString value="18"/>
+                        </extension>
+                
+                        <!--Adresszusatz (optional) -->
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-additionalLocator">
+                          <valueString value="Besenkammer"/>
                         </extension>
                     </line>
-                    <city value="Berlin" />
-                    <postalCode value="10969" />
+            
+                    <!-- Extra-Adresszeile für Stadt-/Ortsteil -->
+                    <line value="Quartier Latin"/>
+            
+                    <!-- Stadt/Ort -->
+                    <city value="Berlin"/>
+            
+                    <!-- Postleitzahl -->
+                    <postalCode value="10969"/>
+            
+                    <!-- Staat -->
+                    <country value="DE"/>
                 </address>
+            
             </Organization>
-
         </resource>
     </entry>
-    <!-- ======= ENTRY 07 — Krankenkasse (ORGANISATION) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 07 — Krankenkasse (ORGANISATION) — Herkunft: DGUV_ENLA_Bsp_Krankenkasse_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Organization/446a540f-7d08-4926-98fe-2abd3094aa92" />
         <resource>
+
             <Organization xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="446a540f-7d08-4926-98fe-2abd3094aa92" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Organization/DGUV-ENLA-PR-Krankenkasse" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der Krankenkasse einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel einer Krankenkasse der verunfallten Person.</h1>
                     </div>
                 </text>
-
-
+            
                 <!--IK-Nummer-->
                 <identifier>
                     <type>
                         <coding>
-                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
-                            <code value="XX" />
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <code value="XX"/>
                             <display value="Organization identifier" />
-                        </coding>
+                         </coding>
                     </type>
-                    <system value="http://fhir.de/sid/arge-ik/iknr" />
-                    <value value="107202793" />
+                    <system value="http://fhir.de/sid/arge-ik/iknr"/>
+                    <value value="107202793"/>
                 </identifier>
-
+            
                 <!-- Bezeichnung der Krankenkasse-->
-                <name value="AOK Herzogtum Lauenburg" />
-
-                <!-- Telefon Kontakt Krankenkasse -->
+                <name value="AOK Herzogtum Lauenburg"/>
+            
+                <!-- Kontaktdaten -->
+                <!-- Telefon -->
                 <telecom>
-                    <system value="phone" />
-                    <value value="01771234" />
+                    <system value="phone"/>
+                    <value value="01771234"/>
                 </telecom>
-
-                <!-- Strassen Adresse der Krankenkasse und Postfach -->
+            
+                <!-- E-Mail -->
+                <telecom>
+                    <system value="email"/>
+                    <value value="irgendwer@aok-lb.de"/>
+                </telecom>
+            
+                <!-- Adresse der Krankenkasse (Straßenanschrift) -->
                 <address>
-                    <type value="both" />
-                    <line value="Hauptstr. 91">
+                    <!-- Stadt-/Ortsteil (Erweiterung an Address) -->
+                    <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-precinct">
+                      <valueString value="Vorstadt"/>
+                    </extension>
+            
+                    <!-- Kennzeichnung als Straßenadresse -->
+                    <type value="both"/>
+            
+                    <!--Adresszeile mit strukturierten Erweiterungen (Straße, Hausnummer, optionaler Zusatz) -->
+                    <line value="Hauptstraße 91, Souterrain">
+                        <!-- Straßenname -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
-                            <valueString value="Hauptstraße" />
+                            <valueString value="Hauptstraße"/>
                         </extension>
+            
+                        <!-- Hausnummer -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
-                            <valueString value="91" />
+                            <valueString value="91"/>
+                        </extension>
+                
+                        <!--Adresszusatz (optional) -->
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-additionalLocator">
+                          <valueString value="Souterrain"/>
                         </extension>
                     </line>
-                    <city value="Mölln" />
-                    <postalCode value="23879" />
-                    <country value="DE" />
+            
+                    <!-- Extra-Adresszeile für Stadt-/Ortsteil -->
+                    <line value="Vorstadt"/>
+            
+                    <!-- Stadt/Ort -->
+                    <city value="Mölln"/>
+            
+                    <!-- Postleitzahl -->
+                    <postalCode value="23879"/>
+            
+                    <!-- Staat -->
+                    <country value="DE"/>
                 </address>
-
-
+            
             </Organization>
         </resource>
     </entry>
-    <!-- ======= ENTRY 08 — Pflegekasse (ORGANISATION) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 08 — Pflegekasse (ORGANISATION) — Herkunft: DGUV_ENLA_Bsp_Pflegekasse_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Organization/bf64ac16-926b-4082-968a-f7c088364b83" />
         <resource>
+
             <Organization xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="bf64ac16-926b-4082-968a-f7c088364b83" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Organization/DGUV-ENLA-PR-Pflegekasse" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der MedikationsInformation einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel der Pflegekasse einer pflegebedürftigen Person, die durch die verunfallte Person gepflegt wurde.</h1>
                     </div>
                 </text>
-
-                <identifier>
+            
+                <!-- Identifikatoren der Pflegekasse -->
+                <!-- Institutionskennzeichen (IKNR) -->
+                  <identifier>
                     <type>
                         <coding>
                             <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
@@ -1123,292 +1478,357 @@
                     <system value="http://fhir.de/sid/arge-ik/iknr" />
                     <value value="999999999" />
                 </identifier>
-                <name value="Pflegekasse Nord-Ostwestfalen Süd" />
+            
+                <!-- Bezeichnung der Pflegekasse-->
+                <name value="Pflegekasse Nord-Ostwestfalen Süd"/>
+            
+                <!-- Kontaktdaten -->
+                <!-- Telefon -->
                 <telecom>
-                    <system value="phone" />
-                    <value value="01751234" />
+                    <system value="phone"/>
+                    <value value="01751234"/>
                 </telecom>
+            
+                <!-- E-Mail -->
+                <telecom>
+                    <system value="email"/>
+                    <value value="irgendeiner@pkk-nows.de"/>
+                </telecom>
+            
+                <!-- Adresse der Pflegekasse (Straßenanschrift) -->
                 <address>
-                    <type value="both" />
-                    <line value="Nebenstr. 82">
+                    <!-- Stadt-/Ortsteil (Erweiterung an Address) -->
+                    <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-precinct">
+                      <valueString value="Tiefstadt"/>
+                    </extension>
+            
+                    <!-- Kennzeichnung als Straßenadresse -->
+                    <type value="both"/>
+            
+                    <!--Adresszeile mit strukturierten Erweiterungen (Straße, Hausnummer, optionaler Zusatz) -->
+                    <line value="Nebenstraße 82, Balkon">
+                        <!-- Straßenname -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
-                            <valueString value="Nebenstraße" />
+                            <valueString value="Nebenstraße"/>
                         </extension>
+            
+                        <!-- Hausnummer -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
-                            <valueString value="82" />
+                            <valueString value="82"/>
+                        </extension>
+                
+                        <!--Adresszusatz (optional) -->
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-additionalLocator">
+                          <valueString value="Balkon"/>
                         </extension>
                     </line>
-                    <city value="Mölln" />
-                    <postalCode value="23879" />
-                    <country value="DE" />
+            
+                    <!-- Extra-Adresszeile für Stadt-/Ortsteil -->
+                    <line value="Tiefstadt"/>
+            
+                    <!-- Stadt/Ort -->
+                    <city value="Mölln"/>
+            
+                    <!-- Postleitzahl -->
+                    <postalCode value="23879"/>
+            
+                    <!-- Staat -->
+                    <country value="DE"/>
                 </address>
+            
             </Organization>
         </resource>
-
     </entry>
-    <!-- ======= ENTRY 09 — Versichertenverhältnis (COVERAGE) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 09 — Versichertenverhältnis (COVERAGE) — Herkunft: DGUV_ENLA_Bsp_VersichertenVerhaeltnis_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Coverage/75c6d854-876e-4b9d-8ea9-327a46c9c50f" />
         <resource>
+
             <Coverage xmlns="http://hl7.org/fhir">
+                <!-- Meta-Daten -->
                 <id value="75c6d854-876e-4b9d-8ea9-327a46c9c50f" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Coverage/DGUV-ENLA-PR-VersichertenVerhaeltnis" />
                 </meta>
-
-                <!-- Notwendige überprüfungen: Falls die verunfallte Person Familienversichert ist, muss überprüft werden: Das Element <extension url="Mitgliedsname"> muss existieren und das Element valueString value="Rudi Fahrad" /> muss einen String.length > 0 enthalten. -->
-                <extension url="http://fhir.dguv.de/Basis/Extension/DGUV-Basis-EX-Familienversicherung">
-                    <extension url="Familienversichert">
-                        <valueBoolean value="true" />
-                    </extension>
-                    <extension url="Mitgliedsname">
-                        <valueString value="Müller Peter" />
-                    </extension>
+            
+                <!-- Narrativ -->
+                <text>
+                    <status value="generated"/>
+                    <div xmlns="http://www.w3.org/1999/xhtml">
+                    <h1>Hier finden Sie das Beispiel eines Versichertenverhältnisses der verunfallten Person (Familienversicherung mit Mitgliedsname).</h1>
+                    </div>
+                </text>
+            
+                <!-- Angaben zum Versichertenverhältnis -->
+                <extension  url="http://fhir.dguv.de/Basis/Extension/DGUV-Basis-EX-Familienversicherung">
+                        <!-- Verunfallte Person über Familienversicherung versichert ? -->
+                        <extension url="Familienversichert">
+                            <valueBoolean value="true" />
+                        </extension>
+                        <!-- Name des Mitglieds in der Familienversicherung -->
+                        <extension url="Mitgliedsname">  
+                            <valueString value="Rudi Fahrad" />
+                        </extension>
                 </extension>
-
-                <!-- Ist es notwendig den Wert des status zu überprüfen? -->
-                <status value="active" />
-
-                <!-- Es muss sichergestellt werden, dass an dieser Stelle kein leer Eintrag vorliegt! Ferner muss der Eintrage die Form <reference value="http://fhir.dguv.de/ENLA/Patient/VersichertePerson" /> oder "Patient/f0f85552-7960-49ab-ad6f-666b3d71f94d" haben. -->
-                <!-- Es muss sichergestellt werden, dass an dieser Stelle kein leer Eintrag vorliegt! Ferner muss der Eintrage die Form <reference value="http://fhir.dguv.de/ENLA/Patient/VersichertePerson" /> oder "Patient/f0f85552-7960-49ab-ad6f-666b3d71f94d" haben. -->
+            
+                <!-- Status des Versichertenverhältnisses -->    
+                <status value="active"/>
+            
+                <!-- Referenz auf verunfallte, versorgte Person -->
                 <beneficiary>
                     <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
                 </beneficiary>
-                <!-- Es muss sichergestellt werden, dass an dieser Stelle kein leer Eintrag vorliegt! Ferner muss der Eintrage die Form <reference value="http://fhir.dguv.de/ENLA/Organization/Unfallversicherungstraeger" /> oder "Organization/f0f85552-7960-49ab-ad6f-666b3d71f94d" haben. -->
+            
+                <!-- Referenz auf Kostenträger / Unfallversicherungsträger -->
                 <payor>
-                    <reference value="http://fhir.dguv.de/ENLA/Organization/180f219f-97a8-486d-99d9-ed631fe4fc60" />
+                    <reference value="http://fhir.dguv.de/ENLA/Organization/180f219f-97a8-486d-99d9-ed631fe4fc60"/>
                 </payor>
             </Coverage>
         </resource>
     </entry>
-    <!-- ======= ENTRY 10 — Aufenthaltsinformationen (Encounter) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 10 — Aufenthaltsinformationen (Encounter) — Herkunft: DGUV_ENLA_Bsp_Aufenthaltsinformationen_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Encounter/a33633b7-ab47-4341-b4e9-c856bb5e5878" />
         <resource>
+
             <Encounter xmlns="http://hl7.org/fhir">
-                <!-- Meta-Daten -->
-                <id value="a33633b7-ab47-4341-b4e9-c856bb5e5878" />
-                <meta>
-                    <profile value="http://fhir.dguv.de/ENLA/Encounter/DGUV-ENLA-PR-Aufenthaltsinformationen" />
-                </meta>
-
-                <!-- Narrativ -->
-                <text>
-                    <status value="generated" />
-                    <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel stationärer Aufenthaltsinformationen entsprechend dem Profil Aufenthaltsinformationen der DGUV</h1>
-                        <p>Beispiel für einen abgeschlossenen stationären Aufenthalt mit Folgebehandlung und dokumentiertem Entlassungsgrund.</p>
-                    </div>
-                </text>
-
-                <!-- Fallnummer -->
-                <identifier>
-                    <type>
-                        <coding>
-                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
-                            <code value="VN" />
-                            <display value="Visit number" />
-                        </coding>
-                    </type>
-                    <system value="http://irgendwas.org/fhir/sid/fallnummer" />
-                    <value value="FALL-2026-0004711" />
-                </identifier>
-
-                <!-- Status des Aufenthalts -->
-                <status value="finished" />
-
-                <!-- Art des Aufenthalts -->
-                <class>
-                    <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode" />
-                    <code value="IMP" />
-                    <display value="inpatient encounter" />
-                </class>
-
-                <!-- Verweis auf die versicherte Person -->
-                <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
-                </subject>
-
-                <!-- Aufenthaltszeitraum -->
-                <period>
-                    <start value="2026-05-03" />
-                    <end value="2026-05-14" />
-                </period>
-
-                <!-- Details zum stationären Aufenthalt -->
-                <hospitalization>
-                    <!-- Aufnahmeart -->
-                    <admitSource>
-                        <coding>
-                            <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Aufnahmeart" />
-
-                            <code value="EB" />
-                            <display value="Erstbehandlung" />
-                        </coding>
-                        <text value="Stationäre Aufnahme Unfall ganz kurz zuvor." />
-                    </admitSource>
-
-                    <!-- Entlassungs- oder Verlegungsgrund -->
-                    <dischargeDisposition>
-                        <coding>
-                            <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-EntlassungsVerlegungsgrund" />
-                            <code value="01" />
-                            <display value="Behandlung regulär beendet" />
-                        </coding>
-                        <text value="Entlassung in die häusliche Weiterbehandlung." />
-                    </dischargeDisposition>
-                </hospitalization>
+              <!-- Meta-Daten -->
+              <id value="a33633b7-ab47-4341-b4e9-c856bb5e5878"/>
+              <meta>
+                <profile value="http://fhir.dguv.de/ENLA/Encounter/DGUV-ENLA-PR-Aufenthaltsinformationen"/>
+              </meta>
+            
+              <!-- Narrativ -->
+              <text>
+                <status value="generated"/>
+                <div xmlns="http://www.w3.org/1999/xhtml">
+                  <h1>Hier finden Sie ein Beispiel für stationäre Aufenthaltsinformationen entsprechend dem Profil Aufenthaltsinformationen der DGUV.</h1>
+                </div>
+              </text>
+            
+              <!-- Fallnummer -->
+              <identifier>
+                <type>
+                  <coding>
+                    <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                    <code value="VN"/>
+                    <display value="Visit number"/>
+                  </coding>
+                </type>
+                <system value="http://irgendwas.org/fhir/sid/fallnummer"/>
+                <value value="FALL-2026-0004711"/>
+              </identifier>
+            
+              <!-- Status des Aufenthalts -->
+              <status value="finished"/>
+            
+              <!-- Art des Aufenthalts -->
+              <class>
+                <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
+                <code value="IMP"/>
+                <display value="inpatient encounter"/>
+              </class>
+            
+              <!-- Verweis auf die versicherte Person -->
+              <subject>
+                <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>
+              </subject>
+            
+              <!-- Aufenthaltszeitraum -->
+              <period>
+                <start value="2026-05-03"/>
+                <end value="2026-05-14"/>
+              </period>
+            
+              <!-- Details zum stationären Aufenthalt -->
+              <hospitalization>
+                <!-- Aufnahmeart -->
+                <admitSource>
+                  <coding>
+                    <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Aufnahmeart"/>
+                    <code value="FB"/>
+                    <display value="Folgebehandlung"/>
+                  </coding>
+                  <text value="Stationäre Aufnahme zur weiterführenden Behandlung nach bereits eingeleiteter Erstversorgung in anderem Krankenhaus"/>
+                </admitSource>
+            
+                <!-- Entlassungs- oder Verlegungsgrund -->
+                <dischargeDisposition>
+                  <coding>
+                    <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-EntlassungsVerlegungsgrund"/>
+                    <code value="01"/>
+                    <display value="Behandlung regulär beendet"/>
+                  </coding>
+                  <text value="Entlassung in die häusliche Weiterbehandlung"/>
+                </dischargeDisposition>
+              </hospitalization>
             </Encounter>
         </resource>
     </entry>
-    <!-- ======= ENTRY 11 — DiagnoseFreitext (Condition) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 11 — DiagnoseFreitext (Condition) — Herkunft: DGUV_ENLA_Bsp_DiagnoseFreitext_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Condition/84507618-4ff5-46d9-9e61-8ab15c9ce2a4" />
         <resource>
 
             <Condition xmlns="http://hl7.org/fhir">
-                <id value="84507618-4ff5-46d9-9e61-8ab15c9ce2a4" />
+                <!--Meta-Daten-->
+                <id value="84507618-4ff5-46d9-9e61-8ab15c9ce2a4"/>
                 <meta>
-                    <profile value="http://fhir.dguv.de/ENLA/Condition/DGUV-ENLA-PR-DiagnoseFreitext" />
+                    <profile value="http://fhir.dguv.de/ENLA/Condition/DGUV-ENLA-PR-DiagnoseFreitext"/>
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
                         <h1>Hier finden Sie ein Beispiel eines DiagnoseFreitextes.</h1>
                     </div>
                 </text>
-
-                <!-- AO Klassifikation-->
+            
+                <!--Frakturklassifikation-->
                 <extension url="http://fhir.dguv.de/Basis/Extension/DGUV-Basis-EX-Frakturklassifikation">
+                    <!--Fraktur vorhanden?-->
                     <extension url="Fraktur">
-                        <valueBoolean value="true" />
+                        <valueBoolean value="true"/> 
                     </extension>
+            
+                <!--AO-Klassifikation-->
                     <extension url="AO-Klassifikation">
-                        <valueString value="12A 12B 12C" />
+                        <valueString value="12A 12B 12C"/>
                     </extension>
                 </extension>
-
+            
                 <!-- Freitextliche Diagnose -->
                 <code>
-                    <text value="Hier steht der Freitext!" />
+                    <text value="Hier steht der Freitext!"/>
                 </code>
-
+            
                 <!-- Referenz auf die VersichertePerson -->
                 <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>
                 </subject>
             </Condition>
         </resource>
     </entry>
-    <!-- ======= ENTRY 12 — DiagnoseStrukturiert (Condition) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 12 — DiagnoseStrukturiert (Condition) — Herkunft: DGUV_ENLA_Bsp_DiagnoseStrukturiert_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Condition/9acff578-cca8-4f9c-9f58-49e5cb91bbab" />
         <resource>
-            <Condition xmlns="http://hl7.org/fhir">
-                <id value="9acff578-cca8-4f9c-9f58-49e5cb91bbab" />
-                <meta>
-                    <profile value="http://fhir.dguv.de/ENLA/Condition/DGUV-ENLA-PR-DiagnoseStrukturiert" />
-                </meta>
 
+            <Condition xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
+                <id value="9acff578-cca8-4f9c-9f58-49e5cb91bbab"/>
+                <meta>
+                    <profile value="http://fhir.dguv.de/ENLA/Condition/DGUV-ENLA-PR-DiagnoseStrukturiert"/>
+                </meta>
+            
+               <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der DiagnoseStrukturiert einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel einer strukturierten Diagnose einer verunfallten Person.</h1>
                     </div>
                 </text>
-
+            
                 <!--clinicalStatus-->
                 <clinicalStatus>
-                    <coding>
-                        <system value="http://terminology.hl7.org/CodeSystem/condition-clinical" />
-                        <code value="active" />
-                        <display value="Active" />
-                    </coding>
+                  <coding>
+                    <system value="http://terminology.hl7.org/CodeSystem/condition-clinical"/>
+                    <code value="active"/>
+                    <display value="Active"/>
+                  </coding>
                 </clinicalStatus>
-
+            
                 <!--verificationStatus-->
                 <verificationStatus>
-                    <coding>
-                        <system value="http://terminology.hl7.org/CodeSystem/condition-ver-status" />
-                        <code value="confirmed" />
-                        <display value="Confirmed" />
-                    </coding>
+                  <coding>
+                    <system value="http://terminology.hl7.org/CodeSystem/condition-ver-status"/>
+                    <code value="confirmed"/>
+                    <display value="Confirmed"/>
+                  </coding>
                 </verificationStatus>
-
+            
                 <!-- Diagnosecode verpflichtend-->
                 <code>
                     <coding>
                         <!--Mehrfachcodierungs-Kennzeichen-->
                         <extension url="http://fhir.de/StructureDefinition/icd-10-gm-mehrfachcodierungs-kennzeichen">
-                            <valueCoding>
-                                <system value="http://fhir.de/CodeSystem/icd-10-gm-mehrfachcodierungs-kennzeichen" />
-                                <code value="*" />
-                            </valueCoding>
+                          <valueCoding>
+                            <system value="http://fhir.de/CodeSystem/icd-10-gm-mehrfachcodierungs-kennzeichen"/>
+                            <code value="*"/>
+                          </valueCoding>
                         </extension>
-
+            
                         <!--Seitenlokalisation-->
                         <extension url="http://fhir.de/StructureDefinition/seitenlokalisation">
-                            <valueCoding>
-                                <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_SEITENLOKALISATION" />
-                                <code value="R" />
-                            </valueCoding>
+                          <valueCoding>
+                            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_SEITENLOKALISATION"/>
+                            <code value="R"/>
+                          </valueCoding>
                         </extension>
-
+            
                         <!--Diagnosesicherheit-->
                         <extension url="http://fhir.de/StructureDefinition/icd-10-gm-diagnosesicherheit">
-                            <valueCoding>
-                                <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_DIAGNOSESICHERHEIT" />
-                                <code value="G" />
-                            </valueCoding>
+                          <valueCoding>
+                            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_DIAGNOSESICHERHEIT"/>
+                            <code value="G"/>
+                          </valueCoding>
                         </extension>
-
+            
                         <!--ICD-10-GM: System + Version-->
-                        <system value="http://fhir.de/CodeSystem/bfarm/icd-10-gm" />
-                        <version value="2025" />
-                        <code value="S06.0" />
-                        <display value="Gehirnerschütterung" />
+                        <system value="http://fhir.de/CodeSystem/bfarm/icd-10-gm"/>
+                        <version value="2025"/>
+                        <code value="S06.0"/>
+                        <display value="Gehirnerschütterung"/>
                     </coding>
                 </code>
-
+            
                 <!-- VersichertePerson Referenz -->
                 <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>
                 </subject>
-
+            
             </Condition>
         </resource>
     </entry>
-    <!-- ======= ENTRY 13 — Aufnahmebefunde (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 13 — Aufnahmebefunde (Observation) — Herkunft: DGUV_ENLA_Bsp_Aufnahmebefunde_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/d39c416d-e1a1-43fd-afef-2763fd66473e" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
+              <!--Meta-Daten-->
                 <id value="d39c416d-e1a1-43fd-afef-2763fd66473e" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Aufnahmebefunde" />
                 </meta>
-
+            
+              <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der Aufnahmebefunde einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel für einen Aufnahmebefund der verunfallten Person.</h1>
                     </div>
-                </text>
-
-                <!-- Observation status -->
+                </text> 
+            
+              <!-- Berichtsstatus -->
                 <status value="final" />
-
+            
                 <!-- Klassifikation des Befundtyps -->
                 <category>
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-BefundKategorie" />
-                        <code value="vitalparameter" />
-                        <display value="Vitalparameter" />
+                            <code value="vitalparameter" />
+                            <display value="Vitalparameter" />
                     </coding>
                 </category>
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
+            
+                <!-- Kennzeichnung des ENLA-Observationprofiltyps -->
                 <code>
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
@@ -1416,52 +1836,59 @@
                         <display value="Aufnahmebefund" />
                     </coding>
                 </code>
-
-                <!-- VersichertePerson Referenz -->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
                     <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
                 </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
-                <effectiveDateTime value="2025-09-30T09:30:00+02:00" />
-
-                <!-- Befund Narrativ -->
-                <valueString value="Befundergebnis" />
+            
+              <!-- Relevante(r) klinische(r) Zeit(Zeitraum) der Observation effective[x]-->
+                <effectiveDateTime value="2025-09-30T09:30:00+02:00"/>
+            
+              <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
+                <performer>
+                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08"/>
+                </performer>
+            
+                <!-- Befund als Freitext -->
+                <valueString value="Inhalt des Aufnahmebefundes als Freitext" />
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 13 — Konsiliarbefunde (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 14 — Konsiliarbefunde (Observation) — Herkunft: DGUV_ENLA_Bsp_Konsiliarbefunde_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/0a25be9c-af37-410b-bd43-6c7d3e1f1681" />
         <resource>
-            <Observation xmlns="http://hl7.org/fhir">
 
+            <Observation xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="0a25be9c-af37-410b-bd43-6c7d3e1f1681" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Konsiliarbefunde" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der Konsiliarbefunde einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel für einen Konsiliarbefund der verunfallten Person.</h1>
                     </div>
                 </text>
-
-
-                <!-- Observation status -->
+            
+                <!-- Berichtsstatus -->
                 <status value="final" />
-
+            
                 <!-- Klassifikation des Befundtyps -->
                 <category>
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-BefundKategorie" />
-                        <code value="vitalparameter" />
-                        <display value="Vitalparameter" />
+                            <code value="vitalparameter" />
+                            <display value="Vitalparameter" />
                     </coding>
                 </category>
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
+            
+                <!-- Kennzeichnung des ENLA-Observationprofiltyps -->
                 <code>
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
@@ -1469,57 +1896,77 @@
                         <display value="Konsiliarbefund" />
                     </coding>
                 </code>
-
-                <!-- VersichertePerson Referenz -->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
                     <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
                 </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
-                <effectiveDateTime value="2025-09-30T09:30:00+02:00" />
-
-                <!-- Befund Narrativ -->
-                <valueString value="Befundergebnis" />
+            
+                <!-- Relevante(r) klinische(r) Zeit(Zeitraum) der Observation effective[x]-->
+                <effectiveDateTime value="2025-09-30T09:30:00+02:00"/>
+            
+                <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
+                <performer>
+                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08"/>
+                </performer>
+            
+                <!-- Befund als Freitext -->
+                <valueString value="Inhalt des Konsiliarbefundes als Freitext" />
+                
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 14— Therapie (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 15 — Therapie (Observation) — Herkunft: DGUV_ENLA_Bsp_Therapie_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/2288ca98-76e8-4daf-bfb3-dd36c0efbb39" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="2288ca98-76e8-4daf-bfb3-dd36c0efbb39" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Therapie" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der Therapie einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel der Therapie einer verunfallten Person.</h1>
                     </div>
                 </text>
-
-                <status value="final" />
-                <code>
+            
+                <!-- Berichtsstatus -->
+                <status value="final"/>
+            
+                <!-- Kennzeichnung des ENLA-Observationprofiltyps -->
+                <code>  
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
                         <code value="TH" />
                         <display value="Therapie" />
                     </coding>
                 </code>
-
-                <!-- Referenz Versicherte Person -->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>
                 </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
-                <effectiveDateTime value="2025-09-30T09:30:00+02:00" />
-
-
-                <valueString value="neurologisches und inneres konsil">
-                    <!-- erster Eintrag -->
+            
+                <!-- Relevante(r) klinische(r) Zeit(Zeitraum) der Observation effective[x] -->
+                <effectiveDateTime value="2025-09-30T09:30:00+02:00"/>
+            
+                <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
+                <performer>
+                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
+                </performer>
+            
+                <!-- Angaben zur Therapie der verunfallten Person -->
+                <!-- Therapie als Freitext -->
+                <valueString value="Neurologisches und inneres Konsil" >
+            
+                <!-- Therapie 1 kodiert -->
                     <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-OPSCode">
                         <valueCodeableConcept>
                             <coding>
@@ -1529,7 +1976,8 @@
                             </coding>
                         </valueCodeableConcept>
                     </extension>
-                    <!-- zweiter Eintrag -->
+            
+                <!-- Therapie 2 kodiert -->
                     <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-OPSCode">
                         <valueCodeableConcept>
                             <coding>
@@ -1543,35 +1991,39 @@
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 15— Behandlungsverlauf (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 16 — Behandlungsverlauf (Observation) — Herkunft: DGUV_ENLA_Bsp_Behandlungsverlauf_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/0c6d28f5-2b67-4308-9d90-6a53ecd9ce7e" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="0c6d28f5-2b67-4308-9d90-6a53ecd9ce7e" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Behandlungsverlauf" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
                         <h1>Hier finden Sie ein Beispiel des Behandlungsverlauf einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
                     </div>
-                </text>
-
-                <!-- Besonderheiten im Behandlungsverlauf -->
+                </text>      
+            
+                <!-- 2 Besonderheiten im Behandlungsverlauf -->
                 <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-Besonderheiten">
                     <valueString value="Komplikation" />
                 </extension>
                 <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-Besonderheiten">
-                    <valueString value="Psychische Belastungssymtome nach dem Unfall" />
+                    <valueString value="Psychische Belastungssymptome nach dem Unfall" />
                 </extension>
-
-                <!-- Observation status -->
-                <status value="final" />
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
+            
+                <!-- Berichtsstatus -->
+                <status value="final"/>
+                
+                <!-- Kennzeichnung des ENLA-Observationprofiltyps -->
                 <code>
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
@@ -1579,305 +2031,868 @@
                         <display value="Behandlungsverlauf" />
                     </coding>
                 </code>
-
-
-                <!-- Versicherte Person -->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
                     <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
                 </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
-                <effectiveDateTime value="2025-09-30T09:30:00+02:00" />
-
-
-                <!-- Möglichkeit einen Freitext einzugeben -->
-                <valueString value="Eingabe eines Freitext" />
+            
+                <!-- Relevante(r) klinische(r) Zeit(Zeitraum) der Observation effective[x]-->
+                <effectiveDateTime value="2025-09-30T09:30:00+02:00"/>
+            
+                <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
+                <performer>
+                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
+                </performer>
+            
+                <!-- Behandlungsverlauf als Freitext -->
+                <valueString value="Beschreibung des Behandlungsverlaufs als Freitext" />
+            
+                <!-- Optional: Referenz auf OP-Bericht, falls vorhanden -->
+                <derivedFrom>
+                    <reference value="http://fhir.dguv.de/ENLA/DocumentReference/c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
+                </derivedFrom>
+            
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 16— MedikationsInformation (MedicationStatement) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 17-0 — MedikationsInformation (MedicationStatement) zu Arzneimittel — Herkunft: DGUV_ENLA_Bsp_MedikationsInformation_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/MedicationStatement/cf72d600-1c4d-44bf-a8b3-ec100f1a4947" />
         <resource>
+
             <MedicationStatement xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="cf72d600-1c4d-44bf-a8b3-ec100f1a4947" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/MedicationStatement/DGUV-ENLA-PR-MedikationsInformation" />
                 </meta>
-
+            
+                <!-- Narrativ -->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der MedikationsInformation einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel einer MedikationsInformation für eine verunfallte Person mit Referenz auf MedikationArzneimittel</h1>
                     </div>
                 </text>
-
-                <!-- Medikation status-->
+            
+                <!-- Status der Medikationsinformation -->
                 <status value="active" />
-
-                <!-- Referenz zum Medikation Arzneimittel -->
+            
+                <!-- Referenz auf Medikation Arzneimittel -->
                 <medicationReference>
-                    <reference value="http://fhir.dguv.de/ENLA/Medication/4b28cbef-80e7-4838-b15b-b2d9dfc4461b" />
+                    <reference value="http://fhir.dguv.de/ENLA/Medication/4b28cbef-80e7-4838-b15b-b2d9dfc4461b"/>
                 </medicationReference>
-
-                <!-- Referenz zur Versicherten Person -->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>     
                 </subject>
-
-                <!-- Dosage zum Medikation Arzneimittel -->
+                 
+                <!-- Dosierungen zur Medikation Arzneimittel -->
+                <!-- 1. strukturierte Dosierung: spätnachmittags -->
                 <dosage>
+                    <!-- Kennzeichnung als strukturierte Dosierung -->
                     <text value="Strukturierte Dosierung" />
+                    <!-- Konkrete Anwendungshinweise für Patienten -->
+                    <patientInstruction value="Die Einnahmehinweise zum Wirkstoff bitte genau einhalten. Keine Selbstmedikation !" />
+            
+                    <!-- Zeit, wann das Medikament verabreicht werden soll -->
                     <timing>
                         <code>
+                            <!-- Kodierte Beschreibung der Zeitangaben -->
+                            <coding>
+                                <system value="http://hl7.org/fhir/event-timing" />
+                                <version value="4.0.1" />
+                                <code value="AFT.late" />
+                                <display value="Late Afternoon">
+                                    <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-AnzeigenameDeutsch">
+                                        <valueString value="spätnachmittags" />
+                                    </extension>
+                                </display>
+                            </coding>
+                        </code>
+                    </timing>
+            
+                    <!-- Verabreichungsweg -->
+                    <route>
+                        <!-- Kodierte Beschreibung des Verabreichungswegs -->
+                        <coding>
+                                <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_Route_of_Administration_German" />
+                                <version value="1.0.0" />
+                                <code value="intramuskulaer" />
+                                <display value="intramuskulär" />
+                        </coding>
+                        <!-- Freitextbeschreibung des Verabreichungswegs -->
+                        <text value="In den Muskel spritzen!" />
+                    </route>
+            
+                    <!-- Menge des verabreichten Medikaments -->
+                    <doseAndRate>
+                        <doseQuantity>
+                            <value value="17.9" />
+                            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BMP_DOSIEREINHEIT" />
+                            <code value="b" />
+                        </doseQuantity>
+                    </doseAndRate>
+                </dosage>
+            
+                <!-- 2. strukturierte Dosierung: frühabends -->
+                <dosage>
+                    <!-- Kennzeichnung als strukturierte Dosierung -->
+                    <text value="Strukturierte Dosierung" />
+                    <!-- Konkrete Anwendungshinweise für Patienten -->
+                    <patientInstruction value="Die Einnahmehinweise bitte besonders genau einhalten !" />
+            
+                    <!-- Zeit, wann das Medikament verabreicht werden soll -->
+                    <timing>
+                        <code>
+                            <!-- Kodierte Beschreibung der Zeitangaben -->
+                            <coding>
+                                <system value="http://hl7.org/fhir/event-timing" />
+                                <version value="4.0.1" />
+                                <code value="EVE.early" />
+                                <display value="Early Evening">
+                                    <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-AnzeigenameDeutsch">
+                                        <valueString value="frühabends" />
+                                    </extension>
+                                </display>
+                            </coding>
+                        </code>
+                    </timing>
+            
+                    <!-- Verabreichungsweg -->
+                    <route>
+                        <!-- Kodierte Beschreibung des Verabreichungswegs -->
+                        <coding>
+                                <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_Route_of_Administration_German" />
+                                <version value="1.0.0" />
+                                <code value="nasal" />
+                                <display value="nasal" />
+                        </coding>
+                        <!-- Freitextbeschreibung des Verabreichungswegs -->
+                        <text value="Zerreiben und dann schnupfen !" />
+                    </route>
+            
+                    <!-- Menge des verabreichten Medikaments -->
+                    <doseAndRate>
+                        <doseQuantity>
+                            <value value="4.5" />
+                            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BMP_DOSIEREINHEIT" />
+                            <code value="8" />
+                        </doseQuantity>
+                    </doseAndRate>
+                </dosage>
+            
+                <!-- Freitextlich beschriebene Dosierung -->
+                <dosage>
+                    <!-- Freitextbeschreibung der Dosierung -->
+                    <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-DosierungFreitext">
+                        <valueString value="Freitextliche Dosierungsbeschreibung einer MedikationRezeptur z. B. mit Einnahmehinweisen, Zeiten, Verabreichungsweg, Mengen, ..." />
+                    </extension>
+                    <!-- Kennzeichnung als Freitext-Dosierung -->
+                    <text value="Freitextliche Dosierung" />
+                </dosage>
+            
+            </MedicationStatement>
+        </resource>
+    </entry>
+
+    <!-- ======= ENTRY 17-1 — MedikationArzneimittel (Medication) — Herkunft: DGUV_ENLA_Bsp_Arzneimittel_01 ======= -->
+    <entry>
+        <fullUrl value="http://fhir.dguv.de/ENLA/Medication/4b28cbef-80e7-4838-b15b-b2d9dfc4461b" />
+        <resource>
+
+            <Medication xmlns="http://hl7.org/fhir">
+              <!--Meta-Daten-->
+              <id value="4b28cbef-80e7-4838-b15b-b2d9dfc4461b" />
+              <meta>
+                  <profile value="http://fhir.dguv.de/ENLA/Medication/DGUV-ENLA-PR-MedikationArzneimittel" />
+              </meta>
+            
+              <!-- Narrativ -->
+              <text>
+                <status value="generated"/>
+                <div xmlns="http://www.w3.org/1999/xhtml">
+                  <h1>Hier finden Sie das Beispiel der Beschreibung einer Medikation als Arzneimittel für eine verunfallte Person.</h1>
+                </div>
+              </text>
+            
+              <!-- Dokumentation der Medikation -->
+              <!-- Medikament in codierter und Freitextform -->
+              <code>
+                <!-- PZN / Pharmazentralnummer (Arzneimittel/Medikament) -->
+                <coding>
+                  <system value="http://fhir.de/CodeSystem/ifa/pzn"/>
+                  <code value="01406632"/>
+                  <display value="ASPIRIN PLUS C, 10 St"/>
+                </coding>
+            
+                <!-- Beschreibung der Wirkstoffe als Freitext -->
+                <text value="Schmerzstillendes, fiebersenkendes und entzündungshemmendes Arzneimittel"/>
+              </code>
+            
+              <!-- Status der Medikation -->
+              <status value="active"/>
+            
+              <!-- Hersteller als Freitext -->
+              <manufacturer>
+                <display value="Bayer Vital GmbH"/>
+              </manufacturer>
+            
+              <!--Abgabeform-->
+              <form>
+                <!--Abgabeform im EDQM-Format -->
+                <coding>
+                  <system value="http://standardterms.edqm.eu"/>
+                  <code value="10222000"/>
+                  <display value="Effervescent tablet"/>
+                </coding>
+            
+                <!--Abgabeform als kbvDarreichungsform -->
+                <coding>
+                  <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM" />
+                  <version value="1.15"/>
+                  <code value="BTA"/>
+                  <display value="Brausetabletten"/>
+                </coding>
+            
+                <!--Abgabeform als Freitext -->
+                <text value="In Wasser sich sprudelnd auflösende Tablette"/>
+              </form>
+            
+              <!--Menge-->
+              <amount>
+                <numerator>
+                  <value value="5.73"/>
+                  <unit value="Gramm"/>
+                  <system value="http://unitsofmeasure.org"/>
+                  <code value="g"/>
+                </numerator>
+                <denominator>
+                  <value value="3.69"/>
+                  <unit value="kilogram"/>
+                  <system value="http://unitsofmeasure.org"/>
+                  <code value="kg"/>
+                </denominator>
+              </amount>
+            
+              <!-- Angaben zur Charge -->
+              <batch>
+                <!-- Chargennummer als Freitext -->
+                <lotNumber value="DE-MU-2026-09"/>
+              </batch>
+            </Medication>
+        </resource>
+    </entry>
+
+    <!-- ======= ENTRY 18-0 — MedikationsInformation (MedicationStatement) zu Rezeptur — Herkunft: DGUV_ENLA_Bsp_MedikationsInformation_02 ======= -->
+    <entry>
+        <fullUrl value="http://fhir.dguv.de/ENLA/MedicationStatement/cf72d600-1c4d-44bf-a8b3-ec100f1a4947-2" />
+        <resource>
+
+            <MedicationStatement xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
+                <id value="cf72d600-1c4d-44bf-a8b3-ec100f1a4947-2" />
+                <meta>
+                    <profile value="http://fhir.dguv.de/ENLA/MedicationStatement/DGUV-ENLA-PR-MedikationsInformation" />
+                </meta>
+            
+                <!-- Narrativ -->
+                <text>
+                    <status value="generated"/>
+                    <div xmlns="http://www.w3.org/1999/xhtml">
+                        <h1>Hier finden Sie das Beispiel einer MedikationsInformation für eine verunfallte Person mit Referenz auf MedikationRezeptur</h1>
+                    </div>
+                </text>
+            
+                <!-- Status der Medikationsinformation -->
+                <status value="active" />
+            
+                <!-- Referenz auf Medikation Rezeptur -->
+                <medicationReference>
+                    <reference value="http://fhir.dguv.de/ENLA/Medication/347b8239-6420-4b3a-a873-6b62e1fa1b0f"/>
+                </medicationReference>
+            
+                <!-- Referenz auf versicherte Person -->
+                <subject>
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>     
+                </subject>
+                 
+                <!-- Dosierungen zur Medikation Rezeptur -->
+                <!-- 1. strukturierte Dosierung: morgens -->
+                <dosage>
+                    <!-- Kennzeichnung als strukturierte Dosierung -->
+                    <text value="Strukturierte Dosierung" />
+                    <!-- Konkrete Anwendungshinweise für Patienten -->
+                    <patientInstruction value="Die Einnahmehinweise bitte genau einhalten. Keine Selbstmedikation !" />
+            
+                    <!-- Zeit, wann das Medikament verabreicht werden soll -->
+                    <timing>
+                        <code>
+                            <!-- Kodierte Beschreibung der Zeitangaben -->
                             <coding>
                                 <system value="http://hl7.org/fhir/event-timing" />
                                 <version value="4.0.1" />
                                 <code value="MORN" />
                                 <display value="Morning">
                                     <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-AnzeigenameDeutsch">
-                                        <valueString value="Morgens" />
+                                        <valueString value="morgens" />
                                     </extension>
                                 </display>
                             </coding>
                         </code>
                     </timing>
+            
+                    <!-- Verabreichungsweg -->
                     <route>
+                        <!-- Kodierte Beschreibung des Verabreichungswegs -->
                         <coding>
-                            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_Route_of_Administration_German" />
-                            <version value="1.0.0" />
-                            <code value="oral" />
-                            <display value="oral" />
+                                <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_Route_of_Administration_German" />
+                                <version value="1.0.0" />
+                                <code value="oral" />
+                                <display value="oral" />
                         </coding>
+                        <!-- Freitextbeschreibung des Verabreichungswegs -->
+                        <text value="In den Mund damit und dann runterschlucken!" />
                     </route>
-
+            
+                    <!-- Menge des verabreichten Medikaments -->
                     <doseAndRate>
                         <doseQuantity>
-                            <value value="500" />
-                            <unit value="mg" />
+                            <value value="2.5" />
                             <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BMP_DOSIEREINHEIT" />
-                            <code value="mg" />
+                            <code value="j" />
                         </doseQuantity>
                     </doseAndRate>
                 </dosage>
+            
+                <!-- 2. strukturierte Dosierung: abends -->
+                <dosage>
+                    <!-- Kennzeichnung als strukturierte Dosierung -->
+                    <text value="Strukturierte Dosierung" />
+                    <!-- Konkrete Anwendungshinweise für Patienten -->
+                    <patientInstruction value="Die Einnahmehinweise bitte ungefähr einhalten !" />
+            
+                    <!-- Zeit, wann das Medikament verabreicht werden soll -->
+                    <timing>
+                        <code>
+                            <!-- Kodierte Beschreibung der Zeitangaben -->
+                            <coding>
+                                <system value="http://hl7.org/fhir/event-timing" />
+                                <version value="4.0.1" />
+                                <code value="NIGHT" />
+                                <display value="Night">
+                                    <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-AnzeigenameDeutsch">
+                                        <valueString value="nachts" />
+                                    </extension>
+                                </display>
+                            </coding>
+                        </code>
+                    </timing>
+            
+                    <!-- Verabreichungsweg -->
+                    <route>
+                        <!-- Kodierte Beschreibung des Verabreichungswegs -->
+                        <coding>
+                                <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_Route_of_Administration_German" />
+                                <version value="1.0.0" />
+                                <code value="intravenoes" />
+                                <display value="intravenös" />
+                        </coding>
+                        <!-- Freitextbeschreibung des Verabreichungswegs -->
+                        <text value="Mit einer sauberen Spritze injizieren !" />
+                    </route>
+            
+                    <!-- Menge des verabreichten Medikaments -->
+                    <doseAndRate>
+                        <doseQuantity>
+                            <value value="15.7" />
+                            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BMP_DOSIEREINHEIT" />
+                            <code value="f" />
+                        </doseQuantity>
+                    </doseAndRate>
+                </dosage>
+            
+                <!-- Freitextlich beschriebene Dosierung -->
+                <dosage>
+                    <!-- Freitextbeschreibung der Dosierung -->
+                    <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-DosierungFreitext">
+                        <valueString value="Freitextliche Dosierungsbeschreibung einer MedikationRezeptur z. B. mit Einnahmehinweisen, Zeiten, Verabreichungsweg, Mengen, ..." />
+                    </extension>
+                    <!-- Kennzeichnung als Freitext-Dosierung -->
+                    <text value="Freitextliche Dosierung" />
+                </dosage>
+            
             </MedicationStatement>
         </resource>
     </entry>
-    <!-- ======= ENTRY 17 — MedikationArzneimittel (Medication) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 18-1 — MedikationRezeptur (Medication) — Herkunft: DGUV_ENLA_Bsp_MedikationRezeptur_01 ======= -->
     <entry>
-        <fullUrl value="http://fhir.dguv.de/ENLA/Medication/4b28cbef-80e7-4838-b15b-b2d9dfc4461b" />
+        <fullUrl value="http://fhir.dguv.de/ENLA/Medication/347b8239-6420-4b3a-a873-6b62e1fa1b0f" />
         <resource>
+
             <Medication xmlns="http://hl7.org/fhir">
-                <id value="4b28cbef-80e7-4838-b15b-b2d9dfc4461b" />
-                <meta>
-                    <profile value="http://fhir.dguv.de/ENLA/Medication/DGUV-ENLA-PR-MedikationArzneimittel" />
-                </meta>
-
-                <text>
-                    <status value="generated" />
-                    <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der MedikationArzneimittel einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
-                    </div>
-                </text>
-
-                <!-- Medikament in codierter Form oder ggf. als Freitext -->
-                <code>
-                    <coding>
-                        <system value="http://fhir.de/CodeSystem/ifa/pzn" />
-                        <code value="04823572" />
-                    </coding>
-                    <text value="ACC long 600mg" />
-                </code>
-
-                <!-- Medication status -->
-                <status value="active" />
-
-                <!-- Hersteller des Medikaments -->
-                <manufacturer>
-                    <display value="Hexal AG" />
-                </manufacturer>
-
-                <!-- Abgabeform -->
-                <form>
-                    <coding>
-                        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM" />
-                        <version value="1.15" />
-                        <code value="BTA" />
-                        <display value="Brausetabletten" />
-                    </coding>
-                </form>
-
-                <!-- Angaben zur Charge -->
-                <batch>
-                    <lotNumber value="1234" />
-                </batch>
+              <!--Meta-Daten-->
+              <id value="347b8239-6420-4b3a-a873-6b62e1fa1b0f"/>
+              <meta>
+                <profile value="http://fhir.dguv.de/ENLA/Medication/DGUV-ENLA-PR-MedikationRezeptur"/>
+              </meta>
+            
+              <!-- Narrativ -->
+              <text>
+                  <status value="generated"/>
+                  <div xmlns="http://www.w3.org/1999/xhtml">
+                      <h1>Hier finden Sie das Beispiel der Beschreibung einer Medikation als Rezeptur für eine verunfallte Person.</h1>
+                  </div>
+              </text>
+            
+              <!-- Dokumentation der Medikation -->
+              <code>
+                <!-- Nutzung für Kodierung der Verordnungskategorie; Arzneimittel-/Medikamentdokumentation bei Rezeptur überflüssig -->
+                <coding>
+                  <!--System-->
+                  <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_ERP_Medication_Type"/>
+                  <!--Code rezeptur-->
+                  <code value="rezeptur"/>
+                </coding>
+                <!-- Dokumentation der Rezeptur als Freitext -->
+                <text value="Freitextliche Beschreibung der Rezeptur, d. h. der Zubereitungsweise."/>
+              </code>
+            
+              <!-- Status der Medikation -->
+              <status value="active"/>
+            
+              <!-- Hersteller als Freitext -->
+              <manufacturer>
+                <display value="Beispiel Apotheke GmbH"/>
+              </manufacturer>
+            
+              <!--Abgabeform-->
+              <form>
+                <!--Abgabeform im EDQM-Format -->
+                <coding>
+                  <system value="http://standardterms.edqm.eu"/>
+                  <code value="10504000"/>
+                  <display value="Ointment"/>
+                </coding>
+            
+                <!--Abgabeform als Freitext -->
+                <text value="Salbe zum Einreiben"/>
+              </form>
+            
+              <!--Menge-->
+              <amount>
+                <numerator>
+                  <value value="12.37"/>
+                  <unit value="Gramm"/>
+                  <system value="http://unitsofmeasure.org"/>
+                  <code value="g"/>
+                </numerator>
+                <denominator>
+                  <value value="1"/>
+                  <unit value="kilogram"/>
+                  <system value="http://unitsofmeasure.org"/>
+                  <code value="kg"/>
+                </denominator>
+              </amount>
+            
+              <!-- Informationen zu Bestandteilen (Rezeptur) -->
+              <!-- Therapeutisch wirksamer 1. Bestandteil -->
+              <ingredient>
+            
+                <!--Wirkstofftyp Extension-->
+                <extension url="https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/wirkstofftyp">
+                  <valueCoding>
+                    <system value="https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/CodeSystem/wirkstofftyp"/>
+                    <code value="MIN"/>
+                    <display value="multiple ingredients"/>
+                  </valueCoding>
+                </extension>
+            
+                <!--Bestandteil-->
+                <itemCodeableConcept>
+                  <!-- Kodierung des Bestandteils als ATC-Code -->
+                  <coding>
+                    <system value="http://fhir.de/CodeSystem/bfarm/atc"/>
+                    <code value="A10BA02"/>
+                    <display value="Metformin"/>
+                  </coding>
+                  <!-- Beschreibung des Bestandteils als Freitext -->
+                  <text value="Metformin zur Hemmung der Glucose-Neubildung (Gluconeogenese) in der Leber"/>
+                </itemCodeableConcept>
+            
+                <!-- Kennzeichnung als im Sinne der Therapie wirksamer Bestandteil -->
+                <isActive value="true"/>
+            
+                <!--Stärke-->
+                <strength>
+                  <numerator>
+                    <value value="1.37"/>
+                    <unit value="Milligramm"/>
+                    <system value="http://unitsofmeasure.org"/>
+                    <code value="mg"/>
+                  </numerator>
+                  <denominator>
+                    <value value="1"/>
+                    <unit value="Gramm"/>
+                    <system value="http://unitsofmeasure.org"/>
+                    <code value="g"/>
+                  </denominator>
+                </strength>
+            
+              </ingredient>
+            
+              <!-- Verweis (!) auf einen 2. therapeutisch wirksamen Bestandteil (hier: Wirkstoff) -->
+              <ingredient>
+                <!-- Bestandteil -->
+                <itemReference>
+                  <!-- Referenz auf Bestandteil -->
+                  <reference value="http://fhir.dguv.de/ENLA/Medication/8947dca1-69fd-4184-a55f-8f7f32b0a914"/>
+                </itemReference>
+            
+                <!-- Kennzeichnung als im Sinne der Therapie wirksamer Bestandteil -->
+                <isActive value="true"/>
+            
+              </ingredient>
+            
+              <!-- Therapeutisch nicht wirksamer 3. Bestandteil -->
+              <ingredient>
+                <!-- Bestandteil -->
+                <itemCodeableConcept>
+                  <!-- Beschreibung des Bestandteils als Freitext -->
+                  <text value="Mikrokristalline Cellulose (Füllmittel)"/>
+                </itemCodeableConcept>
+            
+                <!-- Kennzeichnung als im Sinne der Therapie NICHT wirksamer Bestandteil -->
+                <isActive value="false"/>
+            
+              </ingredient>
+            
             </Medication>
         </resource>
     </entry>
-    <!-- ======= ENTRY 18 — MedikationWirkstoff (Medication) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 19-0 — MedikationsInformation (MedicationStatement) zu Wirkstoff — Herkunft: DGUV_ENLA_Bsp_MedikationsInformation_03 ======= -->
+    <entry>
+        <fullUrl value="http://fhir.dguv.de/ENLA/MedicationStatement/cf72d600-1c4d-44bf-a8b3-ec100f1a4947-3" />
+        <resource>
+
+            <MedicationStatement xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
+                <id value="cf72d600-1c4d-44bf-a8b3-ec100f1a4947-3" />
+                <meta>
+                    <profile value="http://fhir.dguv.de/ENLA/MedicationStatement/DGUV-ENLA-PR-MedikationsInformation" />
+                </meta>
+            
+                <!-- Narrativ -->
+                <text>
+                    <status value="generated"/>
+                    <div xmlns="http://www.w3.org/1999/xhtml">
+                        <h1>Hier finden Sie das Beispiel einer MedikationsInformation für eine verunfallte Person mit Referenz auf MedikationWirkstoff</h1>
+                    </div>
+                </text>
+            
+                <!-- Status der Medikationsinformation -->
+                <status value="active" />
+            
+                <!-- Referenz auf Medikation Wirkstoff -->
+                <medicationReference>
+                    <reference value="http://fhir.dguv.de/ENLA/Medication/8947dca1-69fd-4184-a55f-8f7f32b0a914"/>
+                </medicationReference>
+            
+                <!-- Referenz auf versicherte Person -->
+                <subject>
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>     
+                </subject>
+                 
+                <!-- Dosierungen zur Medikation Wirkstoff -->
+                <!-- 1. strukturierte Dosierung: frühmorgens -->
+                <dosage>
+                    <!-- Kennzeichnung als strukturierte Dosierung -->
+                    <text value="Strukturierte Dosierung" />
+                    <!-- Konkrete Anwendungshinweise für Patienten -->
+                    <patientInstruction value="Die Einnahmehinweise zum Wirkstoff bitte genau einhalten. Keine Selbstmedikation !" />
+            
+                    <!-- Zeit, wann das Medikament verabreicht werden soll -->
+                    <timing>
+                        <code>
+                            <!-- Kodierte Beschreibung der Zeitangaben -->
+                            <coding>
+                                <system value="http://hl7.org/fhir/event-timing" />
+                                <version value="4.0.1" />
+                                <code value="MORN.early" />
+                                <display value="Early Morning">
+                                    <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-AnzeigenameDeutsch">
+                                        <valueString value="frühmorgens" />
+                                    </extension>
+                                </display>
+                            </coding>
+                        </code>
+                    </timing>
+            
+                    <!-- Verabreichungsweg -->
+                    <route>
+                        <!-- Kodierte Beschreibung des Verabreichungswegs -->
+                        <coding>
+                                <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_Route_of_Administration_German" />
+                                <version value="1.0.0" />
+                                <code value="sublingual" />
+                                <display value="sublingual" />
+                        </coding>
+                        <!-- Freitextbeschreibung des Verabreichungswegs -->
+                        <text value="Unter der Zunge zergehen lassen!" />
+                    </route>
+            
+                    <!-- Menge des verabreichten Medikaments -->
+                    <doseAndRate>
+                        <doseQuantity>
+                            <value value="7.5" />
+                            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BMP_DOSIEREINHEIT" />
+                            <code value="e" />
+                        </doseQuantity>
+                    </doseAndRate>
+                </dosage>
+            
+                <!-- 2. strukturierte Dosierung: spätabends -->
+                <dosage>
+                    <!-- Kennzeichnung als strukturierte Dosierung -->
+                    <text value="Strukturierte Dosierung" />
+                    <!-- Konkrete Anwendungshinweise für Patienten -->
+                    <patientInstruction value="Die Einnahmehinweise bitte ungefähr einhalten !" />
+            
+                    <!-- Zeit, wann das Medikament verabreicht werden soll -->
+                    <timing>
+                        <code>
+                            <!-- Kodierte Beschreibung der Zeitangaben -->
+                            <coding>
+                                <system value="http://hl7.org/fhir/event-timing" />
+                                <version value="4.0.1" />
+                                <code value="EVE.late" />
+                                <display value="Late Evening">
+                                    <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-AnzeigenameDeutsch">
+                                        <valueString value="spätabends" />
+                                    </extension>
+                                </display>
+                            </coding>
+                        </code>
+                    </timing>
+            
+                    <!-- Verabreichungsweg -->
+                    <route>
+                        <!-- Kodierte Beschreibung des Verabreichungswegs -->
+                        <coding>
+                                <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_Route_of_Administration_German" />
+                                <version value="1.0.0" />
+                                <code value="inhalatativ" />
+                                <display value="inhalatativ" />
+                        </coding>
+                        <!-- Freitextbeschreibung des Verabreichungswegs -->
+                        <text value="Dreimal hintereinander inhalieren !" />
+                    </route>
+            
+                    <!-- Menge des verabreichten Medikaments -->
+                    <doseAndRate>
+                        <doseQuantity>
+                            <value value="40" />
+                            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BMP_DOSIEREINHEIT" />
+                            <code value="6" />
+                        </doseQuantity>
+                    </doseAndRate>
+                </dosage>
+            
+                <!-- Freitextlich beschriebene Dosierung -->
+                <dosage>
+                    <!-- Freitextbeschreibung der Dosierung -->
+                    <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-DosierungFreitext">
+                        <valueString value="Freitextliche Dosierungsbeschreibung einer MedikationRezeptur z. B. mit Einnahmehinweisen, Zeiten, Verabreichungsweg, Mengen, ..." />
+                    </extension>
+                    <!-- Kennzeichnung als Freitext-Dosierung -->
+                    <text value="Freitextliche Dosierung" />
+                </dosage>
+            
+            </MedicationStatement>
+        </resource>
+    </entry>
+
+    <!-- ======= ENTRY 19-1 — MedikationWirkstoff (Medication) — Herkunft: DGUV_ENLA_Bsp_MedikationWirkstoff_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Medication/8947dca1-69fd-4184-a55f-8f7f32b0a914" />
         <resource>
 
             <Medication xmlns="http://hl7.org/fhir">
-                <id value="8947dca1-69fd-4184-a55f-8f7f32b0a914" />
-                <meta>
-                    <profile value="http://fhir.dguv.de/ENLA/Medication/DGUV-ENLA-PR-MedikationWirkstoff" />
-                </meta>
-
-                <code>
-                    <!-- ATC-DE (optional, mustSupport) -->
-                    <coding>
-                        <system value="http://fhir.de/CodeSystem/bfarm/atc" />
-                        <code value="N02BE01" />
-                        <display value="Paracetamol" />
-                    </coding>
-
-                    <!-- PZN (optional, mustSupport) -->
-                    <coding>
-                        <system value="http://fhir.de/CodeSystem/ifa/pzn" />
-                        <code value="12345678" />
-                        <display value="Paracetamol 500 mg Tabletten" />
-                    </coding>
-                    <text value="Paracetamol 500 mg Tabletten" />
-                </code>
-                <status value="active" />
-                <ingredient>
-                    <itemCodeableConcept>
-                        <coding>
-                            <system value="http://fhir.de/CodeSystem/bfarm/atc" />
-                            <code value="N02BE01" />
-                            <display value="Paracetamol" />
-                        </coding>
-                        <text value="Paracetamol" />
-                    </itemCodeableConcept>
-
-                    <isActive value="true" />
-
-                    <strength>
-                        <numerator>
-                            <value value="500" />
-                            <unit value="mg" />
-                            <system value="http://unitsofmeasure.org" />
-                            <code value="mg" />
-                        </numerator>
-                        <denominator>
-                            <value value="1" />
-                            <unit value="1" />
-                            <system value="http://unitsofmeasure.org" />
-                            <code value="1" />
-                        </denominator>
-                    </strength>
-                </ingredient>
+              <!--Meta-Daten-->
+              <id value="8947dca1-69fd-4184-a55f-8f7f32b0a914" />
+              <meta>
+                  <profile value="http://fhir.dguv.de/ENLA/Medication/DGUV-ENLA-PR-MedikationWirkstoff" />
+              </meta>
+            
+              <!-- Narrativ -->
+              <text>
+                <status value="generated"/>
+                <div xmlns="http://www.w3.org/1999/xhtml">
+                  <h1>Hier finden Sie das Beispiel der Beschreibung einer Medikation als Wirkstoff für eine verunfallte Person.</h1>
+                </div>
+              </text>
+            
+              <!-- Dokumentation der Medikation -->
+              <code>
+                 <!-- Kodierung der Verordnungskategorie "Wirkstoff" -->
+                <coding>
+                  <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_ERP_Medication_Type"/>
+                  <code value="wirkstoff"/>
+                </coding>
+              </code>
+            
+              <!-- Status der Medikation -->
+              <status value="active"/>
+            
+              <!--Abgabeform-->
+              <form>
+                <!--Abgabeform im EDQM-Format -->
+                <coding>
+                  <system value="http://standardterms.edqm.eu"/>
+                  <code value="10220000"/>
+                  <display value="Coated tablet"/>
+                </coding>
+            
+                <!--Abgabeform als Freitext -->
+                <text value="Mit Hülle überzogene Tablette"/>
+              </form>
+            
+              <!--Menge-->
+              <amount>
+                <numerator>
+                  <value value="4.13"/>
+                  <unit value="Gramm"/>
+                  <system value="http://unitsofmeasure.org"/>
+                  <code value="g"/>
+                </numerator>
+                <denominator>
+                  <value value="0.75"/>
+                  <unit value="kilogram"/>
+                  <system value="http://unitsofmeasure.org"/>
+                  <code value="kg"/>
+                </denominator>
+              </amount>
+            
+              <!-- Informationen zu Bestandteilen (Wirkstoffe) -->
+              <!-- Therapeutisch wirksamer 1. Bestandteil -->
+              <ingredient>
+            
+                <!--Wirkstofftyp Extension-->
+                <extension url="https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/wirkstofftyp">
+                  <valueCoding>
+                    <system value="https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/CodeSystem/wirkstofftyp"/>
+                    <code value="MIN"/>
+                    <display value="multiple ingredients"/>
+                  </valueCoding>
+                </extension>
+            
+                <!--Bestandteil-->
+                <itemCodeableConcept>
+                  <!-- Kodierung des Bestandteils als ASK-Code -->
+                  <coding>
+                    <system value="http://fhir.de/CodeSystem/ask"/>
+                    <code value="01212"/>
+                    <display value="Paracetamol"/>
+                  </coding>
+                  <!-- Beschreibung des Bestandteils als Freitext -->
+                  <text value="Paracetamol zur Bekämpfung von Kopf- und Zahnschmerzen"/>
+                </itemCodeableConcept>
+            
+                <!-- Kennzeichnung als im Sinne der Therapie wirksamer Bestandteil -->
+                <isActive value="true"/>
+            
+                <!--Stärke-->
+                <strength>
+                  <numerator>
+                    <value value="1.37"/>
+                    <unit value="Milligramm"/>
+                    <system value="http://unitsofmeasure.org"/>
+                    <code value="mg"/>
+                  </numerator>
+                  <denominator>
+                    <value value="1"/>
+                    <unit value="Gramm"/>
+                    <system value="http://unitsofmeasure.org"/>
+                    <code value="g"/>
+                  </denominator>
+                </strength>
+              </ingredient>
+            
+              <!-- Verweis (!) auf einen 2. therapeutisch wirksamen Bestandteil (hier: Rezeptur) -->
+              <ingredient>
+                <!-- Bestandteil -->
+                <itemReference>
+                  <!-- Referenz auf Bestandteil (Rezeptur) -->
+                  <reference value="http://fhir.dguv.de/ENLA/Medication/347b8239-6420-4b3a-a873-6b62e1fa1b0f"/>
+                </itemReference>
+            
+                <!-- Kennzeichnung als im Sinne der Therapie wirksamer Bestandteil -->
+                <isActive value="true"/>
+              </ingredient>
+            
+              <!-- Therapeutisch nicht wirksamer 3. Bestandteil -->
+              <ingredient>
+                <!-- Bestandteil -->
+                <itemCodeableConcept>
+                  <!-- Beschreibung des Bestandteils als Freitext -->
+                  <text value="Mikrokristalline Cellulose (Füllmittel)"/>
+                </itemCodeableConcept>
+            
+                <!-- Kennzeichnung als im Sinne der Therapie NICHT wirksamer Bestandteil -->
+                <isActive value="false"/>
+              </ingredient>
             </Medication>
         </resource>
     </entry>
-    <!-- ======= ENTRY 19 — MedikationRezeptur (Medication) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
-    <entry>
-        <fullUrl value="http://fhir.dguv.de/ENLA/Medication/347b8239-6420-4b3a-a873-6b62e1fa1b0f" />
-        <resource>
-            <Medication xmlns="http://hl7.org/fhir">
-                <id value="347b8239-6420-4b3a-a873-6b62e1fa1b0f" />
-                <meta>
-                    <!-- must be exactly this profile URL -->
-                    <profile value="http://fhir.dguv.de/ENLA/Medication/DGUV-ENLA-PR-MedikationRezeptur" />
-                </meta>
 
-                <!-- Text narrative -->
-                <text>
-                    <status value="generated" />
-                    <div xmlns="http://www.w3.org/1999/xhtml">
-                        <p><b>Rezeptur</b>: Salicyl-Vaselin 5% (5 g Salicylsäure / 95 g Vaselin auf 100 g)</p>
-                    </div>
-                </text>
-
-                <code>
-                    <coding>
-                        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_ERP_Medication_Type" />
-                        <code value="rezeptur" />
-                    </coding>
-                    <text value="Rezeptur: Salicyl-Vaselin 5 %" />
-                </code>
-
-                <!-- Medication status -->
-                <status value="active" />
-
-
-                <!-- -->
-                <ingredient>
-                    <itemCodeableConcept>
-                        <text value="Acidum salicylicum (Salicylsäure)" />
-                    </itemCodeableConcept>
-                    <strength>
-                        <numerator>
-                            <value value="5" />
-                            <unit value="g" />
-                            <system value="http://unitsofmeasure.org" />
-                            <code value="g" />
-                        </numerator>
-                        <denominator>
-                            <value value="100" />
-                            <unit value="g" />
-                            <system value="http://unitsofmeasure.org" />
-                            <code value="g" />
-                        </denominator>
-                    </strength>
-                </ingredient>
-
-                <ingredient>
-                    <itemCodeableConcept>
-                        <text value="Vaselinum album" />
-                    </itemCodeableConcept>
-                    <strength>
-                        <numerator>
-                            <value value="95" />
-                            <unit value="g" />
-                            <system value="http://unitsofmeasure.org" />
-                            <code value="g" />
-                        </numerator>
-                        <denominator>
-                            <value value="100" />
-                            <unit value="g" />
-                            <system value="http://unitsofmeasure.org" />
-                            <code value="g" />
-                        </denominator>
-                    </strength>
-                </ingredient>
-            </Medication>
-        </resource>
-    </entry>
-    <!-- ======= ENTRY 19 — MedikationRezeptur (Medication) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+    <!-- ======= ENTRY 20 — MedikationFreitext (Medication) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Medication/4c88e3c8-821d-40eb-87fa-1e129b3ccace" />
         <resource>
+
             <Medication xmlns="http://hl7.org/fhir">
+                <!-- Meta-Daten -->
                 <id value="4c88e3c8-821d-40eb-87fa-1e129b3ccace" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Medication/DGUV-ENLA-PR-MedikationFreitext" />
                 </meta>
-
+            
+                <!-- Narrativ -->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel des MedikationFreitextes einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel einer freitextlichen Beschreibung der Medikation für eine verunfallte Person.</h1>
                     </div>
                 </text>
-
-                <!-- CodeableConcept mit (Frei-)textfeld -->
+            
+                <!-- Dokumentation der Medikation -->
                 <code>
+                <!-- Nutzung für Kodierung der Verordnungskategorie; Arzneimittel-/Medikamentdokumentation bei Freitext überflüssig -->
                     <coding>
-                        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_ERP_Medication_Type" />
-                        <code value="freitext" />
-                        <display value="Freitext-Medikation" />
+                        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_ERP_Medication_Type"/>
+                        <code value="freitext"/>
+                        <display value="Freitext"/>
                     </coding>
-                    <text value="Hier steht ein Freitext zur Medikation" />
+                    <!-- Dokumentation verordneter Medikamente als Freitext -->
+                    <text value="Hier steht eine freitextliche Beschreibung der Medikation."/>
                 </code>
-
-                <!-- Medication Status-->
-                <status value="active" />
+            
+                <!-- Status der Medikation -->
+                <status value="active"/>
+            
+                <!-- Abgabe-/Darreichungsform als Freitext -->
+                <form>
+                    <text value="Hier steht eine freitextliche Beschreibung der Abgabe-/Darreichungsform der Medikation." />
+                </form> 
             </Medication>
         </resource>
     </entry>
+
     <!-- ======= ENTRY 20 — Entlassbefunde (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/4f518fd0-15dd-471a-ab4e-fe5ab3fe979e" />
