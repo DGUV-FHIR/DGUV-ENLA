@@ -2,13 +2,13 @@
 
 <!--
  Author: FMa / LSc
- Datum: 10.11.2026
+ Datum: 22.12.2026
 
  Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_Entlassbefunde_01.xml" dient der Validierung
  folgenden Szenarios (Standardfall):
  
  P: Maximalbefüllung einer Instanz Entlassbefund (Meta-Daten, Narrativ, Berichtsstatus, Befundtypklassifikation,
-    Observationprofiltyp, Referenz auf verunfallte Person, Zeitpunkt, Referenz auf behandelnden Arzt, Entlassbefund)
+    Observationprofiltyp, Referenz auf verunfallte Person, Zeitpunkt, Referenz auf behandelnden Arzt, Entlassbefund, Dok.-Referenz)
 -->
 
 <Observation xmlns="http://hl7.org/fhir">
@@ -62,4 +62,10 @@
 
     <!-- Befund als Freitext -->
     <valueString value="Inhalt des Entlassbefundes als Freitext" />
+            
+    <!-- Optional: Verweis auf dem Befund zugehörige Dokumente, falls vorhanden -->
+    <derivedFrom>
+        <reference value="http://fhir.dguv.de/ENLA/DocumentReference/c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
+    </derivedFrom>
+
 </Observation>

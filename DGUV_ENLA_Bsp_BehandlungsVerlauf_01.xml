@@ -2,7 +2,7 @@
 
 <!--
  Author: FMa / LSc
- Datum: 10.11.2026
+ Datum: 21.12.2026
 
  Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_Behandlungsverlauf_01.xml" dient der Validierung
  folgenden Szenarios (Standardfall):
@@ -14,7 +14,7 @@
 
 <Observation xmlns="http://hl7.org/fhir">
     <!--Meta-Daten-->
-    <id value="DGUV-ENLA-Bsp-Behandlungsverlauf" />
+    <id value="0c6d28f5-2b67-4308-9d90-6a53ecd9ce7e" />
     <meta>
         <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Behandlungsverlauf" />
     </meta>
@@ -32,7 +32,7 @@
         <valueString value="Komplikation" />
     </extension>
     <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-Besonderheiten">
-        <valueString value="Psychische Belastungssymtome nach dem Unfall" />
+        <valueString value="Psychische Belastungssymptome nach dem Unfall" />
     </extension>
 
     <!-- Berichtsstatus -->
