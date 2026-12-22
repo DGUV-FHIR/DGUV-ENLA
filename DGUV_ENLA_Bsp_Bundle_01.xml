@@ -2,7 +2,7 @@
 
 <!--
  Author: AFWi / LSc
- Datum: 21.12.2026
+ Datum: 22.12.2026
 
  Die vorliegende Beispiel-Datei "DGUV_ENLA_Bsp_Bundle_01.xml" dient der Validierung
  folgenden Szenarios (Standardfall):
@@ -471,7 +471,7 @@
                             <reference value="http://fhir.dguv.de/ENLA/Observation/f2e30a2a-9070-43aa-9bf2-307ad290eb95" />
                         </entry>
                     </section>
-                    <section>
+                    <!-- <section> 2. Therapieempfehlung ???
                         <code>
                             <coding>
                                 <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-CompositionSections" />
@@ -482,7 +482,7 @@
                         <entry>
                             <reference value="http://fhir.dguv.de/ENLA/Observation/f2e30a2a-9070-43aa-9bf2-307ad290eb9566" />
                         </entry>
-                    </section>
+                    </section> -->
 
                     <!-- Entlassmanagement [RehaMassnahmen] -->
                     <section>
@@ -898,29 +898,32 @@
                 </address>
             
             </Patient>
-
-
         </resource>
     </entry>
-    <!-- ======= ENTRY 02 — Autor (PRACTITIONER) — Herkunft: DGUV_ENLA_Bsp_Leistungserbringer_01 ======= LSc: noch offen ! -->
+
+    <!-- ======= ENTRY 02 — Autor (PRACTITIONER) — Herkunft: DGUV_ENLA_Bsp_Leistungserbringer_01 ======= -->
     <entry>
-        <!-- 2 -->
         <fullUrl value="http://fhir.dguv.de/ENLA/Practitioner/53192032-6365-4659-8cc2-f9a7df67a466" />
         <resource>
+
             <Practitioner xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="53192032-6365-4659-8cc2-f9a7df67a466" />
                 <meta>
-                    <profile value="http://fhir.dguv.de/ENLA/Practitioner/DGUV-ENLA-PR-Leistungserbringer" />
+                    <profile value="http://fhir.dguv.de/ENLA/Practitioner/DGUV-ENLA-PR-Leistungserbringer"/> 
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel des Leistungserbringers einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel eines Leistungserbringers, der sich um eine verunfallte Person kümmert.</h1>
                     </div>
                 </text>
-
-                <identifier>
+            
+                <!-- Identifikatoren für die Person des Leistungserbringers -->
+                <!-- Lebenslange Arztnummer -->
+                <identifier> 
                     <type>
                         <coding>
                             <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
@@ -931,20 +934,67 @@
                     <system value="https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR" />
                     <value value="123456799" />
                 </identifier>
-                <name>
-                    <use value="official" />
-                    <family value="Musteraerztin14">
-                        <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
-                            <valueString value="Musteraerztin14" />
-                        </extension>
-                    </family>
-                    <given value="Maria" />
-                    <prefix value="Dr.">
-                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
-                            <valueCode value="AC" />
-                        </extension>
-                    </prefix>
-                </name>
+            
+                <!-- Zahnarztnummer -->
+                <identifier> 
+                    <type>
+                        <coding>
+                            <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                            <code value="ZANR" />
+                            <display value="Zahnarztnummer" />
+                        </coding>
+                    </type>
+                    <system value="http://fhir.de/sid/kzbv/zahnarztnummer" />
+                    <value value="987654311" />
+                </identifier>
+            
+                <!-- Telematik-ID -->
+                <identifier> 
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+                            <code value="PRN" />
+                            <display value="Provider number" />
+                        </coding>
+                    </type>
+                    <system value="https://gematik.de/fhir/sid/telematik-id" />
+                    <value value="1-234567890123456789" />
+                </identifier>
+            
+              <!-- Ausführlicher Name des Leistungserbringers -->
+              <name>
+                <use value="official" />
+            
+                <!-- Nachname mit Ergänzungen -->
+                <family value="Dr. med. Baron zu Vorwald sen. FH. MdL">
+                  <extension url="http://fhir.de/StructureDefinition/humanname-namenszusatz">
+                    <valueString value="Baron" />
+                  </extension>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+                    <valueString value="Vorwald" />
+                  </extension>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-prefix">
+                    <valueString value="zu" />
+                  </extension>
+                </family>
+            
+                <!-- Vorname -->
+                <given value="Waldemar" />
+            
+                <!-- Akademischer Titel -->
+                <prefix value="Dr. med.">
+                  <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+                    <valueCode value="AC" />
+                  </extension>
+                </prefix>
+            
+                <!-- Weitere Zusätze -->
+                <suffix value="sen." />
+                <suffix value="FH." />
+                <suffix value="MdL" />
+            
+              </name>
+            
             </Practitioner>
         </resource>
     </entry>
@@ -1852,6 +1902,12 @@
             
                 <!-- Befund als Freitext -->
                 <valueString value="Inhalt des Aufnahmebefundes als Freitext" />
+            
+                <!-- Optional: Verweis auf dem Befund zugehörige Dokumente, falls vorhanden -->
+                <derivedFrom>
+                    <reference value="http://fhir.dguv.de/ENLA/DocumentReference/c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
+                </derivedFrom>
+
             </Observation>
         </resource>
     </entry>
@@ -1912,6 +1968,11 @@
             
                 <!-- Befund als Freitext -->
                 <valueString value="Inhalt des Konsiliarbefundes als Freitext" />
+            
+                <!-- Optional: Verweis auf dem Befund zugehörige Dokumente, falls vorhanden -->
+                <derivedFrom>
+                    <reference value="http://fhir.dguv.de/ENLA/DocumentReference/c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
+                </derivedFrom>
                 
             </Observation>
         </resource>
@@ -2850,7 +2911,7 @@
         </resource>
     </entry>
 
-    <!-- ======= ENTRY 20 — MedikationFreitext (Medication) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+    <!-- ======= ENTRY 20 — MedikationFreitext (Medication) — Herkunft: DGUV_ENLA_Bsp_MedikationFreitext_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Medication/4c88e3c8-821d-40eb-87fa-1e129b3ccace" />
         <resource>
@@ -2893,36 +2954,39 @@
         </resource>
     </entry>
 
-    <!-- ======= ENTRY 20 — Entlassbefunde (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+    <!-- ======= ENTRY 21 — Entlassbefunde (Observation) — Herkunft: DGUV_ENLA_Bsp_Entlassbefunde_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/4f518fd0-15dd-471a-ab4e-fe5ab3fe979e" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="4f518fd0-15dd-471a-ab4e-fe5ab3fe979e" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Entlassbefunde" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der Entlassbefunde einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel für einen Entlassbefund der verunfallten Person.</h1>
                     </div>
                 </text>
-
-                <!-- Observation status -->
+            
+                <!-- Berichtsstatus -->
                 <status value="final" />
-
-                <!-- Kennzeichnung der Befund Kategorie -->
+            
+                <!-- Klassifikation des Befundtyps -->
                 <category>
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-BefundKategorie" />
-                        <code value="vitalparameter" />
-                        <display value="Vitalparameter" />
+                            <code value="vitalparameter" />
+                            <display value="Vitalparameter" />
                     </coding>
                 </category>
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
+            
+                <!-- Kennzeichnung des ENLA-Observationprofiltyps -->
                 <code>
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
@@ -2930,218 +2994,195 @@
                         <display value="Entlassungsbefund" />
                     </coding>
                 </code>
-
-                <!-- Referenz zur versicherten Person-->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
                     <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
                 </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
-                <effectiveDateTime value="2025-09-30T09:30:00+02:00" />
-
-                <!-- Performer -->
+            
+                <!-- Relevante(r) klinische(r) Zeit(Zeitraum) der Observation effective[x]-->
+                <effectiveDateTime value="2025-09-30T09:30:00+02:00"/>
+            
+                <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
                 <performer>
-                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
-                </performer>
+                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08"/>
+                </performer>    
+            
+                <!-- Befund als Freitext -->
+                <valueString value="Inhalt des Entlassbefundes als Freitext" />
+            
+                <!-- Optional: Verweis auf dem Befund zugehörige Dokumente, falls vorhanden -->
+                <derivedFrom>
+                    <reference value="http://fhir.dguv.de/ENLA/DocumentReference/c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
+                </derivedFrom>
 
-                <!-- Freitextliches Befund Ergebnis -->
-                <valueString value="Befundergebnis" />
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 21 — Therapieempfehlung (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 22 — Therapieempfehlung (Observation) — Herkunft: DGUV_ENLA_Bsp_Therapieempfehlung_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/f2e30a2a-9070-43aa-9bf2-307ad290eb95" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="f2e30a2a-9070-43aa-9bf2-307ad290eb95" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Therapieempfehlung" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der Therapieempfehlung einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel einer Therapieempfehlung für eine verunfallte Person.</h1>
                     </div>
-                </text>
-
-                <!-- Observation status-->
-                <status value="final" />
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
-                <code>
+                </text>    
+            
+                <!-- Berichtsstatus -->
+                <status value="final"/>
+            
+                <!-- Kennzeichnung des ENLA-Observationprofiltyps -->
+                <code>  
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
                         <code value="THE" />
                         <display value="Therapieempfehlung" />
                     </coding>
                 </code>
-
-                <!-- Referenz Versicherte Person -->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>
                 </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
-                <effectiveDateTime value="2025-09-30T09:30:00+02:00" />
-
-                <!-- Behandelnde(-r) Ärtztin/Arzt-->
+            
+                <!-- Relevante(r) klinische(r) Zeit(Zeitraum) der Observation effective[x] -->
+                <effectiveDateTime value="2025-09-30T09:30:00+02:00"/>
+            
+                <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
                 <performer>
                     <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
                 </performer>
-
+            
                 <!-- Freitext für Empfehlungen für weitere therapeutische und diagnostische Maßnahmen -->
                 <valueString value="Regelmässige Wundkontrollen, im Bereich des linken Oberarmes empfehlen wir eine funktionelle lastfreie Behandlung für 6 Wochen postoperationem, etc." />
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 21a — Therapieempfehlung2 (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
-    <entry>
-        <fullUrl value="http://fhir.dguv.de/ENLA/Observation/f2e30a2a-9070-43aa-9bf2-307ad290eb9566" />
-        <resource>
-            <Observation xmlns="http://hl7.org/fhir">
-                <id value="f2e30a2a-9070-43aa-9bf2-307ad290eb9566" />
-                <meta>
-                    <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Therapieempfehlung" />
-                </meta>
 
-                <text>
-                    <status value="generated" />
-                    <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der Therapieempfehlung einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
-                    </div>
-                </text>
+    <!-- ======= ENTRY 22a — Therapieempfehlung2 (Observation) — Herkunft: DGUV_ENLA_Bsp_??? - ERGÄNZEN ??? ======= -->
 
-                <!-- Observation status-->
-                <status value="final" />
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
-                <code>
-                    <coding>
-                        <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
-                        <code value="THE" />
-                        <display value="Therapieempfehlung" />
-                    </coding>
-                </code>
-
-                <!-- Referenz Versicherte Person -->
-                <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
-                </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
-                <effectiveDateTime value="2025-09-30T09:30:00+02:00" />
-
-                <!-- Behandelnde(-r) Ärtztin/Arzt-->
-                <performer>
-                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
-                </performer>
-
-                <!-- Freitext für Empfehlungen für weitere therapeutische und diagnostische Maßnahmen -->
-                <valueString value="Regelmässige Wundkontrollen, im Bereich des linken Oberarmes empfehlen wir eine funktionelle lastfreie Behandlung für 6 Wochen postoperationem, etc." />
-            </Observation>
-        </resource>
-    </entry>
-    <!-- ======= ENTRY 22 — RehaMassnahmen (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+    <!-- ======= ENTRY 23 — RehaMassnahmen (Observation) — Herkunft: DGUV_ENLA_Bsp_RehaMassnahmen_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/0f9b10f1-b311-49e8-b395-608303bdaa2d" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="0f9b10f1-b311-49e8-b395-608303bdaa2d" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-RehaMassnahmen" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
                         <h1>Hier finden Sie ein Beispiel der RehaMassnahmen einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
                     </div>
                 </text>
-
-                <!-- Observation status -->
-                <status value="final" />
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
-                <code>
+            
+                <!-- Berichtsstatus -->
+                <status value="final"/>
+            
+                <!-- Kennzeichnung des ENLA-Observationprofiltyps -->
+                <code>  
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
                         <code value="RM" />
                         <display value="RehaMaßnahmen" />
                     </coding>
                 </code>
-
-                <!-- Referenz Versicherte Person -->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>
                 </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
+            
+                <!-- Anwendungsbeginn Reha-Maßnahme -->
                 <effectiveTiming>
-                    <code>
+                    <code>  
                         <coding>
                             <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-MassnahmenZeitpunkt" />
-                            <code value="Festzul" />
-                            <display value="Durch Weiterbehandler festzulegen" />
+                            <code value="Azpkt" />
+                            <display value="Anderer Zeitpunkt" />
                         </coding>
                     </code>
                 </effectiveTiming>
-
-                <!-- Behandelnde(-r) Ärtztin/Arzt -->
+            
+                <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
                 <performer>
-                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
+                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
                 </performer>
-
-                <!-- Angaben über notwendige Reha-Maßnahmen -->
-                <valueCodeableConcept>
+            
+                <!-- Angaben zur Reha-Maßnahme -->
+                <valueCodeableConcept>  
+                    <!-- Strukturierte Angabe einer Reha-Maßnahme (hier: verordnet) -->
                     <coding>
-                        <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-IstVerordnet">
-                            <valueBoolean value="true" />
-                        </extension>
+                            <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-IstVerordnet">
+                               <valueBoolean value="true"/>
+                            </extension>
+                        <!-- Reha-Maßnahmen-Beschreibung als Code -->
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-RehaMassnahmen" />
                         <code value="EAP" />
                         <display value="Erweiterte Ambulante Physiotherapie (EAP)" />
                     </coding>
+                    <!-- Reha-Maßnahmen-Beschreibung als Freitext -->
+                    <text value="Beschreibung der Reha-Massnahme als Freitext"/> 
                 </valueCodeableConcept>
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 23 — Heilmittel (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 24 — Heilmittel (Observation) — Herkunft: DGUV_ENLA_Bsp_Heilmittel_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/8d018e14-21b7-4982-b26f-d3b4812f7a1f" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="8d018e14-21b7-4982-b26f-d3b4812f7a1f" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Heilmittel" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der Heilmittel einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel eines Heilmittels für eine verunfallte Person.</h1>
                     </div>
                 </text>
-
-                <!-- Observation status-->
-                <status value="final" />
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
-                <code>
+            
+                <!-- Berichtsstatus -->
+                <status value="final"/>
+            
+                <!-- Kennzeichnung des ENLA-Observationprofiltyps -->
+                <code>  
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
                         <code value="HEILM" />
                         <display value="Heilmittel" />
                     </coding>
                 </code>
-
-                <!-- Referenz zur versicherten Person-->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>
                 </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
+            
+                <!-- Anwendungsbeginn Heilmittel -->
                 <effectiveTiming>
                     <code>
                         <coding>
@@ -3151,122 +3192,145 @@
                         </coding>
                     </code>
                 </effectiveTiming>
-
-                <!-- verordnete Heilmittel-->
-                <valueCodeableConcept>
+            
+                <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
+                <performer>
+                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08"/>
+                </performer>
+            
+                <!-- Angaben zum Heilmittel -->
+                <valueCodeableConcept>  
+                    <!-- Strukturierte Angabe eines verordneten Heilmittels-->
                     <coding>
+                        <!-- Kennzeichnung des Heilmittels als verordnet -->
                         <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-IstVerordnet">
-                            <valueBoolean value="true" />
+                            <valueBoolean value="true"/>
                         </extension>
+                        <!-- Heilmittelbeschreibung als Code -->
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Heilmittel" />
                         <code value="PHYSIO" />
                         <display value="Physiotherapie" />
                     </coding>
+                    <!-- Heilmittelbeschreibung als Freitext -->
+                    <text value="Beschreibung des Heilmittels als Freitext"/> 
                 </valueCodeableConcept>
+            
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 24 — Hilfsmittel (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 25 — Hilfsmittel (Observation) — Herkunft: DGUV_ENLA_Bsp_Hilfsmittel_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/b77a0cc9-62ff-47c5-96b5-a964f313490d" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="b77a0cc9-62ff-47c5-96b5-a964f313490d" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Hilfsmittel" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der Hilfsmittel einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel eines Hilfsmittels für eine verunfallte Person.</h1>
                     </div>
                 </text>
-
-                <!-- Observation status-->
-                <status value="final" />
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
-                <code>
+            
+                <!-- Berichtsstatus -->
+                <status value="final"/>
+            
+                <!-- Kennzeichnung des ENLA-Observationprofiltyps -->
+                <code>  
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
                         <code value="HILFSM" />
                         <display value="Hilfsmittel" />
                     </coding>
                 </code>
-
-                <!-- Referenz zur versicherten Person-->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>
                 </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
+            
+                <!-- Anwendungsbeginn Hilfsmittel -->
                 <effectiveTiming>
                     <code>
                         <coding>
                             <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-MassnahmenZeitpunkt" />
-                            <code value="Festzul" />
-                            <display value="Durch Weiterbehandler festzulegen" />
+                            <code value="Direkt" />
+                            <display value="Direkt im Anschluss" />
                         </coding>
                     </code>
                 </effectiveTiming>
-
-                <!-- Behandelnde(-r) Ärtztin/Arzt -->
+            
+                <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
                 <performer>
-                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
+                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08"/>
                 </performer>
-
-                <!-- verordnete Hilfsmittel-->
-                <valueCodeableConcept>
+            
+                <!-- Angaben zum Hilfsmittel -->
+                <valueCodeableConcept>  
+                    <!-- Strukturierte Angabe eines Hilfsmittels (hier: nicht verordnet) -->
                     <coding>
                         <extension url="http://fhir.dguv.de/ENLA/Extension/DGUV-ENLA-EX-IstVerordnet">
-                            <valueBoolean value="true" />
+                            <valueBoolean value="false"/>
                         </extension>
+                        <!-- Hilfsmittelbeschreibung als Code -->
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Hilfsmittel" />
                         <code value="PHM" />
                         <display value="Pflegehilfsmittel" />
                     </coding>
+                    <!-- Hilfsmittelbeschreibung als Freitext -->
+                    <text value="Beschreibung des Hilfsmittels als Freitext"/> 
                 </valueCodeableConcept>
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 24 — BesondereMassnahmen (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 26 — BesondereMassnahmen (Observation) — Herkunft: DGUV_ENLA_Bsp_BesondereMassnahmen_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/3aecc20f-00e2-4d82-ae7b-a703118c9969" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="3aecc20f-00e2-4d82-ae7b-a703118c9969" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-BesondereMassnahmen" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der BesondereMassnahmen einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie ein Beispiel besonderer Maßnahmen für eine verunfallte Person.</h1>
                     </div>
                 </text>
-
-                <!-- Observation status -->
-                <status value="final" />
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
-                <code>
+            
+                <!-- Berichtsstatus -->
+                <status value="final"/>
+            
+                <!-- Kennzeichnung des ENLA-Observationprofiltyps -->
+                <code>  
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
                         <code value="BM" />
                         <display value="BesondereMaßnahmen" />
                     </coding>
                 </code>
-
-                <!-- Versicherte Person -->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>
                 </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
+            
+                <!-- Beginn der besonderen Maßnahme -->
                 <effectiveTiming>
-                    <code>
+                    <code>  
                         <coding>
                             <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-MassnahmenZeitpunkt" />
                             <code value="Festzul" />
@@ -3274,91 +3338,99 @@
                         </coding>
                     </code>
                 </effectiveTiming>
-
-
-                <!-- Behandelnde(-r) Ärtztin/Arzt -->
+            
+                <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
                 <performer>
-                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
+                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
                 </performer>
-
-                <!-- Möglichkeit einen Freitext einzugeben -->
-                <valueString value="BesondereMassnahme" />
+            
+                <!-- Besondere Maßnahme als Freitext -->
+                <valueString value="Beschreibung der besonderen Massnahme als Freitext"/> 
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 25 — Arbeitsunfaehigkeit (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 27 — Arbeitsunfaehigkeit (Observation) — Herkunft: DGUV_ENLA_Bsp_Arbeitsunfaehigkeit_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/bbc56617-923d-4076-8bad-43cd861031c7" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
-                <id value="bbc56617-923d-4076-8bad-43cd861031c7" />
-                <meta>
-                    <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Arbeitsunfaehigkeit" />
-                </meta>
-
-                <text>
-                    <status value="generated" />
-                    <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der Arbeitsunfähigkeit einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
-                    </div>
-                </text>
-
-                <!-- Observation status -->
-                <status value="final" />
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
-                <code>
-                    <coding>
-                        <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
-                        <code value="AU" />
-                        <display value="Arbeitsunfähigkeit" />
-                    </coding>
-                </code>
-
-                <!-- VersichertePerson-->
-                <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
-                </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
-                <effectiveDateTime value="2025-07-03" />
-
-                <!-- Behandelnde(-r) Ärtztin/Arzt-->
-                <performer>
-                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
-                </performer>
-                <!-- Art der Arbeitsunfaehigkeit -->
-                <valueCodeableConcept>
-                    <coding>
-                        <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Arbeitsunfaehigkeit" />
-                        <code value="AUBIS" />
-                        <display value="Arbeitsunfähig bis" />
-                    </coding>
-                </valueCodeableConcept>
+              <!--Meta-Daten-->
+              <id value="bbc56617-923d-4076-8bad-43cd861031c7" />
+              <meta>
+                  <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Arbeitsunfaehigkeit" />
+              </meta>
+            
+              <!-- Narrativ -->
+              <text>
+                <status value="generated"/>
+                <div xmlns="http://www.w3.org/1999/xhtml">
+                  <h1>Hier finden Sie ein Beispiel der Arbeitsunfähigkeit einer verunfallten Person.</h1>
+                </div>
+              </text> 
+            
+              <!-- Berichtsstatus -->
+              <status value="final"/>
+            
+              <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
+              <code>
+                  <coding>
+                      <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
+                      <code value="AU" />
+                      <display value="Arbeitsunfähigkeit" />
+                  </coding>
+              </code>
+            
+              <!-- VersichertePerson-->
+              <subject>
+                  <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+              </subject>
+            
+              <!-- Letzter Tag der Arbeitsunfähigkeit -->
+              <effectiveDateTime value="2025-07-03" />
+            
+              <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
+              <performer>
+                  <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
+              </performer>  
+            
+              <!-- Art der Arbeitsunfähigkeit -->  
+              <valueCodeableConcept>
+                <coding>
+                    <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Arbeitsunfaehigkeit" />
+                    <code value="AUBIS" />
+                    <display value="Arbeitsunfähig bis" />
+                </coding>
+              </valueCodeableConcept>
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 25 — PrognoseWiederaufnahmeTaetigkeit (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 28 — PrognoseWiederaufnahmeTaetigkeit (Observation) — Herkunft: DGUV_ENLA_Bsp_PrognoseWiederaufnahmeTaetigkeit_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/f8412800-04b9-446b-b83d-2d772af8099b" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="f8412800-04b9-446b-b83d-2d772af8099b" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-PrognoseWiederaufnahmeTaetigkeit" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der PrognoseWiederaufnahmeTaetigkeit einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel einer Prognose zur Wiederaufnahme der bisherigen Taetigkeit durch die verunfallte Person.</h1>
                     </div>
                 </text>
-
-                <!-- Observation status -->
-                <status value="final" />
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
+            
+                <!-- Berichtsstatus -->
+                <status value="final"/>
+            
+                <!-- Kennzeichnung des ENLA-Observationprofiltyps -->
                 <code>
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
@@ -3366,51 +3438,56 @@
                         <display value="PrognoseWiederaufnahmeTätigkeit" />
                     </coding>
                 </code>
-
-                <!-- Referenz Versicherte Person -->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
                     <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
                 </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
-                <effectiveDateTime value="2025-09-30T09:30:00+02:00" />
-
-                <!-- Behandelnde(-r) Ärtztin/Arzt-->
+            
+                <!-- Relevante(r) klinische(r) Zeit(Zeitraum) der Observation effective[x] -->
+                <effectiveDateTime value="2025-09-30T09:30:00+02:00"/>
+            
+                <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
                 <performer>
-                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
+                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
                 </performer>
-
+            
+                <!-- Prognose Wiederaufnahme bisheriger Tätigkeit -->
                 <valueCodeableConcept>
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-PrognoseWiederaufnahmeTaetigkeit" />
                         <code value="WANM" />
                         <display value="Die bisherige Tätigkeit kann voraussichtlich nicht wiederaufgenommen werden." />
-                    </coding>
+                    </coding>    
                 </valueCodeableConcept>
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 25 — StufenweiseWiedereingliederung (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 29 — StufenweiseWiedereingliederung (Observation) — Herkunft: DGUV_ENLA_Bsp_stufenweiseWiedereingliederung_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/e04aaff2-34c7-4dfa-80cf-b3c5d5a03058" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="e04aaff2-34c7-4dfa-80cf-b3c5d5a03058" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-stufenweiseWiedereingliederung" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der stufenweiseWiedereingliederung einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel der einer Variante der stufenweisen Wiedereingliederung einer verunfallten Person.</h1>
                     </div>
-                </text>
-
-                <!-- Observation status -->
-                <status value="final" />
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
+                </text>    
+            
+                <!-- Berichtsstatus -->
+                <status value="final"/>
+            
+                <!-- Kennzeichnung des ENLA-Observationprofiltyps -->
                 <code>
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
@@ -3418,100 +3495,121 @@
                         <display value="Wiedereingliederung" />
                     </coding>
                 </code>
-
-                <!-- Referenz auf Versicherte Person -->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
                     <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
                 </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
-                <effectiveDateTime value="2025-09-30T09:30:00+02:00" />
-
-                <!-- Behandelnde(-r) Ärtztin/Arzt-->
+            
+                <!-- Relevante(r) klinische(r) Zeit(Zeitraum) der Observation effective[x] -->
+                <effectiveDateTime value="2025-09-30T09:30:00+02:00"/>
+            
+                <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
                 <performer>
-                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
+                    <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
                 </performer>
-
-                <!-- Code-System mit Wiedereingliederungsvarianten -->
+            
+                <!-- Angabe einer Variante der stufenweisen Wiedereingliederung -->
                 <valueCodeableConcept>
                     <coding>
-                        <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-stufenweiseWiedereingliederung" />
-                        <code value="Ja" />
-                        <display value="Ja, stufenweise Wiedereingliederung erforderlich" />
+                            <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-stufenweiseWiedereingliederung" />
+                            <code value="Ja" />
+                            <display value="Ja, stufenweise Wiedereingliederung erforderlich" />
                     </coding>
                 </valueCodeableConcept>
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 25 — WeiterbehandelnderArzt (PractitionerRole) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 30 — WeiterbehandelnderArzt (PractitionerRole) — Herkunft: DGUV_ENLA_Bsp_WeiterbehandelnderArzt_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/PractitionerRole/ebd25191-272a-4a2f-9b52-8733963b32b8" />
         <resource>
+
             <PractitionerRole xmlns="http://hl7.org/fhir">
-                <id value="ebd25191-272a-4a2f-9b52-8733963b32b8" />
+                <!--Meta-Daten-->
+                <id value="ebd25191-272a-4a2f-9b52-8733963b32b8"/>
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/PractitionerRole/DGUV-ENLA-PR-WeiterbehandelnderArzt" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der WeiterbehandelnderArzt einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                    <h1>Hier finden Sie das Beispiel eines die verunfallte Person weiterbehandelnden Arztes.</h1>
                     </div>
                 </text>
-
-                <!-- Behandelnde(-r) Ärtztin/Arzt-->
+            
+                <!-- Referenz auf den Leistungserbringer mit der Rolle weiterbehandelnder Arzt -->
                 <practitioner>
-                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/xxx25191-272a-4a2f-9b52-8733963b32b8" />
-
-                    <!-- http://fhir.dguv.de/ENLA/Practitioner/53192032-6365-4659-8cc2-f9a7df67a466 -->
+                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/53192032-6365-4659-8cc2-f9a7df67a466-2" />
                 </practitioner>
-
-                <!-- Weiterbehandelnde Einrichtung-->
+            
+                <!-- Referenz auf die weiterbehandelnde Organisation -->
                 <organization>
                     <reference value="http://fhir.dguv.de/ENLA/Organization/c9643334-ed27-4327-9eff-baff968982a0" />
                 </organization>
-
-                <!-- Rolle der Einrichtung-->
+            
+                <!-- Rolle des weiterbeh. Arztes in der weiterbeh. Organisation -->
                 <code>
                     <coding>
                         <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_Base_Role_Care" />
-                        <version value="1.7.0" />
+                        <version value="1.7.0"/>
                         <code value="FA" />
                         <display value="Fachärztin/-arzt" />
                     </coding>
                 </code>
-
-                <!-- KBV Fachgruppe -->
+            
+                <!-- KBV-Fachgruppe des weiterbeh. Arztes -->
                 <specialty>
                     <coding>
                         <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_ARZTNRFACHGRUPPE" />
-                        <version value="1.03" />
+                        <version value="1.03"/>
                         <code value="57" />
                         <display value="Physikalische und Rehabilitative Medizin/Physiotherapie" />
                     </coding>
                 </specialty>
+            
+                <!-- Kontaktdaten des weiterbehandelnden Arztes -->
+                <!-- Telefonnummer -->
+                <telecom>
+                  <system value="phone"/>
+                  <value value="0049177/00000000"/>
+                </telecom>
+                <!-- E-Mail -->
+                <telecom>
+                  <system value="email"/>
+                  <value value="dr.irgendwer@zweiteskrankenhaus.de"/>
+                </telecom>
+            
             </PractitionerRole>
         </resource>
     </entry>
-    <!-- ======= ENTRY 25 — WeiterbehandelnderArzt (Practitioner) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
-    <entry>
-        <fullUrl value="http://fhir.dguv.de/ENLA/Practitioner/xxx25191-272a-4a2f-9b52-8733963b32b8" />
-        <resource>
-            <Practitioner xmlns="http://hl7.org/fhir">
-                <id value="xxx25191-272a-4a2f-9b52-8733963b32b8" />
-                <meta>
-                    <profile value="http://fhir.dguv.de/ENLA/Practitioner/DGUV-ENLA-PR-Leistungserbringer" />
-                </meta>
 
+    <!-- ======= ENTRY 30-1 — WeiterbehandelnderArzt (Practitioner) — Herkunft: DGUV_ENLA_Bsp_Leistungserbringer_01 (leicht variiert) ======= -->
+    <entry>
+        <fullUrl value="http://fhir.dguv.de/ENLA/Practitioner/53192032-6365-4659-8cc2-f9a7df67a466-2" />
+        <resource>
+
+            <Practitioner xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
+                <id value="53192032-6365-4659-8cc2-f9a7df67a466-2" />
+                <meta>
+                    <profile value="http://fhir.dguv.de/ENLA/Practitioner/DGUV-ENLA-PR-Leistungserbringer"/> 
+                </meta>
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel des Leistungserbringers einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel eines Leistungserbringers, der sich um eine verunfallte Person kümmert.</h1>
                     </div>
                 </text>
-
-                <identifier>
+            
+                <!-- Identifikatoren für die Person des Leistungserbringers -->
+                <!-- Lebenslange Arztnummer -->
+                <identifier> 
                     <type>
                         <coding>
                             <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
@@ -3520,44 +3618,95 @@
                         </coding>
                     </type>
                     <system value="https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR" />
-                    <value value="123456799" />
+                    <value value="123456888" />
                 </identifier>
-                <name>
-                    <use value="official" />
-                    <family value="MusteraerztinWeiterbehandelnderArzt">
-                        <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
-                            <valueString value="Musteraerztin14" />
-                        </extension>
-                    </family>
-                    <given value="Marta" />
-                    <prefix value="Dr.">
-                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
-                            <valueCode value="AC" />
-                        </extension>
-                    </prefix>
-                </name>
+            
+                <!-- Zahnarztnummer -->
+                <identifier> 
+                    <type>
+                        <coding>
+                            <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                            <code value="ZANR" />
+                            <display value="Zahnarztnummer" />
+                        </coding>
+                    </type>
+                    <system value="http://fhir.de/sid/kzbv/zahnarztnummer" />
+                    <value value="987654333" />
+                </identifier>
+            
+                <!-- Telematik-ID -->
+                <identifier> 
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+                            <code value="PRN" />
+                            <display value="Provider number" />
+                        </coding>
+                    </type>
+                    <system value="https://gematik.de/fhir/sid/telematik-id" />
+                    <value value="1-234567890123456777" />
+                </identifier>
+            
+              <!-- Ausführlicher Name des Leistungserbringers -->
+              <name>
+                <use value="official" />
+            
+                <!-- Nachname mit Ergänzungen -->
+                <family value="Dr. med. dent. Baron zu Vorwald jun. FH. MdL">
+                  <extension url="http://fhir.de/StructureDefinition/humanname-namenszusatz">
+                    <valueString value="Baron" />
+                  </extension>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+                    <valueString value="Vorwald" />
+                  </extension>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-prefix">
+                    <valueString value="zu" />
+                  </extension>
+                </family>
+            
+                <!-- Vorname -->
+                <given value="Wilhelm" />
+            
+                <!-- Akademischer Titel -->
+                <prefix value="Dr. med. dent.">
+                  <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+                    <valueCode value="AC" />
+                  </extension>
+                </prefix>
+            
+                <!-- Weitere Zusätze -->
+                <suffix value="jun." />
+                <suffix value="FH." />
+                <suffix value="MdL" />
+            
+              </name>
+            
             </Practitioner>
         </resource>
     </entry>
 
-    <!-- ======= ENTRY 25 — WeiterbehandelndeOrganisation (Organization) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+    <!-- ======= ENTRY 31 — WeiterbehandelndeOrganisation (Organization) — Herkunft: DGUV_ENLA_Bsp_WeiterbehandelndeOrganisation_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Organization/c9643334-ed27-4327-9eff-baff968982a0" />
-
         <resource>
+
             <Organization xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="c9643334-ed27-4327-9eff-baff968982a0" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Organization/DGUV-ENLA-PR-WeiterbehandelndeOrganisation" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der WeiterbehandelndeOrganisation einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                    <h1>Hier finden Sie das Beispiel einer die verunfallte Person weiterbehandelnden Organisation.</h1>
                     </div>
                 </text>
-
+            
+                <!-- Identifikatoren der weiterbehandelnden Organisation -->
+                <!-- Betriebsstätten-Nr. (BSNR) -->
                 <identifier>
                     <type>
                         <coding>
@@ -3569,6 +3718,8 @@
                     <system value="https://fhir.kbv.de/NamingSystem/KBV_NS_Base_BSNR" />
                     <value value="012300004" />
                 </identifier>
+            
+                <!-- Institutionskennzeichen (IKNR) -->
                 <identifier>
                     <type>
                         <coding>
@@ -3580,94 +3731,164 @@
                     <system value="http://fhir.de/sid/arge-ik/iknr" />
                     <value value="123456789" />
                 </identifier>
+            
+                <!-- Typ der weiterbehandelnden Organisation -->
+                <!-- Hier: Behandelnde Fachabteilung -->
+                <type>  
+                    <coding>
+                        <system value="http://fhir.de/CodeSystem/dkgev/Fachabteilungsschluessel" />
+                        <version value="1.5.4" />
+                        <code value="1900" />
+                        <display value="Plastische Chirurgie" />
+                    </coding>
+                </type>
+            
+                <!-- Bezeichnung der weiterbehandelnden Organisation -->
                 <name value="Praxis Dr. med. Hans Peter Haas" />
-                <!-- Vollständige Rufnummer -->
+            
+                <!-- Kontaktdaten -->
+                <!-- Telefon -->
                 <telecom>
-                    <system value="phone" />
-                    <value value="0049 458 66 888" />
+            		<system value="phone"/>
+            		<value value="0049 458 66 888"/>
+            	</telecom>
+            
+                <!-- E-Mail -->
+                <telecom>
+                    <system value="email"/>
+                    <value value="jemand@phph.de"/>
                 </telecom>
-                <!-- Vollständige Adresse-->
+            
+                <!-- Adresse der weiterbehandelnden Organisation (Straßenanschrift) -->
                 <address>
-                    <type value="both" />
-                    <line value="Musterstr. 99">
-                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
-                            <valueString value="99" />
-                        </extension>
+                    <!-- Stadt-/Ortsteil (Erweiterung an Address) -->
+                    <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-precinct">
+                      <valueString value="Moritzvorstadt"/>
+                    </extension>
+            
+                    <!-- Kennzeichnung als Straßenadresse -->
+                    <type value="both"/>
+            
+                    <!--Adresszeile mit strukturierten Erweiterungen (Straße, Hausnummer, optionaler Zusatz) -->
+                    <line value="Musterstr. 99, Gartenhaus">
+                        <!-- Straßenname -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
-                            <valueString value="Musterstr." />
+                            <valueString value="Musterstr."/>
+                        </extension>
+            
+                        <!-- Hausnummer -->
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+                            <valueString value="99"/>
+                        </extension>
+                
+                        <!--Adresszusatz (optional) -->
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-additionalLocator">
+                          <valueString value="Gartenhaus"/>
                         </extension>
                     </line>
-                    <city value="Dortmund" />
-                    <postalCode value="44227" />
-                    <country value="DE" />
+            
+                    <!-- Extra-Adresszeile für Stadt-/Ortsteil -->
+                    <line value="Moritzvorstadt"/>
+            
+                    <!-- Stadt/Ort -->
+                    <city value="Dortmund"/>
+            
+                    <!-- Postleitzahl -->
+                    <postalCode value="44227"/>
+            
+                    <!-- Staat -->
+                    <country value="DE"/>
                 </address>
+            
             </Organization>
         </resource>
     </entry>
-    <!-- ======= ENTRY 25 — DokumentenReferenz (DocumentReference) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 32 — DokumentenReferenz (DocumentReference) — Herkunft: DGUV_ENLA_Bsp_DokumentenReferenz_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/DocumentReference/c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
-
         <resource>
+
             <DocumentReference xmlns="http://hl7.org/fhir">
-                <id value="c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
-                <meta>
-                    <profile value="http://fhir.dguv.de/ENLA/DocumentReference/DGUV-ENLA-PR-DokumentenReferenz" />
-                </meta>
-
-                <text>
-                    <status value="generated" />
-                    <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der DokumentenReferenz einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
-                    </div>
-                </text>
-
-                <!-- Dokumenten Referenz status -->
-                <status value="current" />
-
-                <!-- VersichertePerson Referenz -->
-                <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
-                </subject>
-
-                <!-- Dokumenten Inhalt -->
-                <content>
-                    <attachment>
-                        <!-- contentType value="application/hl7-v3+xml"/-->
-                        <contentType value="application/pdf" />
-                        <language value="de-DE" />
-                        <data value="YWRzYWdzYWd2ZnNhdnggMzE0OTMxMGlyaW04NDI3Y29ub3o=" />
-                        <url value="http://fhir.dguv.de/ENLA/DocumentReference/c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
-                        <size value="35" />
-                        <hash value="01o2YC4YB+ZhsGrDmBp5ELEUzvY=" />
-                        <title value="Physical" />
-                        <creation value="2005-12-24T09:35:00+11:00" />
-                    </attachment>
-                </content>
+              <!--Meta-Daten-->
+              <id value="c7b24835-f7b8-4480-a0fe-c0653d6c4050" />
+              <meta>
+                <profile value="http://fhir.dguv.de/ENLA/DocumentReference/DGUV-ENLA-PR-DokumentenReferenz"/>
+              </meta>
+            
+              <!--Narrativ-->
+              <text>
+                <status value="generated"/>
+                <div xmlns="http://www.w3.org/1999/xhtml">
+                  <h1>Hier finden Sie das Beispiel einer Dokumentenreferenz.</h1>
+                </div>
+              </text>
+            
+              <!-- Status der Dokumentenreferenz -->
+              <status value="current" />
+            
+              <!-- Referenz auf versicherte Person -->
+              <subject>
+                <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+              </subject>
+            
+              <!-- Referenzierte Dokumente/Anhänge (erstellt mit KI-/MS CoPilot-Hilfe) -->
+              <content>
+                <attachment>
+                  <!-- MIME-Typ des Anhangs -->
+                  <contentType value="application/pdf"/>
+            
+                  <!-- Sprache des Dokuments -->
+                  <language value="de-DE"/>
+            
+                  <!-- Beispielhafter Anhang als Base64-kodierter Inhalt; möglichst nur alternativ zum Attribut "url" -->
+                  <data value="SGFsbG8sIGRpZXMgZXJzdGVsbHQgZWluZW4gYmVpc3BpZWxoYWZ0ZW4gQW5oYW5nLi4u"/>
+            
+                  <!-- Externe Referenz; möglichst nur alternativ zu Attribut "data"
+                  <url value="https://beispiel.dguv.de/dokumente/Operationsbericht.pdf"/> -->
+            
+                  <!-- Größe des kodierten Dokuments in Bytes -->
+                  <size value="51"/>
+            
+                  <!-- Hashwert des Anhangs zur Integritätsprüfung -->
+                  <hash value="645Rw4MKaUi9J9gxDaT3V0Sh8GI="/>
+            
+                  <!-- z. B. ursprünglicher Dateiname -->
+                  <title value="Operationsbericht.pdf"/>
+            
+                  <!-- Zeitpunkt der Dokumenterstellung -->
+                  <creation value="2026-11-10T14:30:00+01:00"/>
+            
+                </attachment>
+              </content>
             </DocumentReference>
         </resource>
     </entry>
-    <!-- ======= ENTRY 25 — Datenschutz (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 33 — Datenschutz (Observation) — Herkunft: DGUV_ENLA_Bsp_Datenschutz_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/dc5b40d7-1c69-401a-a649-145c79c4b571" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="dc5b40d7-1c69-401a-a649-145c79c4b571" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Datenschutz" />
                 </meta>
-
+            
+                <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel des Datenschutzes einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel für die Dokumentation erteilter Datenschutzhinweise an eine verunfallte Person.</h1>
                     </div>
                 </text>
-
-                <!-- Observation status -->
-                <status value="final" />
-
-                <!-- Kennzeichnung des ENLA-Teilberichtsinhalts -->
+            
+                <!-- Berichtsstatus -->
+                <status value="final"/>
+            
+                <!-- Kennzeichnung des ENLA-Observationprofiltyps -->
                 <code>
                     <coding>
                         <system value="http://fhir.dguv.de/ENLA/CodeSystem/DGUV-ENLA-CS-Teilberichtsinhalt" />
@@ -3675,176 +3896,245 @@
                         <display value="Datenschutz" />
                     </coding>
                 </code>
-
-                <!-- Referenz Versicherte Person -->
+            
+                <!-- Referenz auf versicherte Person -->
                 <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba"/>
                 </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
-                <effectiveDateTime value="2025-09-30T09:30:00+02:00" />
-
-                <!-- Behandelnde(-r) Ärtztin/Arzt-->
+            
+                <!-- Relevante(r) klinische(r) Zeit(Zeitraum) der Observation effective[x] -->
+                <effectiveDateTime value="2018-08-24T13:00:00+00:00"/>
+            
+                <!-- Referenz auf Datenschutzhinweisgeber (Leistungserbringer) -->
                 <performer>
-                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/xxx25191-272a-4a2f-9b52-8733963b32b8" />
+                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/53192032-6365-4659-8cc2-f9a7df67a466"/>
                 </performer>
-
-                <!-- Kennzeichen bzgl. Datenschutzhinweisgebung -->
-                <valueBoolean value="false" />
+            
+                <!-- Kennzeichen bzgl. Datenschutzhinweisgebung (hier: DS-Hinweise wurden erteilt)  -->
+                <valueBoolean value="true" />
             </Observation>
         </resource>
-
     </entry>
-    <!-- ======= ENTRY 26 — Unfallereignis (Observation) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 34 — Unfallereignis (Observation) — Herkunft: DGUV_ENLA_Bsp_Unfallereignis_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Observation/08b39f82-9dbf-4315-92f5-5f0011d37a5c" />
         <resource>
+
             <Observation xmlns="http://hl7.org/fhir">
-                <id value="08b39f82-9dbf-4315-92f5-5f0011d37a5c" />
-                <meta>
-                    <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Unfallereignis" />
-                </meta>
-
-                <text>
-                    <status value="generated" />
-                    <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der Unfallereignis einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
-                    </div>
-                </text>
-
-
-                <!-- Pflegeunfall slicing -->
-                <extension url="http://fhir.dguv.de/Basis/Extension/DGUV-Basis-EX-Pflegeunfall">
-                    <extension url="Pflegeunfall">
-                        <valueBoolean value="true" />
-                    </extension>
-                    <extension url="Pflegekasse">
-                        <valueReference>
-                            <reference value="http://fhir.dguv.de/ENLA/Organization/bf64ac16-926b-4082-968a-f7c088364b83" />
-                        </valueReference>
-                    </extension>
-                </extension>
-
-                <!-- Observation status -->
-                <status value="final" />
-
-                <!-- Beispiel Durchgangsarztverfahren -->
+              <!--Meta-Daten-->
+              <id value="08b39f82-9dbf-4315-92f5-5f0011d37a5c"/>
+              <meta>
+                <profile value="http://fhir.dguv.de/ENLA/Observation/DGUV-ENLA-PR-Unfallereignis"/>
+              </meta>
+            
+              <!--Narrativ-->
+              <text>
+                <status value="generated"/>
+                <div xmlns="http://www.w3.org/1999/xhtml">
+                  <h1>Hier finden Sie das Beispiel eines Unfallereignisses.</h1>
+                </div>
+              </text> 
+            
+              <!-- Pflegeunfall mit Pflegekasse -->
+              <extension url="http://fhir.dguv.de/Basis/Extension/DGUV-Basis-EX-Pflegeunfall">
+                  <extension url="Pflegeunfall">
+                    <valueBoolean value="true"/>
+                  </extension>
+                  <extension url="Pflegekasse">
+                    <valueReference>
+                      <reference value="http://fhir.dguv.de/ENLA/Organization/bf64ac16-926b-4082-968a-f7c088364b83" />
+                    </valueReference>  
+                  </extension>
+              </extension>
+            
+              <!-- Aktenzeichen -->
+              <identifier>
+                <system value="http://fhir.dguv.de/Basis/NamingSystem/DGUV-Basis-NS-Aktenzeichen"/>
+                <value value="BGV-AZ-2025/365" />
+              </identifier>
+            
+              <!-- Berichtsstatus -->
+              <status value="final"/>
+            
+              <!-- Verletzungseinordnung - hier: Verletzungsartenverfahren (VAV) -->
+              <code>
+                <coding>
+                  <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-Verletzungsartenverzeichnis"/>
+                  <code value="10.1V"/>
+                  <display value="Schwere Verletzungen und Verletzungskombinationen (Polytrauma) mit einem Injury Severity Score (ISS) zwischen 16 und 24."/>
+                </coding>
+              </code>
+            
+              <!-- VersichertePerson Referenz -->
+              <subject> 
+                <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
+              </subject>
+            
+              <!-- Relevante(r) klinische(r) Zeit(Zeitraum) der Observation effective[x]-->
+              <effectiveDateTime value="2018-08-24T13:00:00+00:00"/>
+            
+              <!-- Behandelnde(-r) D-Ärztin/Arzt, Referenz auf Rolle -->
+              <performer>
+                <reference value="http://fhir.dguv.de/ENLA/PractitionerRole/93ad5198-d79b-4436-9e1e-aaa69acb2d08"/>
+              </performer>
+            
+              <!-- Komponenten des Unfallereignisses -->
+              <!-- Komponente "Unfallhergang" -->
+              <component>
                 <code>
-                    <coding>
-                        <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-Verletzungsartenverzeichnis" />
-                        <code value="10.1V" />
-                        <display value="Schwere Verletzungen und Verletzungskombinationen (Polytrauma) mit einem Injury Severity Score (ISS) zwischen 16 und 24." />
-                    </coding>
+                  <coding>
+                    <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-UnfallereignisComponents"/>
+                    <code value="03"/>
+                    <display value="Unfallhergang"/>
+                  </coding>
                 </code>
-
-                <!-- VersichertePerson Referenz -->
-                <subject>
-                    <reference value="http://fhir.dguv.de/ENLA/Patient/482bb42d-a37b-45f7-8893-0abe669bd8ba" />
-                </subject>
-
-                <!-- Relevante klinische(-r) Zeit/Zeitraum der Observation effective[x]-->
-                <effectiveDateTime value="2018-08-24T13:00:00+00:00" />
-
-                <!-- Performer -->
-                <performer>
-                    <reference value="http://fhir.dguv.de/ENLA/Practitioner/93ad5198-d79b-4436-9e1e-aaa69acb2d08" />
-                </performer>
-
-                <!-- Unfallereignis Komponente -->
-                <component>
-                    <code>
-                        <coding>
-                            <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-UnfallereignisComponents" />
-                            <code value="03" />
-                            <display value="Unfallhergang" />
-                        </coding>
-                    </code>
-                    <valueString value="Der Versicherte ist auf dem Weg zum Sechstagerennen mit seinem Motorrad mit einer geschätzten Geschwindigkeit von 60 km/h gegen eine Leitplanke gefahren" />
-                </component>
-
-                <!-- Unfallereignis Komponente -->
-                <component>
-                    <code>
-                        <coding>
-                            <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-UnfallereignisComponents" />
-                            <code value="04" />
-                            <display value="Beschwerden/Klagen" />
-                        </coding>
-                    </code>
-                    <valueString value="Starke Schmerzen rechter Oberschenkel, Gefühlsstörung im Fuss" />
-                </component>
-
-                <!-- Unfallereignis Komponente -->
-                <component>
-                    <code>
-                        <coding>
-                            <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-UnfallereignisComponents" />
-                            <code value="05" />
-                            <display value="Beschäftigt als" />
-                        </coding>
-                    </code>
-                    <valueString value="Schrittmacher" />
-                </component>
-
-                <!-- Unfallereignis Komponente -->
-                <component>
-                    <code>
-                        <coding>
-                            <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-UnfallereignisComponents" />
-                            <code value="06" />
-                            <display value="Beschäftigungsbeginn" />
-                        </coding>
-                    </code>
-                    <valueDateTime value="2021-04-01" />
-                </component>
-
+                <valueString value="Der Versicherte ist auf dem Weg zum Sechstagerennen mit seinem Motorrad mit einer geschätzten Geschwindigkeit von 60 km/h gegen eine Leitplanke gefahren."/>
+              </component>
+            
+              <!-- Komponente "Beschwerden/Klagen" -->
+              <component>
+                <code>
+                  <coding>
+                    <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-UnfallereignisComponents"/>
+                    <code value="04"/>
+                    <display value="Beschwerden/Klagen"/>
+                  </coding>
+                </code>
+                <valueString value="Starke Schmerzen rechter Oberschenkel, Gefühlsstörung im Fuss"/>
+              </component>
+            
+              <!-- Komponente "Ausgeübte Tätigkeit" -->
+              <component>
+                <code>
+                  <coding>
+                    <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-UnfallereignisComponents"/>
+                    <code value="05"/>
+                    <display value="Beschäftigt als"/>
+                  </coding>
+                </code>
+                <valueString value="Schrittmacher"/>
+              </component>
+            
+              <!-- Komponente "Beschäftigungsbeginn" -->
+              <component>
+                <code>
+                  <coding>
+                    <system value="http://fhir.dguv.de/Basis/CodeSystem/DGUV-Basis-CS-UnfallereignisComponents"/>
+                    <code value="06"/>
+                    <display value="Beschäftigungsbeginn"/>
+                  </coding>
+                </code>
+                <valueDateTime value="2021-04-01"/>
+              </component>
+            
             </Observation>
         </resource>
     </entry>
-    <!-- ======= ENTRY 26 — Arbeitgeber (Organization) — Herkunft: DGUV_ENLA_Bsp_ ======= -->
+
+    <!-- ======= ENTRY 35 — Arbeitgeber (Organization) — Herkunft: DGUV_ENLA_Bsp_Arbeitgeber_01 ======= -->
     <entry>
         <fullUrl value="http://fhir.dguv.de/ENLA/Organization/bef1dc10-a361-4eba-8fcc-073f771df44b" />
         <resource>
+
             <Organization xmlns="http://hl7.org/fhir">
+                <!--Meta-Daten-->
                 <id value="bef1dc10-a361-4eba-8fcc-073f771df44b" />
                 <meta>
                     <profile value="http://fhir.dguv.de/ENLA/Organization/DGUV-ENLA-PR-Arbeitgeber" />
                 </meta>
-
+            
+               <!--Narrativ-->
                 <text>
-                    <status value="generated" />
+                    <status value="generated"/>
                     <div xmlns="http://www.w3.org/1999/xhtml">
-                        <h1>Hier finden Sie ein Beispiel der Unfallbetrieb einer verunfallten Person entsprechend des VersichertePerson-Profils der DGUV</h1>
+                        <h1>Hier finden Sie das Beispiel für den Arbeitgeber der verunfallten Person.</h1>
                     </div>
-                </text>
-
-                <!-- Bezeichnung des Unfallbetriebs-->
-                <name value="Sankt Augustiner 6 Tage Rennen GmbH" />
-
-                <!-- Telefon Kontakt Unfallbetrieb -->
+                </text> 
+            
+                <!-- Bezeichnung des Arbeitgebers-->
+                <name value="Sankt Augustiner 6 Tage Rennen GmbH"/>
+            
+                <!-- Kontaktdaten -->
+                <!-- Telefon -->
                 <telecom>
-                    <system value="phone" />
-                    <value value="01761234" />
+                    <system value="phone"/>
+                    <value value="01761234"/>
                 </telecom>
-
-                <!-- Strassen Adresse des Unfallbetriebs und Postfach -->
+            
+                <!-- Adresse des Arbeitgebers -->
+                <!-- Straßenanschrift -->
                 <address>
-                    <type value="both" />
-                    <line value="Johann-Lafer-Gasse 2">
+                    <!-- Stadt-/Ortsteil -->
+                    <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-precinct">
+                      <valueString value="Birlinghoven"/>
+                    </extension>
+            
+                    <!-- Kennzeichnung als Straßenadresse -->
+                    <type value="both"/>
+            
+                    <!--Adresszeile mit strukturierten Erweiterungen (Straße, Hausnummer, optionaler Zusatz) -->
+                    <line value="Johann-Lafer-Gasse 2, Sonnenterrasse">
+                        <!-- Straßenname -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
-                            <valueString value="Johann-Lafer-Gasse" />
+                            <valueString value="Johann-Lafer-Gasse"/>
                         </extension>
+            
+                        <!-- Hausnummer -->
                         <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
-                            <valueString value="2" />
+                            <valueString value="2"/>
+                        </extension>
+                
+                        <!--Adresszusatz (optional) -->
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-additionalLocator">
+                          <valueString value="Sonnenterrasse"/>
                         </extension>
                     </line>
+            
+                    <!-- Extra-Adresszeile für Stadt-/Ortsteil -->
+                    <line value="Birlinghoven"/>
+            
+                    <!-- Stadt/Ort -->
+                    <city value="Sankt Augustin"/>
+            
+                    <!-- Postleitzahl -->
+                    <postalCode value="53757"/>
+            
+                    <!-- Staat -->
+                    <country value="DE"/>
+                </address>
+            
+                <!-- Postfachadresse -->
+                <address>
+                    <!-- Stadt-/Ortsteil -->
+                    <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-precinct">
+                      <valueString value="Niederpleis - Postfachgebäude"/>
+                    </extension>
+            
+                    <!-- Kennzeichnung als Postfachadresse -->
+                    <type value="postal" />
+            
+                    <!-- Postfachzeile mit strukturierter Erweiterung (Postfach) -->
+                    <line value="Postfach 670525">
+                      <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-postBox">
+                        <valueString value="Postfach 670525" />
+                      </extension>
+                    </line>
+            
+                    <!-- Extra-Adresszeile für Stadt-/Ortsteil der Postfachadresse -->
+                    <line value="Niederpleis - Postfachgebäude"/>
+            
+                    <!-- Stadt/Ort -->
                     <city value="Sankt Augustin" />
-                    <postalCode value="53757" />
+            
+                    <!-- Postleitzahl -->
+                    <postalCode value="53758" />
+            
+                    <!-- Staat -->
                     <country value="DE" />
                 </address>
-
+            
             </Organization>
         </resource>
     </entry>
-
 </Bundle>
